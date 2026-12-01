@@ -8,7 +8,7 @@
 - Prices: «Ціна за запитом» everywhere.
 
 ## Next
-- GitHub: github.com/plvn-code/furs-ua. Vercel — not yet.
+- GitHub: github.com/plvn-code/furs-ua (public, main). Vercel: project furs-ua on vladgogal → https://furs-ua.vercel.app (CLI deploys only). noindex until the real domain.
 - Telegram bot for requests (optional): `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
 
 ## Questions for the client

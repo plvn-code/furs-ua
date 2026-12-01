@@ -15,6 +15,7 @@ export function Hero() {
   const [on, setOn] = useState(false);
   const [paused, setPaused] = useState(false);
   const [phone, setPhone] = useState<boolean | null>(null);
+  const userPaused = useRef(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 760px)");
@@ -32,18 +33,30 @@ export function Hero() {
       return;
     }
     v.load();
-    v.play().catch(() => setPaused(true));
+    // autoplay can be refused (background tab, power saving) — retry when the tab shows up or on the first touch
+    const kick = () => {
+      if (v.paused && !userPaused.current) v.play().then(() => setPaused(false)).catch(() => {});
+    };
+    const evs = ["pointerdown", "touchstart", "scroll", "keydown"] as const;
+    const vis = () => document.visibilityState === "visible" && kick();
+    v.play().catch(() => {});
+    document.addEventListener("visibilitychange", vis);
+    evs.forEach((e) => window.addEventListener(e, kick, { passive: true }));
+    return () => {
+      document.removeEventListener("visibilitychange", vis);
+      evs.forEach((e) => window.removeEventListener(e, kick));
+    };
   }, [phone]);
 
   const toggle = () => {
     const v = ref.current;
     if (!v) return;
     if (v.paused) {
-      v.play();
-      setPaused(false);
+      userPaused.current = false;
+      v.play().catch(() => {});
     } else {
+      userPaused.current = true;
       v.pause();
-      setPaused(true);
     }
   };
 
@@ -54,7 +67,19 @@ export function Hero() {
     <section className="fu-hero" aria-label="FURS_UA — luxury fur atelier">
       <div className="fu-hero-media" style={{ "--poster": `url(${poster})` } as React.CSSProperties}>
         {phone !== null && (
-          <video ref={ref} className={`fu-hero-video${on ? " is-on" : ""}`} muted loop playsInline preload="auto" poster={poster} onPlaying={() => setOn(true)} aria-hidden>
+          <video
+            ref={ref}
+            className={`fu-hero-video${on ? " is-on" : ""}`}
+            muted
+            autoPlay
+            loop
+            playsInline
+            preload="auto"
+            poster={poster}
+            onPlaying={() => (setOn(true), setPaused(false))}
+            onPause={() => setPaused(true)}
+            aria-hidden
+          >
             <source src={src} type="video/mp4" />
           </video>
         )}
