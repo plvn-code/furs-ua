@@ -1,0 +1,1500 @@
+{
+ "products": [
+  {
+   "slug": "sobolyna-shuba-lavender",
+   "name": "Соболина шуба Lavender",
+   "category": "sable",
+   "status": "in",
+   "sizes": [],
+   "lead": "Розкішна соболина шуба у відтінку Lavender: комір-шаль, пошив із самців і широкий рукав. Ми зібрали найкращі варіації моделі в одній — преміальне хутро, бездоганна якість і модель, що говорить сама за себе.",
+   "details": [
+    "Натуральний соболь",
+    "Комір-шаль",
+    "Пошив із самців",
+    "Широкий рукав",
+    "Примірка в усіх містах України"
+   ],
+   "colors": [
+    {
+     "name": "Lavender",
+     "hex": "#8d7f74",
+     "photos": [
+      "V_DgXThXwRt7V_4",
+      "V_DgXThXwRt7V_0",
+      "V_DgXThXwRt7V_7",
+      "V_DgXThXwRt7V_5"
+     ]
+    }
+   ],
+   "photos": [
+    "V_DgXThXwRt7V_4",
+    "V_DgXThXwRt7V_0",
+    "V_DgXThXwRt7V_7",
+    "V_DgXThXwRt7V_5"
+   ],
+   "source": "DgXThXwRt7V",
+   "date": "2026-11-30",
+   "isNew": true
+  },
+  {
+   "slug": "korotkyi-svitlyi-sobol",
+   "name": "Короткий соболь світлого підбору",
+   "category": "sable",
+   "status": "one",
+   "sizes": [],
+   "lead": "Останній короткий соболь цього сезону в такому відтінку — та сама шуба, яку після примірки вже не знімеш. Світлий підбір натурального соболя й ефектна довжина, що не залишає байдужим нікого.",
+   "details": [
+    "PREMIUM Sable, хутро NAFA",
+    "Довжина 65 см",
+    "Повноцінний рукав",
+    "Скошений комір",
+    "Останній у цьому відтінку"
+   ],
+   "colors": [
+    {
+     "name": "Світлий соболь",
+     "hex": "#9a7a5c",
+     "photos": [
+      "DgFHokIAb4R_0",
+      "V_DgFHokIAb4R_1"
+     ]
+    }
+   ],
+   "photos": [
+    "DgFHokIAb4R_0",
+    "V_DgFHokIAb4R_1"
+   ],
+   "source": "DgFHokIAb4R",
+   "date": "2026-11-23",
+   "isNew": true
+  },
+  {
+   "slug": "sobol-dark-70",
+   "name": "Соболь Dark зі сивиною",
+   "category": "sable",
+   "status": "one",
+   "sizes": [
+    "One size"
+   ],
+   "lead": "Останній Dark Sable ми показали в червні, але запитів було стільки, що ми включили його й у зимову колекцію. Ідеальний соболь із благородною сивиною, що просвічує, — поєднання елегантного силуету, комфорту та статусу.",
+   "details": [
+    "Натуральний соболь Dark",
+    "Благородна сивина",
+    "Довжина 70 см",
+    "One size"
+   ],
+   "colors": [
+    {
+     "name": "Dark",
+     "hex": "#3e3026",
+     "photos": [
+      "DfW0c5YkTGU_0",
+      "DfW0c5YkTGU_1",
+      "DfW0c5YkTGU_2"
+     ]
+    }
+   ],
+   "photos": [
+    "DfW0c5YkTGU_0",
+    "DfW0c5YkTGU_1",
+    "DfW0c5YkTGU_2"
+   ],
+   "source": "DfW0c5YkTGU",
+   "date": "2026-11-05",
+   "isNew": true
+  },
+  {
+   "slug": "sobol-dark-shal",
+   "name": "Соболь Dark з коміром-шаллю",
+   "category": "sable",
+   "status": "one",
+   "sizes": [],
+   "lead": "Dark Sable — класика, яка завжди виглядає дорого. Преміальний соболь, комір-шаль і повноцінний рукав. Класичний силует, що не потребує зайвого.",
+   "details": [
+    "Преміальний соболь",
+    "Довжина 65 см",
+    "Комір-шаль",
+    "Повноцінний рукав",
+    "Одна модель у наявності",
+    "Зріст моделі — 164 см"
+   ],
+   "colors": [
+    {
+     "name": "Dark",
+     "hex": "#2f241d",
+     "photos": [
+      "V_DeCq3MoxVAu_3",
+      "V_DeCq3MoxVAu_6",
+      "V_DeCq3MoxVAu_1"
+     ]
+    }
+   ],
+   "photos": [
+    "V_DeCq3MoxVAu_3",
+    "V_DeCq3MoxVAu_6",
+    "V_DeCq3MoxVAu_1"
+   ],
+   "source": "DeCq3MoxVAu",
+   "date": "2026-10-03",
+   "isNew": false
+  },
+  {
+   "slug": "sobol-z-syvynoiu",
+   "name": "Соболина шуба з сивиною",
+   "category": "sable",
+   "status": "in",
+   "sizes": [],
+   "lead": "Кожен соболь іде з такою швидкістю, що ми впевнені: і ця модель надовго не затримається. Сивина, що просвітлює хутро, та ефектна довжина — поєднання, яке нікого не залишає байдужим.",
+   "details": [
+    "PREMIUM Sable",
+    "Сивина, що просвічує",
+    "Ефектна довжина"
+   ],
+   "colors": [
+    {
+     "name": "Сивий соболь",
+     "hex": "#5b4a3e",
+     "photos": [
+      "DfmnekjxeOI_0"
+     ]
+    }
+   ],
+   "photos": [
+    "DfmnekjxeOI_0"
+   ],
+   "source": "DfmnekjxeOI",
+   "date": "2026-11-11",
+   "isNew": true
+  },
+  {
+   "slug": "sobol-dark-75",
+   "name": "Соболь PREMIUM dark fur, 75 см",
+   "category": "sable",
+   "status": "in",
+   "sizes": [
+    "XS",
+    "S",
+    "M"
+   ],
+   "lead": "Шуба з натурального соболя — ще одна унікальна PREMIUM-модель у колекції FURS_UA. Темний підбір, подовжений силует і кількість, обмежена кількома виробами.",
+   "details": [
+    "Натуральний соболь PREMIUM dark fur",
+    "Довжина 75 см",
+    "Розміри XS / S / M",
+    "Кількість обмежена"
+   ],
+   "colors": [
+    {
+     "name": "Dark",
+     "hex": "#4b3a2f",
+     "photos": [
+      "V_DejDYnXR_Ld_3",
+      "V_DejDYnXR_Ld_6",
+      "V_DejDYnXR_Ld_1"
+     ]
+    }
+   ],
+   "photos": [
+    "V_DejDYnXR_Ld_3",
+    "V_DejDYnXR_Ld_6",
+    "V_DejDYnXR_Ld_1"
+   ],
+   "source": "DejDYnXR_Ld",
+   "date": "2026-10-16",
+   "isNew": false
+  },
+  {
+   "slug": "sobol-lavender-svitlyi",
+   "name": "Соболь Lavender світлого підбору",
+   "category": "sable",
+   "status": "one",
+   "sizes": [],
+   "lead": "Вишуканий відтінок, благородне хутро й та сама розкіш, яка не б’є по бюджету. Для кожного виробу FURS_UA ми пропонуємо довічне обслуговування та гарантію — приходьте на особисту примірку й побачте хутро наживо.",
+   "details": [
+    "Натуральний соболь Lavender",
+    "Світлий підбір",
+    "Довічне обслуговування та гарантія",
+    "Особиста примірка в шоурумі"
+   ],
+   "colors": [
+    {
+     "name": "Lavender",
+     "hex": "#a08a76",
+     "photos": [
+      "V_Deb5XhzN4Zi_4",
+      "V_Deb5XhzN4Zi_6",
+      "V_Deb5XhzN4Zi_3"
+     ]
+    }
+   ],
+   "photos": [
+    "V_Deb5XhzN4Zi_4",
+    "V_Deb5XhzN4Zi_6",
+    "V_Deb5XhzN4Zi_3"
+   ],
+   "source": "Deb5XhzN4Zi",
+   "date": "2026-10-13",
+   "isNew": false
+  },
+  {
+   "slug": "sobol-lavender-shal",
+   "name": "Соболина шуба Lavender з шаллю",
+   "category": "sable",
+   "status": "one",
+   "sizes": [],
+   "lead": "Соболина шуба у відтінку Lavender світлого підбору: пошив із самців і комір-шаль. Без повтору — одна модель у шоурумі.",
+   "details": [
+    "Натуральний соболь",
+    "Світлий підбір",
+    "Пошив із самців",
+    "Комір-шаль",
+    "Без повтору",
+    "Зріст моделі — 164 см"
+   ],
+   "colors": [
+    {
+     "name": "Lavender",
+     "hex": "#8f7a66",
+     "photos": [
+      "V_Dca_aFPNZYJ_2",
+      "V_Dca_aFPNZYJ_5",
+      "V_Dca_aFPNZYJ_0"
+     ]
+    }
+   ],
+   "photos": [
+    "V_Dca_aFPNZYJ_2",
+    "V_Dca_aFPNZYJ_5",
+    "V_Dca_aFPNZYJ_0"
+   ],
+   "source": "Dca_aFPNZYJ",
+   "date": "2026-08-24",
+   "isNew": false
+  },
+  {
+   "slug": "korotki-soboli-bestseller",
+   "name": "Короткий соболь — bestseller 26/27",
+   "category": "sable",
+   "status": "in",
+   "sizes": [],
+   "lead": "Короткі соболині шуби — бестселер зими 26/27. Ефектні моделі з натурального соболя, у яких поєднуються розкіш, комфорт і сучасний стиль. Актуальні фасони та великий вибір відтінків у наявності.",
+   "details": [
+    "Натуральний соболь",
+    "Укорочена довжина",
+    "Великий вибір відтінків",
+    "Примірка в усіх містах України"
+   ],
+   "colors": [
+    {
+     "name": "Золотистий",
+     "hex": "#a57d55",
+     "photos": [
+      "V_DgPu5wax-3q_0",
+      "V_DgPu5wax-3q_7",
+      "V_DgPu5wax-3q_3"
+     ]
+    }
+   ],
+   "photos": [
+    "V_DgPu5wax-3q_0",
+    "V_DgPu5wax-3q_7",
+    "V_DgPu5wax-3q_3"
+   ],
+   "source": "DgPu5wax-3q",
+   "date": "2026-11-27",
+   "isNew": true
+  },
+  {
+   "slug": "sobol-kunytsia-50",
+   "name": "Укорочена шубка соболь / куниця, 50 см",
+   "category": "sable",
+   "status": "in",
+   "sizes": [],
+   "lead": "Новинка у світі автоледі: укорочені шубки з натуральної куниці та соболя. Діагональний пошив, скошений комір і укорочений рукав — ідеальна посадка для міста та авто.",
+   "details": [
+    "Хутро: соболь / куниця",
+    "Довжина 50 см",
+    "Укорочений рукав",
+    "Пошив по діагоналі",
+    "Скошений комір",
+    "Відео без фільтрів · зріст моделі — 164 см"
+   ],
+   "colors": [
+    {
+     "name": "Медовий",
+     "hex": "#a3764a",
+     "photos": [
+      "DfPHbhYkZrh_0",
+      "DfPHbhYkZrh_1",
+      "DfPHbhYkZrh_2"
+     ]
+    }
+   ],
+   "photos": [
+    "DfPHbhYkZrh_0",
+    "DfPHbhYkZrh_1",
+    "DfPHbhYkZrh_2"
+   ],
+   "source": "DfPHbhYkZrh",
+   "date": "2026-11-02",
+   "isNew": true
+  },
+  {
+   "slug": "shokoladnyi-sobol-maxi",
+   "name": "Шоколадний соболь максі",
+   "category": "sable",
+   "status": "in",
+   "sizes": [],
+   "lead": "Шоколадний відтінок, довжина максі й натуральне хутро соболя — поєднання, що особливо красиво розкривається взимку. Наші шуби створені лише з преміальних матеріалів і тримають морози до −20 °C.",
+   "details": [
+    "Натуральний соболь",
+    "Довжина максі",
+    "Тепло до −20 °C"
+   ],
+   "colors": [
+    {
+     "name": "Шоколад",
+     "hex": "#3b2a20",
+     "photos": [
+      "DfhAD6skR4x_2",
+      "DfhAD6skR4x_1",
+      "DfhAD6skR4x_0"
+     ]
+    }
+   ],
+   "photos": [
+    "DfhAD6skR4x_2",
+    "DfhAD6skR4x_1",
+    "DfhAD6skR4x_0"
+   ],
+   "source": "DfhAD6skR4x",
+   "date": "2026-11-09",
+   "isNew": false
+  },
+  {
+   "slug": "sobolyna-shuba-kolektsiia-26-27",
+   "name": "Соболина шуба максі — колекція 26/27",
+   "category": "sable",
+   "status": "in",
+   "sizes": [],
+   "lead": "Модель із фотосесії нової колекції: роскішне хутро, ідеальний силует і та сама естетика FURS_UA. Довга соболина шуба, навколо якої будується весь образ.",
+   "details": [
+    "Натуральний соболь",
+    "Довжина максі",
+    "Колекція 2026/27"
+   ],
+   "colors": [
+    {
+     "name": "Коньяк",
+     "hex": "#5a3a26",
+     "photos": [
+      "Db780csDQ_m_0",
+      "Db780csDQ_m_2",
+      "Db780csDQ_m_4",
+      "Db780csDQ_m_1"
+     ]
+    }
+   ],
+   "photos": [
+    "Db780csDQ_m_0",
+    "Db780csDQ_m_2",
+    "Db780csDQ_m_4",
+    "Db780csDQ_m_1"
+   ],
+   "source": "Db780csDQ_m",
+   "date": "2026-08-12",
+   "isNew": false
+  },
+  {
+   "slug": "tonovana-kunytsia-75",
+   "name": "Тонована куниця, 75 см",
+   "category": "marten",
+   "status": "one",
+   "sizes": [
+    "XS",
+    "S",
+    "M"
+   ],
+   "lead": "TONED MARTEN by FURS_UA — ексклюзивна модель із натуральної тонованої куниці. Комір-шаль, поперечний пошив та ідеальна посадка, італійське тонування й преміальна якість. Єдиний виріб — без повтору.",
+   "details": [
+    "Натуральна куниця, італійське тонування",
+    "Довжина 75 см",
+    "Комір-шаль",
+    "Поперечний пошив",
+    "Розміри XS / S / M",
+    "Єдиний виріб"
+   ],
+   "colors": [
+    {
+     "name": "Шоколад",
+     "hex": "#3a2a22",
+     "photos": [
+      "V_DgZ5vZqxwBx_3",
+      "V_DgZ5vZqxwBx_1",
+      "V_DgZ5vZqxwBx_6"
+     ]
+    }
+   ],
+   "photos": [
+    "V_DgZ5vZqxwBx_3",
+    "V_DgZ5vZqxwBx_1",
+    "V_DgZ5vZqxwBx_6"
+   ],
+   "source": "DgZ5vZqxwBx",
+   "date": "2026-12-01",
+   "isNew": true
+  },
+  {
+   "slug": "baum-marten-lavender",
+   "name": "Куниця Baum Marten Lavender",
+   "category": "marten",
+   "status": "one",
+   "sizes": [],
+   "lead": "Шуба, яку розпродали буквально за кілька тижнів після анонсу. Рідкісна куниця Baum Marten у відтінку Lavender — темний і світлий підбір, ефектна довжина. Останнє надходження цього сезону, повтору не буде.",
+   "details": [
+    "PREMIUM Baum Marten",
+    "Довжина 70 см",
+    "Приховані кишені",
+    "Комір: шаль або скошений",
+    "Останні вироби сезону"
+   ],
+   "colors": [
+    {
+     "name": "Lavender",
+     "hex": "#86705f",
+     "photos": [
+      "DfUtLD8jSN2_0",
+      "DfefL6oRW-f_0",
+      "DfUtLD8jSN2_1"
+     ]
+    }
+   ],
+   "photos": [
+    "DfUtLD8jSN2_0",
+    "DfefL6oRW-f_0",
+    "DfUtLD8jSN2_1"
+   ],
+   "source": "DfUtLD8jSN2",
+   "date": "2026-11-08",
+   "isNew": true
+  },
+  {
+   "slug": "liuksova-kunytsia-temna",
+   "name": "Люксова куниця темного підбору",
+   "category": "marten",
+   "status": "one",
+   "sizes": [],
+   "lead": "CLASSIC MARTEN by FURS_UA — розкіш, яка говорить сама за себе. Люксова куниця темного підбору, класичний пошив і бездоганна посадка. Носіть із поясом або без — елегантність у кожному силуеті.",
+   "details": [
+    "Люксова куниця",
+    "Довжина 65 см",
+    "Повноцінний рукав",
+    "Класичний пошив",
+    "З поясом або без",
+    "Одна в наявності",
+    "Зріст моделі — 164 см"
+   ],
+   "colors": [
+    {
+     "name": "Темний підбір",
+     "hex": "#6b4a30",
+     "photos": [
+      "DeRRAIOkY3O_0",
+      "DeRRAIOkY3O_1",
+      "V_Der0wkgRlMm_7"
+     ]
+    }
+   ],
+   "photos": [
+    "DeRRAIOkY3O_0",
+    "DeRRAIOkY3O_1",
+    "V_Der0wkgRlMm_7"
+   ],
+   "source": "DeRRAIOkY3O",
+   "date": "2026-10-09",
+   "isNew": false
+  },
+  {
+   "slug": "stone-marten",
+   "name": "Stone Marten — bestseller",
+   "category": "marten",
+   "status": "in",
+   "sizes": [],
+   "lead": "STONE MARTEN by FURS_UA — бестселер колекції. Натуральна куниця, пошитa в Греції: широкий рукав, скошений комір і приспущена пройма. Дві довжини на вибір.",
+   "details": [
+    "Натуральна куниця",
+    "Пошив — Греція",
+    "Довжина 65 / 75 см",
+    "Широкий рукав",
+    "Скошений комір",
+    "Приспущена пройма",
+    "Кількість обмежена"
+   ],
+   "colors": [
+    {
+     "name": "Stone",
+     "hex": "#6e5b4c",
+     "photos": [
+      "V_DejEjqWxBMc_5",
+      "V_DejEjqWxBMc_7",
+      "V_DejEjqWxBMc_2"
+     ]
+    }
+   ],
+   "photos": [
+    "V_DejEjqWxBMc_5",
+    "V_DejEjqWxBMc_7",
+    "V_DejEjqWxBMc_2"
+   ],
+   "source": "DejEjqWxBMc",
+   "date": "2026-10-16",
+   "isNew": false
+  },
+  {
+   "slug": "lavender-temnyi-pidbir-70",
+   "name": "Куниця Lavender темного підбору",
+   "category": "marten",
+   "status": "in",
+   "sizes": [],
+   "lead": "Новинка сезону — Lavender темного підбору. Цільнокроєна модель із рукавом по діагоналі: носіть під пояс або вільно.",
+   "details": [
+    "Lavender, темний підбір",
+    "Довжина 70 см",
+    "Під пояс / без пояса",
+    "Цільнокроєна",
+    "Рукав по діагоналі",
+    "Зріст моделі — 164 см"
+   ],
+   "colors": [
+    {
+     "name": "Lavender",
+     "hex": "#7a6455",
+     "photos": [
+      "V_Dclf1X6N5PY_5",
+      "V_Dclf1X6N5PY_1",
+      "V_Dclf1X6N5PY_6"
+     ]
+    }
+   ],
+   "photos": [
+    "V_Dclf1X6N5PY_5",
+    "V_Dclf1X6N5PY_1",
+    "V_Dclf1X6N5PY_6"
+   ],
+   "source": "Dclf1X6N5PY",
+   "date": "2026-08-28",
+   "isNew": false
+  },
+  {
+   "slug": "lavender-stiika-75",
+   "name": "Lavender з коміром-стійкою",
+   "category": "marten",
+   "status": "one",
+   "sizes": [
+    "46"
+   ],
+   "lead": "Подовжена модель Lavender з коміром-стійкою та приспущеною проймою. Без повтору — один розмір у шоурумі.",
+   "details": [
+    "Комір-стійка",
+    "Довжина 75 см",
+    "Приспущена пройма",
+    "Розмір 46",
+    "Без повтору",
+    "Зріст моделі — 164 см"
+   ],
+   "colors": [
+    {
+     "name": "Lavender",
+     "hex": "#8c7663",
+     "photos": [
+      "V_DcleMoxNU9F_7",
+      "V_DcleMoxNU9F_0",
+      "V_DcleMoxNU9F_4"
+     ]
+    }
+   ],
+   "photos": [
+    "V_DcleMoxNU9F_7",
+    "V_DcleMoxNU9F_0",
+    "V_DcleMoxNU9F_4"
+   ],
+   "source": "DcleMoxNU9F",
+   "date": "2026-08-28",
+   "isNew": false
+  },
+  {
+   "slug": "dovha-kunytsia",
+   "name": "Довга шуба з куниці",
+   "category": "marten",
+   "status": "in",
+   "sizes": [],
+   "lead": "Шуби з натуральної куниці — вибір тих, хто цінує розкіш і статус. Ідеальна м’якість, благородний блиск і стиль, що завжди в тренді.",
+   "details": [
+    "Натуральна куниця",
+    "Довжина максі",
+    "Різні лекала та розміри"
+   ],
+   "colors": [
+    {
+     "name": "Пісочний",
+     "hex": "#8a6f55",
+     "photos": [
+      "V_DN5czqaiG6B_6",
+      "DN2uzTnUERT_0",
+      "DN2uzTnUERT_2",
+      "V_DN5czqaiG6B_3"
+     ]
+    }
+   ],
+   "photos": [
+    "V_DN5czqaiG6B_6",
+    "DN2uzTnUERT_0",
+    "DN2uzTnUERT_2",
+    "V_DN5czqaiG6B_3"
+   ],
+   "source": "DN2uzTnUERT",
+   "date": "2025-08-27",
+   "isNew": false
+  },
+  {
+   "slug": "kunytsia-zolotysta",
+   "name": "Куниця золотистого відтінку",
+   "category": "marten",
+   "status": "in",
+   "sizes": [],
+   "lead": "Подовжена шуба з куниці в теплому золотистому відтінку: горизонтальна викладка хутра, об’ємний комір і широкий рукав.",
+   "details": [
+    "Натуральна куниця",
+    "Подовжена модель",
+    "Широкий рукав"
+   ],
+   "colors": [
+    {
+     "name": "Золотистий",
+     "hex": "#b08356",
+     "photos": [
+      "V_DEMbDnhNyJ3_2",
+      "V_DEMbDnhNyJ3_1",
+      "V_DEMbDnhNyJ3_6",
+      "V_DEMbDnhNyJ3_7"
+     ]
+    }
+   ],
+   "photos": [
+    "V_DEMbDnhNyJ3_2",
+    "V_DEMbDnhNyJ3_1",
+    "V_DEMbDnhNyJ3_6",
+    "V_DEMbDnhNyJ3_7"
+   ],
+   "source": "DEMbDnhNyJ3",
+   "date": "2024-12-30",
+   "isNew": false
+  },
+  {
+   "slug": "norka-z-komirom-z-rysi-brown",
+   "name": "Норка Brown з коміром із рисі",
+   "category": "mink",
+   "status": "one",
+   "sizes": [],
+   "lead": "Ефектне поєднання натуральної рисі та преміальної норки в кольорі Brown. Подовжена модель із повноцінним рукавом і елегантним коміром — носіть із поясом або без. Аукціонне хутро NAFA. Єдиний виріб — без повтору.",
+   "details": [
+    "Норка + комір із натуральної рисі",
+    "Хутро NAFA",
+    "Цільнокроєна, широкий рукав",
+    "М’яке плюшеве хутро",
+    "З поясом або без",
+    "Єдиний виріб",
+    "Зріст моделі — 164 см"
+   ],
+   "colors": [
+    {
+     "name": "Brown",
+     "hex": "#5a4334",
+     "photos": [
+      "De9KsENkVaR_0",
+      "V_DgXUL2LRfWO_3",
+      "De9KsENkVaR_2",
+      "V_DgXUL2LRfWO_7",
+      "De9KsENkVaR_3"
+     ]
+    }
+   ],
+   "photos": [
+    "De9KsENkVaR_0",
+    "V_DgXUL2LRfWO_3",
+    "De9KsENkVaR_2",
+    "V_DgXUL2LRfWO_7",
+    "De9KsENkVaR_3"
+   ],
+   "source": "DgXUL2LRfWO",
+   "date": "2026-11-30",
+   "isNew": true
+  },
+  {
+   "slug": "kombinovana-norka-rys",
+   "name": "Комбінована шуба: норка та рись",
+   "category": "mink",
+   "status": "in",
+   "sizes": [],
+   "lead": "Ексклюзивне поєднання натуральної норки та розкішного коміра з рисі. Діагональна викладка хутра, цільнокроєна модель і пошив із самців.",
+   "details": [
+    "Натуральний відтінок",
+    "Діагональна викладка",
+    "Довжина 65 см",
+    "Пошив із самців",
+    "Приспущена пройма",
+    "Зріст моделі — 164 см"
+   ],
+   "colors": [
+    {
+     "name": "Натуральний",
+     "hex": "#cdb79a",
+     "photos": [
+      "V_Deb6Mo0txnc_1",
+      "V_Deb6Mo0txnc_5",
+      "V_Deb6Mo0txnc_0"
+     ]
+    }
+   ],
+   "photos": [
+    "V_Deb6Mo0txnc_1",
+    "V_Deb6Mo0txnc_5",
+    "V_Deb6Mo0txnc_0"
+   ],
+   "source": "Deb6Mo0txnc",
+   "date": "2026-10-13",
+   "isNew": false
+  },
+  {
+   "slug": "norka-avtoledi-perlyna",
+   "name": "Норка-автоледі «Перлина» з капюшоном",
+   "category": "mink",
+   "status": "in",
+   "sizes": [],
+   "lead": "Класика у світі автоледі: ніжна норкова шуба перлинного кольору з капюшоном і плюшевим хутром. Відео знято без фільтрів.",
+   "details": [
+    "Норка",
+    "Довжина 60 см (автоледі)",
+    "Спущена пройма",
+    "Капюшон",
+    "Плюшеве хутро",
+    "Зріст моделі — 164 см"
+   ],
+   "colors": [
+    {
+     "name": "Перлинний",
+     "hex": "#e7dfd2",
+     "photos": [
+      "DfRsKEZkWYl_1",
+      "DfRsKEZkWYl_2"
+     ]
+    }
+   ],
+   "photos": [
+    "DfRsKEZkWYl_1",
+    "DfRsKEZkWYl_2"
+   ],
+   "source": "DfRsKEZkWYl",
+   "date": "2026-11-03",
+   "isNew": true
+  },
+  {
+   "slug": "pliusheva-norka-z-kapiushonom",
+   "name": "Плюшева норка з капюшоном",
+   "category": "mink",
+   "status": "one",
+   "sizes": [],
+   "lead": "Розкіш у кожній деталі — від оксамитової фактури до бездоганного силуету. Натуральна норка з ексклюзивним тонуванням, пошита з самців. Без повторів, лише ексклюзивні вироби.",
+   "details": [
+    "Натуральна норка, пошив із самців",
+    "Ексклюзивне тонування",
+    "Діагональна викладка",
+    "Об’ємний капюшон",
+    "Довжина 65–70 см",
+    "Зріст моделі — 164 см"
+   ],
+   "colors": [
+    {
+     "name": "Блакитний",
+     "hex": "#5f9fc4",
+     "photos": [
+      "Deb7HhaNotq_0"
+     ]
+    }
+   ],
+   "photos": [
+    "Deb7HhaNotq_0"
+   ],
+   "source": "Deb7HhaNotq",
+   "date": "2026-10-13",
+   "isNew": false
+  },
+  {
+   "slug": "norkovyi-khalat",
+   "name": "Норковий халат",
+   "category": "mink",
+   "status": "in",
+   "sizes": [],
+   "lead": "Класичний норковий халат із нової колекції: хутро NAFA, довжина в підлогу й пояс. Ще одна унікальна PREMIUM-річ, яку хочеться вдягати й не хочеться знімати.",
+   "details": [
+    "Норка, хутро NAFA",
+    "Довжина максі",
+    "Пояс"
+   ],
+   "colors": [
+    {
+     "name": "Кавовий",
+     "hex": "#7b5e4a",
+     "photos": [
+      "V_De9Lvxgx11D_4",
+      "V_De9Lvxgx11D_1",
+      "V_De9Lvxgx11D_6"
+     ]
+    }
+   ],
+   "photos": [
+    "V_De9Lvxgx11D_4",
+    "V_De9Lvxgx11D_1",
+    "V_De9Lvxgx11D_6"
+   ],
+   "source": "De9Lvxgx11D",
+   "date": "2026-10-26",
+   "isNew": false
+  },
+  {
+   "slug": "kanadska-norka-krestovka",
+   "name": "Канадська норка «крестовка»",
+   "category": "mink",
+   "status": "in",
+   "sizes": [
+    "XS",
+    "S",
+    "M"
+   ],
+   "lead": "Рідкісне хутро канадської норки «крестовка» — нефарбоване й нетоноване, лише натуральний відтінок. Цільнокроєна модель зі скошеним коміром, пошив із самців. Дві довжини.",
+   "details": [
+    "Канадська норка",
+    "Натуральна, не фарбована",
+    "Довжина 120 / 65 см",
+    "Скошений комір",
+    "Розміри XS / S / M",
+    "Пошив із самців"
+   ],
+   "colors": [
+    {
+     "name": "Крестовка",
+     "hex": "#d9d6d2",
+     "photos": [
+      "V_DcTHTXKNZms_4",
+      "V_DcTHTXKNZms_2",
+      "V_DcTHTXKNZms_7"
+     ]
+    }
+   ],
+   "photos": [
+    "V_DcTHTXKNZms_4",
+    "V_DcTHTXKNZms_2",
+    "V_DcTHTXKNZms_7"
+   ],
+   "source": "DcTHTXKNZms",
+   "date": "2026-08-21",
+   "isNew": false
+  },
+  {
+   "slug": "norkove-palto-110-125",
+   "name": "Норкове пальто 110 / 125 см",
+   "category": "mink",
+   "status": "in",
+   "sizes": [],
+   "lead": "Норкове пальто з широких шкур: пошив із самців, повноцінний рукав і плюшеве хутро. Носіть під пояс або вільно. Натуральні відтінки — чорний, коричневий, сірий, білий, блакитний.",
+   "details": [
+    "Норка, широкі шкури",
+    "Довжина 110 / 125 см",
+    "Пошив із самців",
+    "Повноцінний рукав",
+    "Під пояс / без пояса",
+    "Кольори: чорний, коричневий, сірий, білий, блакитний"
+   ],
+   "colors": [
+    {
+     "name": "Сіро-блакитний",
+     "hex": "#a9b0b8",
+     "photos": [
+      "V_DcOSPPFtJSz_5",
+      "V_DcOSPPFtJSz_2"
+     ]
+    },
+    {
+     "name": "Палітра відтінків",
+     "hex": "#6b5444",
+     "photos": [
+      "Dc1VG0_NTz2_0"
+     ]
+    }
+   ],
+   "photos": [
+    "V_DcOSPPFtJSz_5",
+    "V_DcOSPPFtJSz_2",
+    "Dc1VG0_NTz2_0"
+   ],
+   "source": "Dc1VG0_NTz2",
+   "date": "2026-09-03",
+   "isNew": false
+  },
+  {
+   "slug": "chorna-norka-65",
+   "name": "Чорна норкова шуба, 65 см",
+   "category": "mink",
+   "status": "in",
+   "sizes": [],
+   "lead": "Норкова шуба кольору black: скошений комір, затяжки на рукавах і внизу, пошив із самців. Носіть під пояс або без нього.",
+   "details": [
+    "Норка black",
+    "Довжина 65 см",
+    "Скошений комір",
+    "Затяжки на рукавах і внизу",
+    "Пошив із самців",
+    "Зріст моделі — 164 см"
+   ],
+   "colors": [
+    {
+     "name": "Black",
+     "hex": "#141210",
+     "photos": [
+      "V_Dca_4TtNR_f_3",
+      "V_Dca_4TtNR_f_1",
+      "V_Dca_4TtNR_f_7"
+     ]
+    }
+   ],
+   "photos": [
+    "V_Dca_4TtNR_f_3",
+    "V_Dca_4TtNR_f_1",
+    "V_Dca_4TtNR_f_7"
+   ],
+   "source": "Dca_4TtNR_f",
+   "date": "2026-08-24",
+   "isNew": false
+  },
+  {
+   "slug": "norkovyi-zhaket",
+   "name": "Норковий жакет",
+   "category": "mink",
+   "status": "in",
+   "sizes": [],
+   "lead": "Короткий норковий жакет із широким рукавом — краса починається з деталей. Приміряйте в шоурумі в Харкові або Києві.",
+   "details": [
+    "Норка",
+    "Укорочена модель",
+    "Широкий рукав"
+   ],
+   "colors": [
+    {
+     "name": "Шоколад",
+     "hex": "#4a3427",
+     "photos": [
+      "V_DbnLLEHtIO1_6",
+      "V_DbnLLEHtIO1_3"
+     ]
+    }
+   ],
+   "photos": [
+    "V_DbnLLEHtIO1_6",
+    "V_DbnLLEHtIO1_3"
+   ],
+   "source": "DbnLLEHtIO1",
+   "date": "2026-08-04",
+   "isNew": false
+  },
+  {
+   "slug": "shuba-z-rysi-z-kapiushonom",
+   "name": "Шуба з рисі з капюшоном",
+   "category": "rare",
+   "status": "one",
+   "sizes": [],
+   "lead": "Розкішна шуба з натурального хутра рисі. Ми передбачили все — тому зробили її з величезним капюшоном і повноцінним рукавом. В єдиному екземплярі.",
+   "details": [
+    "Натуральна рись",
+    "Великий капюшон",
+    "Повноцінний рукав",
+    "Єдиний екземпляр"
+   ],
+   "colors": [
+    {
+     "name": "Рись",
+     "hex": "#c9a98a",
+     "photos": [
+      "DgKTOnVAFQs_0",
+      "DgKTOnVAFQs_1"
+     ]
+    }
+   ],
+   "photos": [
+    "DgKTOnVAFQs_0",
+    "DgKTOnVAFQs_1"
+   ],
+   "source": "DgKTOnVAFQs",
+   "date": "2026-11-25",
+   "isNew": true
+  },
+  {
+   "slug": "chornoburka",
+   "name": "Шуба з чорнобурки",
+   "category": "rare",
+   "status": "in",
+   "sizes": [],
+   "lead": "Ідеальний фасон із чорнобурки власного виробництва з нової колекції. Хутро NAFA, об’ємний комір і пояс — ще одна PREMIUM-модель, яку хочеться носити й зовсім не хочеться знімати.",
+   "details": [
+    "Натуральна чорнобурка, хутро NAFA",
+    "Власне виробництво",
+    "Об’ємний комір",
+    "Пояс"
+   ],
+   "colors": [
+    {
+     "name": "Срібляста",
+     "hex": "#5d5f63",
+     "photos": [
+      "DcLVFaPDU9-_1",
+      "DfH-vUEjO8M_2",
+      "DcLVFaPDU9-_4",
+      "DdZnt90gH9O_0",
+      "DfH-vUEjO8M_1"
+     ]
+    }
+   ],
+   "photos": [
+    "DcLVFaPDU9-_1",
+    "DfH-vUEjO8M_2",
+    "DcLVFaPDU9-_4",
+    "DdZnt90gH9O_0",
+    "DfH-vUEjO8M_1"
+   ],
+   "source": "DfH-vUEjO8M",
+   "date": "2026-10-30",
+   "isNew": true
+  },
+  {
+   "slug": "shynshyla",
+   "name": "Шуба з шиншили",
+   "category": "rare",
+   "status": "one",
+   "sizes": [
+    "S"
+   ],
+   "lead": "Натуральна шиншила, бездоганний силует і той рівень елегантності, що не потребує гучних слів. Два вироби — з коміром-шаллю та коміром-стійкою.",
+   "details": [
+    "Натуральна шиншила",
+    "Комір: шаль або стійка",
+    "Розмір S",
+    "Без повтору"
+   ],
+   "colors": [
+    {
+     "name": "Шиншила",
+     "hex": "#7d8086",
+     "photos": [
+      "DbsU8OdjdJx_0",
+      "DbsU8OdjdJx_1",
+      "DbsU8OdjdJx_2",
+      "Dc8HecQRocu_0"
+     ]
+    }
+   ],
+   "photos": [
+    "DbsU8OdjdJx_0",
+    "DbsU8OdjdJx_1",
+    "DbsU8OdjdJx_2",
+    "Dc8HecQRocu_0"
+   ],
+   "source": "DbsU8OdjdJx",
+   "date": "2026-08-06",
+   "isNew": false
+  },
+  {
+   "slug": "shynshyla-stiika-65",
+   "name": "Шиншила з коміром-стійкою, 65 см",
+   "category": "rare",
+   "status": "one",
+   "sizes": [
+    "46"
+   ],
+   "lead": "Шуба з шиншили вільного крою з коміром-стійкою та накладними кишенями. Одна в наявності — без повтору.",
+   "details": [
+    "Натуральна шиншила",
+    "Довжина 65 см",
+    "Комір-стійка",
+    "Накладні кишені",
+    "Вільний крій",
+    "Розмір 46"
+   ],
+   "colors": [
+    {
+     "name": "Шиншила",
+     "hex": "#6f7278",
+     "photos": [
+      "V_DcPGXmCRyBh_4",
+      "V_DcPGXmCRyBh_6"
+     ]
+    }
+   ],
+   "photos": [
+    "V_DcPGXmCRyBh_4",
+    "V_DcPGXmCRyBh_6"
+   ],
+   "source": "DcPGXmCRyBh",
+   "date": "2026-08-19",
+   "isNew": false
+  },
+  {
+   "slug": "kurtka-z-lamy",
+   "name": "Курточка з лами",
+   "category": "rare",
+   "status": "in",
+   "sizes": [],
+   "lead": "Об’ємні курточки з довгого хутра лами — у наявності в усіх кольорах: від молочного й рожевого до графіту, оливки та м’ятного.",
+   "details": [
+    "Натуральне хутро лами",
+    "Укорочена модель",
+    "Великий вибір кольорів"
+   ],
+   "colors": [
+    {
+     "name": "Молочний",
+     "hex": "#f1ece2",
+     "photos": [
+      "DEc8gUJtzQt_0"
+     ]
+    },
+    {
+     "name": "Рожевий",
+     "hex": "#e0868f",
+     "photos": [
+      "DE65FV_Nt6m_0"
+     ]
+    }
+   ],
+   "photos": [
+    "DEc8gUJtzQt_0",
+    "DE65FV_Nt6m_0"
+   ],
+   "source": "DEQF0bqtC63",
+   "date": "2024-12-31",
+   "isNew": false
+  },
+  {
+   "slug": "zhylet-sobol-tortora-90",
+   "name": "Жилет із соболя Tortora, 90 см",
+   "category": "vests",
+   "status": "one",
+   "sizes": [
+    "One size"
+   ],
+   "lead": "Такий жилет — лише один. PREMIUM Tortora sable: золотистий відтінок натурального соболя та ефектна довжина. Об’ємне хутро, красива фактура й виразний силует роблять модель головним акцентом образу.",
+   "details": [
+    "Натуральний соболь Tortora",
+    "Довжина 90 см",
+    "Один розмір, без повтору"
+   ],
+   "colors": [
+    {
+     "name": "Tortora",
+     "hex": "#a98d6b",
+     "photos": [
+      "V_Df7xZ--xbO6_2",
+      "V_Df7xZ--xbO6_4",
+      "V_Df7xZ--xbO6_6"
+     ]
+    }
+   ],
+   "photos": [
+    "V_Df7xZ--xbO6_2",
+    "V_Df7xZ--xbO6_4",
+    "V_Df7xZ--xbO6_6"
+   ],
+   "source": "Df7xZ--xbO6",
+   "date": "2026-11-19",
+   "isNew": true
+  },
+  {
+   "slug": "zhylet-z-sobolia",
+   "name": "Жилет із соболя",
+   "category": "vests",
+   "status": "in",
+   "sizes": [],
+   "lead": "Розкішний соболь у всіх виконаннях: жилет — ще одна унікальна PREMIUM-річ у колекції FURS_UA, яку хочеться вдягати й не хочеться знімати.",
+   "details": [
+    "Натуральний соболь",
+    "Подовжена модель"
+   ],
+   "colors": [
+    {
+     "name": "Соболь",
+     "hex": "#8c6e52",
+     "photos": [
+      "Der18CckYPf_0",
+      "Der18CckYPf_1"
+     ]
+    }
+   ],
+   "photos": [
+    "Der18CckYPf_0",
+    "Der18CckYPf_1"
+   ],
+   "source": "Der18CckYPf",
+   "date": "2026-10-19",
+   "isNew": false
+  },
+  {
+   "slug": "uteplenyi-zhylet",
+   "name": "Утеплений жилет на затяжках",
+   "category": "vests",
+   "status": "in",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "lead": "Ідеальна посадка й максимум комфорту: утеплені жилети з регулюванням на затяжках і накладними кишенями. Два стильні кольори — сірий і коричневий.",
+   "details": [
+    "Утеплена модель",
+    "Регулювання на затяжках",
+    "Накладні кишені",
+    "Розміри XS–XL",
+    "Два кольори",
+    "Зріст моделі — 164 см"
+   ],
+   "colors": [
+    {
+     "name": "Сірий / коричневий",
+     "hex": "#8f8a84",
+     "photos": [
+      "DeRB6N7x9UV_0"
+     ]
+    }
+   ],
+   "photos": [
+    "DeRB6N7x9UV_0"
+   ],
+   "source": "DeRB6N7x9UV",
+   "date": "2026-10-09",
+   "isNew": false
+  },
+  {
+   "slug": "palto-z-komirom-z-rysi",
+   "name": "Пальто з коміром із рисі",
+   "category": "outer",
+   "status": "in",
+   "sizes": [
+    "XS/S",
+    "M/L"
+   ],
+   "lead": "Тут зайві слова. Пальто з родзинкою — натуральним хутряним коміром із рисі, що красиво обрамляє обличчя й додає образу розкоші без зайвих слів. Кількість обмежена.",
+   "details": [
+    "Комір із натуральної рисі",
+    "Довжина 130 см",
+    "Накладні кишені",
+    "Розрізи з боків",
+    "Розміри XS/S, M/L"
+   ],
+   "colors": [
+    {
+     "name": "Camel",
+     "hex": "#b88c62",
+     "photos": [
+      "DgFIDQukY8r_0",
+      "DgFIDQukY8r_1",
+      "DgFIDQukY8r_2"
+     ]
+    }
+   ],
+   "photos": [
+    "DgFIDQukY8r_0",
+    "DgFIDQukY8r_1",
+    "DgFIDQukY8r_2"
+   ],
+   "source": "DgFIDQukY8r",
+   "date": "2026-11-23",
+   "isNew": true
+  },
+  {
+   "slug": "palto-z-sobolem",
+   "name": "Пальто з соболем Lavender",
+   "category": "outer",
+   "status": "order",
+   "sizes": [],
+   "lead": "Lavender — соболь у відтінку, який неможливо не помітити. Преміальна тканина, хутряний комір на всю довжину й бездоганний лаконічний силует. Пошив під замовлення — 7 днів.",
+   "details": [
+    "Оздоблення: соболь Lavender",
+    "Довжина 75 см",
+    "Комір на всю довжину",
+    "Пошив під замовлення — 7 днів",
+    "Зріст моделі — 164 см"
+   ],
+   "colors": [
+    {
+     "name": "Camel",
+     "hex": "#b08a66",
+     "photos": [
+      "V_DeCqa64x0PT_2",
+      "V_DeCqa64x0PT_7",
+      "V_DeCqa64x0PT_4"
+     ]
+    }
+   ],
+   "photos": [
+    "V_DeCqa64x0PT_2",
+    "V_DeCqa64x0PT_7",
+    "V_DeCqa64x0PT_4"
+   ],
+   "source": "DeCqa64x0PT",
+   "date": "2026-10-03",
+   "isNew": false
+  },
+  {
+   "slug": "palto-z-pestsem",
+   "name": "Пальто з фінським песцем",
+   "category": "outer",
+   "status": "in",
+   "sizes": [],
+   "lead": "Колекція пальто з хутром фінського песця: довгі моделі 130 см і короткі 60–65 см зі знімним хутром. Під замовлення поставимо в комір будь-яке хутро.",
+   "details": [
+    "Хутро: фінський песець",
+    "Довжина 130 см або 60–65 см",
+    "Знімне хутро",
+    "Будь-яке хутро в комір — під замовлення"
+   ],
+   "colors": [
+    {
+     "name": "Молочний",
+     "hex": "#e6ded3",
+     "photos": [
+      "V_DH5MdXlNz6B_0",
+      "V_DH5MdXlNz6B_1"
+     ]
+    },
+    {
+     "name": "Чорний",
+     "hex": "#18161a",
+     "photos": [
+      "V_DH5MdXlNz6B_3",
+      "V_DH5MdXlNz6B_2"
+     ]
+    }
+   ],
+   "photos": [
+    "V_DH5MdXlNz6B_0",
+    "V_DH5MdXlNz6B_1",
+    "V_DH5MdXlNz6B_3",
+    "V_DH5MdXlNz6B_2"
+   ],
+   "source": "DH5MdXlNz6B",
+   "date": "2025-04-01",
+   "isNew": false
+  },
+  {
+   "slug": "kashemirovi-kurtky-z-khutrom",
+   "name": "Кашемірова куртка з хутром",
+   "category": "outer",
+   "status": "in",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "lead": "ITALIAN LUXURY — 100 % кашемір, італійський пошив і натуральне хутро норки, куниці та соболя. Благородні відтінки, моделі з капюшоном і без, двосторонні куртки — кожна знайде ту саму.",
+   "details": [
+    "100 % кашемір, Італія",
+    "Хутро: норка / куниця / соболь",
+    "З капюшоном і без",
+    "Двосторонні моделі",
+    "Розміри XS–XL",
+    "Зріст моделі — 164 см"
+   ],
+   "colors": [
+    {
+     "name": "Кавовий",
+     "hex": "#8b7565",
+     "photos": [
+      "DdWdIR3tF_4_0"
+     ]
+    },
+    {
+     "name": "Молочний",
+     "hex": "#ece7df",
+     "photos": [
+      "V_DdQm0PEtxrW_6",
+      "V_DdQm0PEtxrW_4"
+     ]
+    },
+    {
+     "name": "Сірий",
+     "hex": "#9aa1a8",
+     "photos": [
+      "V_DdQmBQ_tw-O_5",
+      "V_DdQmBQ_tw-O_1"
+     ]
+    }
+   ],
+   "photos": [
+    "DdWdIR3tF_4_0",
+    "V_DdQm0PEtxrW_6",
+    "V_DdQm0PEtxrW_4",
+    "V_DdQmBQ_tw-O_5",
+    "V_DdQmBQ_tw-O_1"
+   ],
+   "source": "DdWdIR3tF_4",
+   "date": "2026-09-16",
+   "isNew": false
+  },
+  {
+   "slug": "dzhynsovka-z-khutrom",
+   "name": "Джинсовка з хутром",
+   "category": "outer",
+   "status": "in",
+   "sizes": [
+    "S",
+    "M"
+   ],
+   "lead": "Утеплені джинсовки зі знімним хутром — на будь-який смак і колір: світлі й темні, з різним хутром. Тканина чорна або темно-сіра, довжина 55 см.",
+   "details": [
+    "Утеплена модель",
+    "Знімне хутро",
+    "Довжина 55 см",
+    "Розміри S / M",
+    "Без повтору"
+   ],
+   "colors": [
+    {
+     "name": "Блакитний денім",
+     "hex": "#8fa7c4",
+     "photos": [
+      "V_DIQS996tgZU_3",
+      "V_DIQS996tgZU_2"
+     ]
+    },
+    {
+     "name": "Чорний денім",
+     "hex": "#2a2b30",
+     "photos": [
+      "V_DIQS996tgZU_7",
+      "V_DcssaXNxLzB_3"
+     ]
+    }
+   ],
+   "photos": [
+    "V_DIQS996tgZU_3",
+    "V_DIQS996tgZU_2",
+    "V_DIQS996tgZU_7",
+    "V_DcssaXNxLzB_3"
+   ],
+   "source": "DcssaXNxLzB",
+   "date": "2026-08-31",
+   "isNew": false
+  }
+ ]
+}

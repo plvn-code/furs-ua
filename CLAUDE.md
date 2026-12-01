@@ -1,0 +1,43 @@
+# FURS_UA — online store (client project)
+
+Store for **FURS_UA** (Instagram @furs_ua, 25,5K followers, 5 193 posts + second account @furs_uaa; bio «ШУБЫ | КОЖАНЫЕ ИЗДЕЛИЯ | ПАЛЬТО | ЖИЛЕТЫ · LUXURY FUR ATELIER · Est. 2007 · Натуральный мех • Индивидуальный пошив · 📍Примерка: Харьков | ул. Клочковская, 93 · Киев | ЖК Manhattan · +380 (63) 196 7785»). Natural fur coats (sable, marten, mink, lynx, chinchilla, silver fox, llama), vests, coats with fur, cashmere jackets, denim jackets with fur. Showrooms in Kharkiv (ЖК «Німецький проєкт») and Kyiv; fittings in every city of Ukraine; instalments (shop/bank), crypto payments, worldwide delivery, lifetime service + guarantee. Orders in **Instagram Direct** / phone. The owner of this repo is a developer (studio Superio) building the site for the client.
+
+Brief (2026-12-01): premium, very high quality, beautiful; **white**; harmonious photo cards; **video background in the first block** (a beautiful fur video); references **manzari.com.ua** (video hero, centred thin logo, two big collection tiles) and **onebyone.ua** (layout, typography).
+
+**Talk to the user in Russian.** Site copy: **Ukrainian only** (captions are Russian — translated). Read `docs/STATUS.md` first.
+
+## Commands
+```bash
+./scripts/restart.sh                        # npm run build + restart production preview on :3050
+npm run dev -- -p 3051                      # dev
+npm run lint && npx tsc --noEmit            # must stay clean
+open -a "Google Chrome" http://localhost:3050
+~/Desktop/nudes/research/.venv/bin/python -I scripts/frames.py   # research/vid/<reel>.mp4 → research/raw/V_<code>_<k>.jpg (clean reel frames)
+~/Desktop/nudes/research/.venv/bin/python -I scripts/build.py    # scripts/catalog.py + research/raw → src/data/catalog.json + public/images
+~/Desktop/nudes/research/.venv/bin/python -I scripts/brand.py    # icon.png, apple-icon.png, opengraph-image.jpg (wordmark drawn with Baskerville)
+```
+`node_modules` is a symlink to `~/Desktop/nudes/node_modules` (same package.json) — the user's disk is tight. Base code copied from ~/Desktop/brillea (onebyone layout), reworked. ffmpeg = `imageio_ffmpeg` binary from the nudes venv. GitHub: plvn-code/furs-ua (public, `~/.local/bin/gh`). No Vercel yet. Commit + push after each finished task.
+
+## Design
+- **Logo = the brand's bag**: «FURS_UA» in a classic roman between two pairs of thin rules → `Wordmark` in `components/Brand.tsx`, live text in **Cormorant Garamond** (`--roman`, next/font, used only for the logo and a few roman display lines). UI font = **Commissioner** (onebyone's TT Norms Pro twin).
+- **Hero** (`components/Hero.tsx`): full-screen muted loop video — Pexels free clip #11928954 (woman in a white fur-hooded coat over a misty lake), slowed to 0.8×: `public/video/hero.mp4` (1920×1080) + `hero-m.mp4` (9:16 crop for phones) + posters. White logo + «Luxury fur atelier», CTAs, pause button. Header transparent over it.
+- Home (7 sections, premium rules from memory: light uppercase heads, no numbering/counters/emoji/marquee): hero → collections (manzari-style 2 big tiles Соболь/Куниця + 4 tiles) → new in (edit) → campaign «Нова колекція. Нові ікони.» (studio photos + the brand's backstage reel `public/video/backstage.mp4`) → statement «Розкіш, яку видно без логотипів» (their own line, roman, milk bg) → atelier service (6 lines) → showrooms Харків · Київ. Footer = consultation CTA + huge roman wordmark.
+- The note bar shows one rotating line (not a ticker). The **FURS_UA layer** is appended at the end of `globals.css` (`.fu-*`); the file carries legacy layers from earlier projects.
+
+## Data
+- `scripts/catalog.py` — **curated by hand** from captions: slug, name (fur + shade + detail), category (sable / marten / mink / rare / vests / outer), status (in / one = єдиний екземпляр / order = пошив), sizes ([] = «підберемо / за мірками»), lead, details, colours `(name, hex, [photo ids])`, source post. `ED` = editorial frames (1350×1800), `FOCUS` = crop x, `CROP` = vertical window that keeps captions burned into reels out of the card, `PAD` = product shots fitted on white.
+- Photo ids: `<post code>_<i>` or `V_<reel code>_<k>` (frame at (k+0.5)/8 of the reel). Most brand content = mirror selfies in the showroom; studio shoots: Db780csDQ_m, DdLbRB-jacL, Dc2t0ekjK93 (sable), DcLVFaPDU9-, DdZnt90gH9O (silver fox), DcRNdUwDZPc (Mercedes).
+- Raw photos / reels were deleted after the build; `research/ig.json` (148 posts, CDN URLs expire), `hl.json` (14 highlights), `posts.txt` (captions) are kept. To add photos: re-scrape (Playwright, see memory) → research/raw → build.py.
+- `src/lib/catalog.ts` (types, CATEGORIES, STATUS, LENGTH_FILTER, query, toCard), `site.ts` (showrooms, phone, hours, Direct, Telegram), `format.ts` (`PRICE_SIGN = "Ціна за запитом"`), `info.ts` (atelier, fitting, payment, care, contacts), `order.ts` (showroom Kharkiv/Kyiv, fitting in my city, NP, abroad).
+- Never invent facts.
+
+## Routes
+`/` · `/catalog` (?c= new|one|sable|marten|mink|rare|vests|outer, ?len=short|mid|long, ?sort=old, ?q=) · `/product/[slug]` · `/about` · `/info/[atelier|fitting|payment|care|contacts]` · `/cart` · `/checkout` → `api/orders` · `/wishlist`.
+
+## Orders
+No prices on the site («Ціна за запитом»). The bag = a **request for a fitting**. `/api/orders` validates slug/size/colour. With `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` → message to the brand's Telegram; without the bot it returns `direct: true` + text → «Скопіювати» / «Надіслати в Direct».
+
+## Rules
+- Never put state-driven classes on a `[data-reveal]` element — Reveal sets `data-in`.
+- Playwright: inject `*{transition:none!important;animation:none!important}` + `[data-reveal]{opacity:1}` and scroll before full-page screenshots.
+- Check 390 px and 1440 px after visible changes.
