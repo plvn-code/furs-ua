@@ -55,9 +55,9 @@ export const IconCheck = ({ className }: P) => (
     <path d="m5 12.5 4.5 4.5L19 7.5" />
   </svg>
 );
-export const IconChevron = ({ className }: P) => (
+export const IconChevron = ({ className, left = false }: P & { left?: boolean }) => (
   <svg className={className} viewBox="0 0 24 24" aria-hidden {...base}>
-    <path d="m9 5.5 6.5 6.5L9 18.5" />
+    <path d={left ? "m15 5.5-6.5 6.5 6.5 6.5" : "m9 5.5 6.5 6.5L9 18.5"} />
   </svg>
 );
 export const IconDirect = ({ className }: P) => (

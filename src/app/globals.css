@@ -7347,3 +7347,234 @@ a:hover .fu-zoom {
     margin-right: auto;
   }
 }
+
+/* ── swipeable galleries (2026-12-08): product page = 2-up slider with arrows, cards = mini-galleries ── */
+.pdp-track {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.pdp-track::-webkit-scrollbar {
+  display: none;
+}
+.pdp-shot,
+.pdp-shot:first-child {
+  flex: 0 0 calc(50% - 2px);
+  scroll-snap-align: start;
+}
+.pdp-track.is-single .pdp-shot {
+  flex-basis: min(100%, 640px);
+  margin: 0 auto;
+}
+.pdp-arrow,
+.card-arrow,
+.zoom-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  translate: 0 -50%;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border-radius: 50%;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.1);
+  transition: opacity 0.3s, background-color 0.3s, transform 0.3s var(--ease);
+}
+.pdp-arrow:hover,
+.card-arrow:hover,
+.zoom-arrow:hover {
+  background: #fff;
+  transform: scale(1.06);
+}
+.pdp-arrow {
+  width: 48px;
+  height: 48px;
+}
+.pdp-arrow svg,
+.zoom-arrow svg {
+  width: 22px;
+  height: 22px;
+}
+.pdp-arrow.is-prev {
+  left: 14px;
+}
+.pdp-arrow.is-next {
+  right: 14px;
+}
+.pdp-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.pdp-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.25);
+  transition: width 0.3s, background-color 0.3s;
+}
+.pdp-dots i.is-on {
+  width: 20px;
+  border-radius: 3px;
+  background: #fff;
+}
+.pdp-count {
+  display: block;
+  position: absolute;
+  right: 14px;
+  top: 18px;
+  z-index: 2;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 4px 8px;
+  pointer-events: none;
+}
+@media (max-width: 960px) {
+  .pdp-shot,
+  .pdp-shot:first-child {
+    flex: 0 0 100%;
+  }
+  .pdp-track {
+    gap: 0;
+  }
+  .pdp-count {
+    top: 14px;
+  }
+  .pdp-arrow {
+    width: 40px;
+    height: 40px;
+    opacity: 0.9;
+  }
+  .pdp-arrow.is-prev {
+    left: 10px;
+  }
+  .pdp-arrow.is-next {
+    right: 10px;
+  }
+}
+
+/* viewer */
+.zoom-arrow {
+  width: 52px;
+  height: 52px;
+}
+.zoom-arrow.is-prev {
+  left: clamp(10px, 3vw, 40px);
+}
+.zoom-arrow.is-next {
+  right: clamp(10px, 3vw, 40px);
+}
+.zoom-hint {
+  letter-spacing: 0.14em;
+}
+
+/* cards */
+.card-track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  -webkit-user-drag: none;
+}
+.card-track::-webkit-scrollbar {
+  display: none;
+}
+.card-shot {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.card-img-peek,
+.card-tags,
+.card-sizes,
+.card-pips {
+  pointer-events: none;
+}
+.card-img-peek {
+  z-index: 1;
+}
+.card-arrow {
+  width: 36px;
+  height: 36px;
+  opacity: 0;
+}
+.card-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+.card-arrow.is-prev {
+  left: 8px;
+}
+.card-arrow.is-next {
+  right: 8px;
+}
+@media (hover: hover) {
+  .card-media:hover .card-arrow {
+    opacity: 1;
+  }
+}
+@media (hover: none) {
+  .card-arrow {
+    display: none;
+  }
+}
+.card-pips {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  transition: opacity 0.3s;
+}
+.card-pips i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+  transition: width 0.3s, background-color 0.3s;
+}
+.card-pips i.is-on {
+  width: 14px;
+  border-radius: 3px;
+  background: #fff;
+}
+/* sizes slide up over the bottom on hover — the pips step aside */
+@media (hover: hover) {
+  .card:hover .card-pips {
+    opacity: 0;
+  }
+}
+.pdp-gallery {
+  align-self: start; /* arrows + dots are centred on the photos, not on the stretched grid row */
+}
+.zoom-hint {
+  z-index: 2;
+  padding: 6px 12px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.88);
+}

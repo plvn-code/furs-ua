@@ -513,20 +513,24 @@
      "name": "Lavender",
      "hex": "#8b7a6d",
      "photos": [
-      "g6064",
-      "g6075",
-      "g6067",
-      "g6079"
+      "gbm1",
+      "gbm2",
+      "gbm3",
+      "gbm4",
+      "gbm5",
+      "gbm6"
      ]
     }
    ],
    "photos": [
-    "g6064",
-    "g6075",
-    "g6067",
-    "g6079"
+    "gbm1",
+    "gbm2",
+    "gbm3",
+    "gbm4",
+    "gbm5",
+    "gbm6"
    ],
-   "price": "7 500 €",
+   "price": "7 350 €",
    "was": null,
    "source": "DfUtLD8jSN2",
    "date": "2026-12-08",

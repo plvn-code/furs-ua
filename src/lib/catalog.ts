@@ -137,7 +137,8 @@ export interface Card {
   price: string | null;
   was: string | null;
   colors: { name: string; hex: string; photo: string | null }[];
-  photos: [string, string | null];
+  /** every photo of the first colour (the card is a swipeable mini-gallery) */
+  photos: string[];
   badge: "new" | "one" | "order" | null;
 }
 
@@ -152,7 +153,7 @@ export function toCard(p: Product): Card {
     price: p.price,
     was: p.was,
     colors: p.colors.map((c) => ({ name: c.name, hex: c.hex, photo: c.photos[0] ?? null })),
-    photos: [first.photos[0], first.photos[1] ?? null],
+    photos: first.photos,
     badge: p.status === "order" ? "order" : p.isNew ? "new" : p.status === "one" ? "one" : null,
   };
 }

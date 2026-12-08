@@ -707,8 +707,9 @@ _set("sobol-lavender-120", [("Lavender", "#7d6a5c", _g(6028, 6029, 6027, 6030))]
 _set("long-sable-hrafit", [("Графіт", "#4a4240", _g(6045, 6034, 6047, 6039, 6052))],
      name="Long Sable — соболь графіт, 135 см", price="23 500 €",
      details=["Соболь графіт, аукціонне хутро", "Довжина 135 см", "Скошений комір", "Пошив — Греція", "Сертифікати та гарантія"])
-_set("baum-marten-lavender", [("Lavender", "#8b7a6d", _g(6064, 6075, 6067, 6079))],
-     price="7 500 €", was=None,
+# photos gbm1–6 = the 6 shots the user attached in chat (1856×2784); price 7 350 € per the client
+_set("baum-marten-lavender", [("Lavender", "#8b7a6d", [f"gbm{k}" for k in range(1, 7)])],
+     price="7 350 €", was=None,
      details=["Куниця Baum Marten", "Відтінок Lavender", "Довжина 70 см", "Цільнокроєна", "Повтору не буде"])
 
 # — правки менеджера по цінах і статусах (скриншоти сайту з підписами) —
@@ -790,3 +791,4 @@ PRODUCTS += GROUP_PRODUCTS
 
 # bigger editorial frames for the home page
 ED += _g(5544, 5590, 5696, 5612, 6045, 6034, 6064, 5795, 5947, 5630, 6019)
+ED += ["gbm4"]  # home marten tile — the client-approved Baum Marten shot

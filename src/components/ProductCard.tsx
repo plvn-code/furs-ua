@@ -2,27 +2,52 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { colorsWord, img, type Card } from "@/lib/catalog";
 import { PRICE_SIGN } from "@/lib/format";
 import { useStore } from "@/lib/store";
-import { IconHeart } from "./Icons";
+import { IconChevron, IconHeart } from "./Icons";
 
 const MAX_DOTS = 6;
 const BADGE = { new: "Новинка", one: "Єдиний екземпляр", order: "Під замовлення" } as const;
 
+/** catalogue card — the photo area is a mini-gallery: swipe on phones, arrows on hover with a mouse */
 export function ProductCard({ card, priority = false, sizes = "(max-width: 760px) 50vw, 25vw" }: { card: Card; priority?: boolean; sizes?: string }) {
   const { wishlist, toggleWish, ready } = useStore();
   const [peek, setPeek] = useState<string | null>(null);
+  const [armed, setArmed] = useState(false); // load the rest of the photos only after the first touch / hover
+  const [slide, setSlide] = useState(0);
+  const track = useRef<HTMLAnchorElement>(null);
   const href = `/product/${card.slug}`;
   const wished = ready && wishlist.includes(card.slug);
   const dots = card.colors.slice(0, MAX_DOTS);
+  const total = card.photos.length;
+  const shots = armed ? card.photos : card.photos.slice(0, 1);
+  const arm = () => setArmed(true);
+
+  const go = (dir: number) => {
+    const el = track.current;
+    if (!el) return;
+    setArmed(true);
+    const next = (slide + dir + total) % total;
+    // wait a frame so freshly armed slides exist before scrolling
+    requestAnimationFrame(() => el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" }));
+  };
+  const onScroll = () => {
+    const el = track.current;
+    if (el) setSlide(Math.round(el.scrollLeft / el.clientWidth));
+  };
 
   return (
     <article className="card">
-      <Link href={href} className="card-media" aria-label={card.name}>
-        <Image src={img(card.photos[0])} alt={card.name} fill sizes={sizes} priority={priority} className="card-img" />
-        {card.photos[1] && <Image src={img(card.photos[1])} alt="" fill sizes={sizes} className="card-img card-img-2" aria-hidden />}
+      <div className="card-media" onPointerEnter={arm} onTouchStart={arm} onFocus={arm}>
+        <Link href={href} className="card-track" ref={track} onScroll={onScroll} aria-label={card.name} draggable={false}>
+          {shots.map((id, i) => (
+            <span key={id} className="card-shot">
+              <Image src={img(id)} alt={i === 0 ? card.name : ""} fill sizes={sizes} priority={priority && i === 0} className="card-img" draggable={false} />
+            </span>
+          ))}
+        </Link>
         {peek && <Image key={peek} src={img(peek)} alt="" fill sizes={sizes} className="card-img card-img-peek" aria-hidden />}
         {card.badge && (
           <span className="card-tags">
@@ -34,7 +59,22 @@ export function ProductCard({ card, priority = false, sizes = "(max-width: 760px
             <i>{card.sizes === "One size" ? "One size" : `Розміри ${card.sizes}`}</i>
           </span>
         )}
-      </Link>
+        {total > 1 && (
+          <>
+            <button type="button" className="card-arrow is-prev" aria-label="Попереднє фото" onClick={() => go(-1)}>
+              <IconChevron left />
+            </button>
+            <button type="button" className="card-arrow is-next" aria-label="Наступне фото" onClick={() => go(1)}>
+              <IconChevron />
+            </button>
+            <span className="card-pips" aria-hidden>
+              {card.photos.map((id, i) => (
+                <i key={id} className={i === slide ? "is-on" : ""} />
+              ))}
+            </span>
+          </>
+        )}
+      </div>
       <button className={`card-wish${wished ? " is-on" : ""}`} aria-label={wished ? "Прибрати з обраного" : "Додати в обране"} aria-pressed={wished} onClick={() => toggleWish(card.slug)}>
         <IconHeart filled={wished} />
       </button>

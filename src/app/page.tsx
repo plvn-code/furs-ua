@@ -11,7 +11,7 @@ import { site } from "@/lib/site";
 /** two large collection tiles (manzari-style split) + four smaller ones */
 const BIG = [
   { id: "sable", photo: "Db780csDQ_m_0", ed: true, title: "Колекція виробів із соболя" },
-  { id: "marten", photo: "g6064", ed: true, title: "Куниця Baum Marten і Stone Marten" },
+  { id: "marten", photo: "gbm4", ed: true, title: "Куниця Baum Marten і Stone Marten" },
 ] as const;
 const SMALL = ["mink", "rare", "vests", "outer"] as const;
 
