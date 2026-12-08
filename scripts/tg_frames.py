@@ -1,7 +1,9 @@
 """Telegram channel @furss_ua → research/raw for scripts/build.py.
 
 Photo ids used in scripts/catalog.py:
-  "tg<post>_<i>"        — photo i of the post (research/tg/raw/P<post>_<i>.jpg, 533×800 as served by t.me/s/)
+  "tg<post>_<i>"        — photo i of the post's album. The public t.me/s/ preview serves only 533×800 copies, so the
+                          originals (1920×2560 / 1706×2560) were downloaded through Telegram Web (logged in, see CLAUDE.md)
+                          straight into research/raw/tg<post>_<i>.jpg — this script only falls back to the 533×800 copy.
   "tgv<post>_<v>_<k>"   — frame k (0..7, at (k + 0.5) / 8 of the length) of video v of the post (research/tg/vid/<post>_<v>.mp4, 720×1280)
 Run: ~/Desktop/nudes/research/.venv/bin/python -I scripts/tg_frames.py
 """
