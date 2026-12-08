@@ -311,27 +311,23 @@
    "colors": [
     {
      "name": "Золотистий",
-     "hex": "#9b7046",
+     "hex": "#a57d55",
      "photos": [
-      "g5544",
-      "g5530",
-      "g5537",
-      "g5547",
-      "g5533"
+      "V_DgPu5wax-3q_0",
+      "V_DgPu5wax-3q_7",
+      "V_DgPu5wax-3q_3"
      ]
     }
    ],
    "photos": [
-    "g5544",
-    "g5530",
-    "g5537",
-    "g5547",
-    "g5533"
+    "V_DgPu5wax-3q_0",
+    "V_DgPu5wax-3q_7",
+    "V_DgPu5wax-3q_3"
    ],
    "price": null,
    "was": null,
    "source": "DgPu5wax-3q",
-   "date": "2026-12-08",
+   "date": "2026-11-27",
    "isNew": true
   },
   {
@@ -2637,6 +2633,46 @@
    "source": "tg/494",
    "date": "2026-10-11",
    "isNew": false
+  },
+  {
+   "slug": "liuksova-kunytsia",
+   "name": "Люксова куниця",
+   "category": "marten",
+   "status": "in",
+   "sizes": [],
+   "lead": "Люксова куниця теплого медового відтінку — коротка шуба з обʼємним рукавом, яка однаково гарно виглядає з чорним total look і з джинсами.",
+   "details": [
+    "Люксова куниця",
+    "Медовий відтінок",
+    "Коротка модель",
+    "Обʼємний рукав",
+    "Примірка в усіх містах України"
+   ],
+   "colors": [
+    {
+     "name": "Медовий",
+     "hex": "#8f6640",
+     "photos": [
+      "g5544",
+      "g5530",
+      "g5537",
+      "g5547",
+      "g5533"
+     ]
+    }
+   ],
+   "photos": [
+    "g5544",
+    "g5530",
+    "g5537",
+    "g5547",
+    "g5533"
+   ],
+   "price": null,
+   "was": null,
+   "source": "tg-group/5544",
+   "date": "2026-12-08",
+   "isNew": true
   },
   {
    "slug": "sobolyna-kurtka-z-kapiushonom",

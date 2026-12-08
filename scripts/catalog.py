@@ -672,7 +672,7 @@ def _set(slug, colors=None, keep=(), **kw):
 
 
 # — сеты з нових зйомок на наявні моделі —
-_set("korotki-soboli-bestseller", [("Золотистий", "#9b7046", _g(5544, 5530, 5537, 5547, 5533))])
+# escalator shoot 5530–5549 = «Люксова куниця» (manager's correction 2026-12-08), not the short sable bestseller
 _set("sobolyna-shuba-lavender", [("Lavender", "#8d7f74", _g(5947, 5953, 5955, 5948))])
 _set("sobol-lavender-svitlyi", [("Lavender", "#a59383", _g(5852, 5853, 5854))])
 _set("sobol-dark-75", [("Dark", "#3e3026", _g(5858, 5857, 5860, 5899))])
@@ -715,6 +715,14 @@ _BY["zhylet-sobol-tortora-90"].update(status="order", price=None)
 
 # — нові моделі з групи —
 GROUP_PRODUCTS = [
+    dict(
+        slug="liuksova-kunytsia", name="Люксова куниця",
+        category="marten", status="in", sizes=[], price=None,
+        colors=[("Медовий", "#8f6640", _g(5544, 5530, 5537, 5547, 5533))],
+        lead="Люксова куниця теплого медового відтінку — коротка шуба з обʼємним рукавом, яка однаково гарно виглядає з чорним total look і з джинсами.",
+        details=["Люксова куниця", "Медовий відтінок", "Коротка модель", "Обʼємний рукав", "Примірка в усіх містах України"],
+        source="tg-group/5544", date="2026-12-08", new=True,
+    ),
     dict(
         slug="sobolyna-kurtka-z-kapiushonom", name="Соболина куртка з капюшоном",
         category="sable", status="in", sizes=[], price=None,

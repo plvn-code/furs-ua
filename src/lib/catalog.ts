@@ -48,7 +48,7 @@ export interface Category {
 }
 
 export const CATEGORIES: Category[] = [
-  { id: "sable", name: "Соболь", note: "Lavender, Dark, Tortora", cover: "g5544" },
+  { id: "sable", name: "Соболь", note: "Lavender, Dark, Tortora", cover: "g5947" },
   { id: "marten", name: "Куниця", note: "Baum Marten, Stone Marten", cover: "g5848" },
   { id: "mink", name: "Норка", note: "Шуби, пальто, автоледі", cover: "g5590" },
   { id: "rare", name: "Рись, шиншила, чорнобурка", note: "Рідкісне хутро", cover: "g5795" },
