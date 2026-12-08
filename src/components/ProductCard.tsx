@@ -2,13 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { colorsWord, img, type Card } from "@/lib/catalog";
 import { PRICE_SIGN } from "@/lib/format";
 import { useStore } from "@/lib/store";
 import { IconChevron, IconHeart } from "./Icons";
 
 const MAX_DOTS = 6;
+const MAX_THUMBS = 5;
 const BADGE = { new: "Новинка", one: "Єдиний екземпляр", order: "Під замовлення" } as const;
 
 /** catalogue card — the photo area is a mini-gallery: swipe on phones, arrows on hover with a mouse */
@@ -25,14 +26,20 @@ export function ProductCard({ card, priority = false, sizes = "(max-width: 760px
   const shots = armed ? card.photos : card.photos.slice(0, 1);
   const arm = () => setArmed(true);
 
-  const go = (dir: number) => {
+  const [want, setWant] = useState<number | null>(null);
+  // scroll once the wanted slide is rendered (the rest of the photos mount on first use)
+  useEffect(() => {
     const el = track.current;
-    if (!el) return;
+    if (want === null || !el || el.children.length <= want) return;
+    el.scrollTo({ left: want * el.clientWidth, behavior: "smooth" });
+    setWant(null);
+  }, [want, armed]);
+  const show = (i: number) => {
     setArmed(true);
-    const next = (slide + dir + total) % total;
-    // wait a frame so freshly armed slides exist before scrolling
-    requestAnimationFrame(() => el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" }));
+    setSlide(i);
+    setWant(i);
   };
+  const go = (dir: number) => show((slide + dir + total) % total);
   const onScroll = () => {
     const el = track.current;
     if (el) setSlide(Math.round(el.scrollLeft / el.clientWidth));
@@ -75,6 +82,24 @@ export function ProductCard({ card, priority = false, sizes = "(max-width: 760px
           </>
         )}
       </div>
+      {total > 1 && (
+        <div className="card-thumbs" role="group" aria-label="Фото моделі">
+          {card.photos.slice(0, MAX_THUMBS).map((id, i) => (
+            <button
+              key={id}
+              type="button"
+              className={`card-thumb${i === slide ? " is-on" : ""}`}
+              aria-label={`Фото ${i + 1} з ${total}`}
+              aria-pressed={i === slide}
+              onClick={() => show(i)}
+              onPointerEnter={(e) => e.pointerType === "mouse" && show(i)}
+            >
+              <Image src={img(id)} alt="" fill sizes="64px" className="card-thumb-img" />
+              {i === MAX_THUMBS - 1 && total > MAX_THUMBS && <span className="card-thumb-more">+{total - MAX_THUMBS + 1}</span>}
+            </button>
+          ))}
+        </div>
+      )}
       <button className={`card-wish${wished ? " is-on" : ""}`} aria-label={wished ? "Прибрати з обраного" : "Додати в обране"} aria-pressed={wished} onClick={() => toggleWish(card.slug)}>
         <IconHeart filled={wished} />
       </button>

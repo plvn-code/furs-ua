@@ -85,6 +85,12 @@ export function ProductView({ product: p, category }: { product: Product; catego
     const el = gallery.current;
     return el ? Math.max(0, photos.length - perView(el)) : photos.length - 1;
   };
+  const show = (i: number) => {
+    const el = gallery.current;
+    if (!el) return;
+    setSlide(i);
+    el.scrollTo({ left: Math.min(i, last()) * step(el), behavior: "smooth" });
+  };
   const go = (dir: number) => {
     const el = gallery.current;
     if (!el) return;
@@ -117,6 +123,7 @@ export function ProductView({ product: p, category }: { product: Product; catego
   return (
     <div className="pdp">
       <div className="pdp-gallery">
+        <div className="pdp-stage">
         <div key={color} className={`pdp-track${photos.length === 1 ? " is-single" : ""}`} ref={gallery} onScroll={onScroll} aria-label={`Фото: ${p.name}`}>
           {photos.map((id, i) => (
             <button key={id} className="pdp-shot" onClick={() => setZoom(i)} aria-label={`Збільшити фото ${i + 1}`}>
@@ -141,6 +148,16 @@ export function ProductView({ product: p, category }: { product: Product; catego
               {slide + 1} / {photos.length}
             </span>
           </>
+        )}
+        </div>
+        {photos.length > 1 && (
+          <div className="pdp-thumbs" role="group" aria-label="Усі фото моделі">
+            {photos.map((id, i) => (
+              <button key={id} type="button" className={`pdp-thumb${i === slide ? " is-on" : ""}`} aria-label={`Фото ${i + 1} з ${photos.length}`} aria-pressed={i === slide} onClick={() => show(i)}>
+                <Image src={img(id)} alt="" fill sizes="96px" className="pdp-thumb-img" />
+              </button>
+            ))}
+          </div>
         )}
       </div>
 
