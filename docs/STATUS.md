@@ -11,6 +11,11 @@
 - Channel @furss_ua (public t.me/s/ preview, 402 posts Aug–Dec 2026) read: **22 new models** with photos (533×800 as served) or clean frames from 720p videos, and **prices for 39 of 64 models** (€ / $ / грн as the brand writes them, special price shown with the old one crossed out). Every price carries the note that the manager confirms the current price (the channel says fur prices change).
 - Not added: SENZA TEMPO dresses (partner brand, 7 000 грн), sold-out/old posts without media, the Manzari-made sable (#686).
 
+## Client photo shoots (2026-12-08, Telegram group «Furs_ua web»)
+- The manager sent ~430 original photos (12–26 MP). 136 of them now replace reel frames / selfies on **26 models** and make **7 new models** (соболина куртка з капюшоном, соболина куртка оверсайз, довга куниця Lavender 115 см — 5 200 $, біла рись, графітова шуба оверсайз, смарагдова куртка, хутряна куртка з капюшоном і поясом). Cards are now 1200×1600. Home: category covers + new-in use the new shoots.
+- Manager's notes applied: плюшева норка 2 200 $, курточка з лами 450 $, Lavender з шаллю 10 500 €, норка пастель з риссю 3 500 €, baum marten Lavender 70 см 7 500 €, графіт соболь 135 см 23 500 €, чорнобурка 75 см 1 500–1 700 $; «під замовлення»: шиншила з шаллю, шуба з шиншили, канадська норка «крестовка», соболь Dark зі сивиною, жилет Tortora (also without price — «вот сюда под заказ, без цены» was read as this vest).
+- Still on video frames (no photos in the group): норковий бомбер, піджак, brown 75, перлина 70, кристал 70, англійський комір, перлина з риссю, пастель з риссю 65, чорна чорнобурка, пальто camel, тонована куниця, lavender 70/75, комбінована норка, жилет Tortora, джинсовка, кашемірові куртки.
+
 ## Next
 - GitHub: github.com/plvn-code/furs-ua (public, main). Vercel: project furs-ua on vladgogal → https://furs-ua.vercel.app (CLI deploys only). noindex until the real domain.
 - Telegram bot for requests (optional): `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
@@ -23,3 +28,5 @@
 5. The hero video is a stock clip — do they have their own horizontal campaign video? It would replace it 1:1.
 6. Leather goods (python, «dragon», calf) are in the bio but there are no recent posts — add a category?
 7. Model names — we use descriptive names; do they want their own?
+8. New models from the shoots: fur type of the emerald and graphite jackets and of the hooded belted jacket (powder / navy), prices, and whether 5519 «под заказ, без цены» meant the Tortora vest.
+9. Photos for the models still shown with video frames (list above).

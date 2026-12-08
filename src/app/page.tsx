@@ -11,7 +11,7 @@ import { site } from "@/lib/site";
 /** two large collection tiles (manzari-style split) + four smaller ones */
 const BIG = [
   { id: "sable", photo: "Db780csDQ_m_0", ed: true, title: "Колекція виробів із соболя" },
-  { id: "marten", photo: "DfUtLD8jSN2_0", ed: false, title: "Куниця Baum Marten і Stone Marten" },
+  { id: "marten", photo: "g6064", ed: true, title: "Куниця Baum Marten і Stone Marten" },
 ] as const;
 const SMALL = ["mink", "rare", "vests", "outer"] as const;
 
@@ -26,9 +26,9 @@ const SERVICE = [
 ] as const;
 
 export default function Home() {
-  const lead = getProduct("norka-z-komirom-z-rysi-brown")!;
-  // new arrivals with prices from the Telegram channel
-  const fresh = ["long-sable-hrafit", "baum-marten-lavender", "arktychna-lysytsia", "norkovyi-bomber"].map((slug) => toCard(getProduct(slug)!));
+  const lead = getProduct("long-sable-hrafit")!;
+  // new arrivals — originals from the client's Telegram group
+  const fresh = ["sobolyna-kurtka-z-kapiushonom", "pliusheva-norka-z-kapiushonom", "bila-rys", "baum-marten-lavender"].map((slug) => toCard(getProduct(slug)!));
 
   return (
     <>
@@ -90,7 +90,7 @@ export default function Home() {
         <div className="edit wrap">
           <Link href={`/product/${lead.slug}`} className="edit-main" data-reveal>
             <div className="edit-media">
-              <Image src={edImg("De9KsENkVaR_0")} alt={lead.name} fill sizes="(max-width: 960px) 100vw, 50vw" quality={85} className="plx-img" />
+              <Image src={edImg("g6034")} alt={lead.name} fill sizes="(max-width: 960px) 100vw, 50vw" quality={85} className="plx-img" />
             </div>
             <span className="edit-cap">
               <span>{lead.name}</span>

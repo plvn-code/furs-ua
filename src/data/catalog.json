@@ -19,23 +19,23 @@
      "name": "Lavender",
      "hex": "#8d7f74",
      "photos": [
-      "V_DgXThXwRt7V_4",
-      "V_DgXThXwRt7V_0",
-      "V_DgXThXwRt7V_7",
-      "V_DgXThXwRt7V_5"
+      "g5947",
+      "g5953",
+      "g5955",
+      "g5948"
      ]
     }
    ],
    "photos": [
-    "V_DgXThXwRt7V_4",
-    "V_DgXThXwRt7V_0",
-    "V_DgXThXwRt7V_7",
-    "V_DgXThXwRt7V_5"
+    "g5947",
+    "g5953",
+    "g5955",
+    "g5948"
    ],
    "price": "18 000 €",
    "was": null,
    "source": "DgXThXwRt7V",
-   "date": "2026-11-30",
+   "date": "2026-12-08",
    "isNew": true
   },
   {
@@ -76,7 +76,7 @@
    "slug": "sobol-dark-70",
    "name": "Соболь Dark зі сивиною",
    "category": "sable",
-   "status": "one",
+   "status": "order",
    "sizes": [
     "One size"
    ],
@@ -198,23 +198,25 @@
    "colors": [
     {
      "name": "Dark",
-     "hex": "#4b3a2f",
+     "hex": "#3e3026",
      "photos": [
-      "V_DejDYnXR_Ld_3",
-      "V_DejDYnXR_Ld_6",
-      "V_DejDYnXR_Ld_1"
+      "g5858",
+      "g5857",
+      "g5860",
+      "g5899"
      ]
     }
    ],
    "photos": [
-    "V_DejDYnXR_Ld_3",
-    "V_DejDYnXR_Ld_6",
-    "V_DejDYnXR_Ld_1"
+    "g5858",
+    "g5857",
+    "g5860",
+    "g5899"
    ],
    "price": null,
    "was": null,
    "source": "DejDYnXR_Ld",
-   "date": "2026-10-16",
+   "date": "2026-12-08",
    "isNew": false
   },
   {
@@ -233,23 +235,23 @@
    "colors": [
     {
      "name": "Lavender",
-     "hex": "#a08a76",
+     "hex": "#a59383",
      "photos": [
-      "V_Deb5XhzN4Zi_4",
-      "V_Deb5XhzN4Zi_6",
-      "V_Deb5XhzN4Zi_3"
+      "g5852",
+      "g5853",
+      "g5854"
      ]
     }
    ],
    "photos": [
-    "V_Deb5XhzN4Zi_4",
-    "V_Deb5XhzN4Zi_6",
-    "V_Deb5XhzN4Zi_3"
+    "g5852",
+    "g5853",
+    "g5854"
    ],
    "price": "6 500 €",
    "was": null,
    "source": "Deb5XhzN4Zi",
-   "date": "2026-10-13",
+   "date": "2026-12-08",
    "isNew": false
   },
   {
@@ -287,7 +289,7 @@
     "V_Dca_aFPNZYJ_5",
     "V_Dca_aFPNZYJ_0"
    ],
-   "price": null,
+   "price": "10 500 €",
    "was": null,
    "source": "Dca_aFPNZYJ",
    "date": "2026-08-24",
@@ -309,23 +311,27 @@
    "colors": [
     {
      "name": "Золотистий",
-     "hex": "#a57d55",
+     "hex": "#9b7046",
      "photos": [
-      "V_DgPu5wax-3q_0",
-      "V_DgPu5wax-3q_7",
-      "V_DgPu5wax-3q_3"
+      "g5544",
+      "g5530",
+      "g5537",
+      "g5547",
+      "g5533"
      ]
     }
    ],
    "photos": [
-    "V_DgPu5wax-3q_0",
-    "V_DgPu5wax-3q_7",
-    "V_DgPu5wax-3q_3"
+    "g5544",
+    "g5530",
+    "g5537",
+    "g5547",
+    "g5533"
    ],
    "price": null,
    "was": null,
    "source": "DgPu5wax-3q",
-   "date": "2026-11-27",
+   "date": "2026-12-08",
    "isNew": true
   },
   {
@@ -387,23 +393,27 @@
    "colors": [
     {
      "name": "Шоколад",
-     "hex": "#3b2a20",
+     "hex": "#4a3628",
      "photos": [
+      "g6094",
+      "g6090",
+      "g6093",
       "DfhAD6skR4x_2",
-      "DfhAD6skR4x_1",
-      "DfhAD6skR4x_0"
+      "DfhAD6skR4x_1"
      ]
     }
    ],
    "photos": [
+    "g6094",
+    "g6090",
+    "g6093",
     "DfhAD6skR4x_2",
-    "DfhAD6skR4x_1",
-    "DfhAD6skR4x_0"
+    "DfhAD6skR4x_1"
    ],
    "price": null,
    "was": null,
    "source": "DfhAD6skR4x",
-   "date": "2026-11-09",
+   "date": "2026-12-08",
    "isNew": false
   },
   {
@@ -421,10 +431,12 @@
    "colors": [
     {
      "name": "Коньяк",
-     "hex": "#5a3a26",
+     "hex": "#6b4a33",
      "photos": [
       "Db780csDQ_m_0",
       "Db780csDQ_m_2",
+      "g6071",
+      "g6084",
       "Db780csDQ_m_4",
       "Db780csDQ_m_1"
      ]
@@ -433,13 +445,15 @@
    "photos": [
     "Db780csDQ_m_0",
     "Db780csDQ_m_2",
+    "g6071",
+    "g6084",
     "Db780csDQ_m_4",
     "Db780csDQ_m_1"
    ],
    "price": null,
    "was": null,
    "source": "Db780csDQ_m",
-   "date": "2026-08-12",
+   "date": "2026-12-08",
    "isNew": false
   },
   {
@@ -492,40 +506,34 @@
    "sizes": [],
    "lead": "Шуба, яку розпродали буквально за кілька тижнів після анонсу. Рідкісна куниця Baum Marten у відтінку Lavender — темний і світлий підбір, ефектна довжина. Останнє надходження цього сезону, повтору не буде.",
    "details": [
-    "PREMIUM Baum Marten",
+    "Куниця Baum Marten",
+    "Відтінок Lavender",
     "Довжина 70 см",
-    "Приховані кишені",
-    "Комір: шаль або скошений",
-    "Останні вироби сезону"
+    "Цільнокроєна",
+    "Повтору не буде"
    ],
    "colors": [
     {
      "name": "Lavender",
-     "hex": "#86705f",
+     "hex": "#8b7a6d",
      "photos": [
-      "tg87_0",
-      "tg87_3",
-      "tg87_4",
-      "tg723_0",
-      "DfUtLD8jSN2_0",
-      "DfefL6oRW-f_0",
-      "DfUtLD8jSN2_1"
+      "g6064",
+      "g6075",
+      "g6067",
+      "g6079"
      ]
     }
    ],
    "photos": [
-    "tg87_0",
-    "tg87_3",
-    "tg87_4",
-    "tg723_0",
-    "DfUtLD8jSN2_0",
-    "DfefL6oRW-f_0",
-    "DfUtLD8jSN2_1"
+    "g6064",
+    "g6075",
+    "g6067",
+    "g6079"
    ],
-   "price": "7 350 €",
-   "was": "7 500 €",
+   "price": "7 500 €",
+   "was": null,
    "source": "DfUtLD8jSN2",
-   "date": "2026-11-08",
+   "date": "2026-12-08",
    "isNew": true
   },
   {
@@ -703,25 +711,27 @@
    "colors": [
     {
      "name": "Пісочний",
-     "hex": "#8a6f55",
+     "hex": "#a07c55",
      "photos": [
-      "V_DN5czqaiG6B_6",
-      "DN2uzTnUERT_0",
-      "DN2uzTnUERT_2",
-      "V_DN5czqaiG6B_3"
+      "g5761",
+      "g5763",
+      "g5765",
+      "g5762",
+      "DN2uzTnUERT_0"
      ]
     }
    ],
    "photos": [
-    "V_DN5czqaiG6B_6",
-    "DN2uzTnUERT_0",
-    "DN2uzTnUERT_2",
-    "V_DN5czqaiG6B_3"
+    "g5761",
+    "g5763",
+    "g5765",
+    "g5762",
+    "DN2uzTnUERT_0"
    ],
    "price": null,
    "was": null,
    "source": "DN2uzTnUERT",
-   "date": "2025-08-27",
+   "date": "2026-12-08",
    "isNew": false
   },
   {
@@ -739,25 +749,25 @@
    "colors": [
     {
      "name": "Золотистий",
-     "hex": "#b08356",
+     "hex": "#b07a45",
      "photos": [
-      "V_DEMbDnhNyJ3_2",
-      "V_DEMbDnhNyJ3_1",
-      "V_DEMbDnhNyJ3_6",
-      "V_DEMbDnhNyJ3_7"
+      "g5848",
+      "g5846",
+      "g5849",
+      "g5851"
      ]
     }
    ],
    "photos": [
-    "V_DEMbDnhNyJ3_2",
-    "V_DEMbDnhNyJ3_1",
-    "V_DEMbDnhNyJ3_6",
-    "V_DEMbDnhNyJ3_7"
+    "g5848",
+    "g5846",
+    "g5849",
+    "g5851"
    ],
    "price": null,
    "was": null,
    "source": "DEMbDnhNyJ3",
-   "date": "2024-12-30",
+   "date": "2026-12-08",
    "isNew": false
   },
   {
@@ -896,21 +906,39 @@
    "colors": [
     {
      "name": "Блакитний",
-     "hex": "#5f9fc4",
+     "hex": "#4fa3cf",
      "photos": [
-      "tg491_0",
-      "Deb7HhaNotq_0"
+      "g5696",
+      "g5722",
+      "g5720",
+      "g5694"
+     ]
+    },
+    {
+     "name": "Теракотовий",
+     "hex": "#b4512f",
+     "photos": [
+      "g5612",
+      "g5610",
+      "g5690",
+      "g5613"
      ]
     }
    ],
    "photos": [
-    "tg491_0",
-    "Deb7HhaNotq_0"
+    "g5696",
+    "g5722",
+    "g5720",
+    "g5694",
+    "g5612",
+    "g5610",
+    "g5690",
+    "g5613"
    ],
-   "price": null,
+   "price": "2 200 $",
    "was": null,
    "source": "Deb7HhaNotq",
-   "date": "2026-10-13",
+   "date": "2026-12-08",
    "isNew": false
   },
   {
@@ -929,34 +957,36 @@
    "colors": [
     {
      "name": "Кавовий",
-     "hex": "#7b5e4a",
+     "hex": "#6e5443",
      "photos": [
+      "g5869",
+      "g5870",
+      "g5872",
+      "g5874",
       "tg538_0",
-      "tg538_1",
-      "V_De9Lvxgx11D_4",
-      "V_De9Lvxgx11D_1",
-      "V_De9Lvxgx11D_6"
+      "tg538_1"
      ]
     }
    ],
    "photos": [
+    "g5869",
+    "g5870",
+    "g5872",
+    "g5874",
     "tg538_0",
-    "tg538_1",
-    "V_De9Lvxgx11D_4",
-    "V_De9Lvxgx11D_1",
-    "V_De9Lvxgx11D_6"
+    "tg538_1"
    ],
    "price": "4 000 $",
    "was": null,
    "source": "De9Lvxgx11D",
-   "date": "2026-10-26",
+   "date": "2026-12-08",
    "isNew": false
   },
   {
    "slug": "kanadska-norka-krestovka",
    "name": "Канадська норка «крестовка»",
    "category": "mink",
-   "status": "in",
+   "status": "order",
    "sizes": [
     "XS",
     "S",
@@ -1013,11 +1043,14 @@
    "colors": [
     {
      "name": "Brown",
-     "hex": "#5b4031",
+     "hex": "#4a3024",
      "photos": [
-      "tgv501_1_3",
-      "tgv672_0_1",
-      "tgv501_0_6"
+      "g5569",
+      "g5570",
+      "g5683",
+      "g5574",
+      "g5806",
+      "g5808"
      ]
     },
     {
@@ -1054,9 +1087,12 @@
     }
    ],
    "photos": [
-    "tgv501_1_3",
-    "tgv672_0_1",
-    "tgv501_0_6",
+    "g5569",
+    "g5570",
+    "g5683",
+    "g5574",
+    "g5806",
+    "g5808",
     "tg582_0",
     "tg582_1",
     "tg644_1",
@@ -1069,7 +1105,7 @@
    "price": "від 3 300 $",
    "was": null,
    "source": "Dc1VG0_NTz2",
-   "date": "2026-11-30",
+   "date": "2026-12-08",
    "isNew": true
   },
   {
@@ -1090,23 +1126,25 @@
    "colors": [
     {
      "name": "Black",
-     "hex": "#141210",
+     "hex": "#161412",
      "photos": [
-      "V_Dca_4TtNR_f_3",
-      "V_Dca_4TtNR_f_1",
-      "V_Dca_4TtNR_f_7"
+      "g5820",
+      "g5823",
+      "g5824",
+      "g5822"
      ]
     }
    ],
    "photos": [
-    "V_Dca_4TtNR_f_3",
-    "V_Dca_4TtNR_f_1",
-    "V_Dca_4TtNR_f_7"
+    "g5820",
+    "g5823",
+    "g5824",
+    "g5822"
    ],
    "price": null,
    "was": null,
    "source": "Dca_4TtNR_f",
-   "date": "2026-08-24",
+   "date": "2026-12-08",
    "isNew": false
   },
   {
@@ -1157,21 +1195,29 @@
    "colors": [
     {
      "name": "Рись",
-     "hex": "#c9a98a",
+     "hex": "#b89a74",
      "photos": [
+      "g5742",
+      "g5745",
+      "g5747",
+      "g5750",
       "DgKTOnVAFQs_0",
       "DgKTOnVAFQs_1"
      ]
     }
    ],
    "photos": [
+    "g5742",
+    "g5745",
+    "g5747",
+    "g5750",
     "DgKTOnVAFQs_0",
     "DgKTOnVAFQs_1"
    ],
    "price": null,
    "was": null,
    "source": "DgKTOnVAFQs",
-   "date": "2026-11-25",
+   "date": "2026-12-08",
    "isNew": true
   },
   {
@@ -1182,48 +1228,47 @@
    "sizes": [],
    "lead": "Ідеальний фасон із чорнобурки власного виробництва з нової колекції. Хутро NAFA, об’ємний комір і пояс — ще одна PREMIUM-модель, яку хочеться носити й зовсім не хочеться знімати.",
    "details": [
-    "Натуральна чорнобурка, хутро NAFA",
-    "Власне виробництво",
-    "Об’ємний комір",
-    "Пояс"
+    "Цільнокроєна чорнобурка",
+    "Довжина 75 см",
+    "Вільний крій, під пояс",
+    "Відбірні шкури",
+    "Пошив — Греція"
    ],
    "colors": [
     {
      "name": "Срібляста",
-     "hex": "#5d5f63",
+     "hex": "#8f8f8f",
      "photos": [
-      "tg97_5",
-      "tg97_7",
-      "tg599_0",
+      "g6019",
+      "g6020",
+      "g6025",
+      "g6022",
       "DcLVFaPDU9-_1",
-      "DfH-vUEjO8M_2",
-      "DcLVFaPDU9-_4",
       "DdZnt90gH9O_0",
-      "DfH-vUEjO8M_1"
+      "DfH-vUEjO8M_2"
      ]
     }
    ],
    "photos": [
-    "tg97_5",
-    "tg97_7",
-    "tg599_0",
+    "g6019",
+    "g6020",
+    "g6025",
+    "g6022",
     "DcLVFaPDU9-_1",
-    "DfH-vUEjO8M_2",
-    "DcLVFaPDU9-_4",
     "DdZnt90gH9O_0",
-    "DfH-vUEjO8M_1"
+    "DfH-vUEjO8M_2"
    ],
-   "price": "1 500 $",
+   "price": "1 500–1 700 $",
    "was": null,
    "source": "DfH-vUEjO8M",
-   "date": "2026-10-30",
+   "date": "2026-12-08",
    "isNew": true
   },
   {
    "slug": "shynshyla",
    "name": "Шуба з шиншили",
    "category": "rare",
-   "status": "one",
+   "status": "order",
    "sizes": [
     "S"
    ],
@@ -1237,25 +1282,27 @@
    "colors": [
     {
      "name": "Шиншила",
-     "hex": "#7d8086",
+     "hex": "#8c8c8c",
      "photos": [
+      "g5755",
+      "g5756",
+      "g6011",
       "DbsU8OdjdJx_0",
-      "DbsU8OdjdJx_1",
-      "DbsU8OdjdJx_2",
-      "Dc8HecQRocu_0"
+      "DbsU8OdjdJx_1"
      ]
     }
    ],
    "photos": [
+    "g5755",
+    "g5756",
+    "g6011",
     "DbsU8OdjdJx_0",
-    "DbsU8OdjdJx_1",
-    "DbsU8OdjdJx_2",
-    "Dc8HecQRocu_0"
+    "DbsU8OdjdJx_1"
    ],
    "price": null,
    "was": null,
    "source": "DbsU8OdjdJx",
-   "date": "2026-08-06",
+   "date": "2026-12-08",
    "isNew": false
   },
   {
@@ -1327,7 +1374,7 @@
     "DEc8gUJtzQt_0",
     "DE65FV_Nt6m_0"
    ],
-   "price": null,
+   "price": "450 $",
    "was": null,
    "source": "DEQF0bqtC63",
    "date": "2024-12-31",
@@ -1337,7 +1384,7 @@
    "slug": "zhylet-sobol-tortora-90",
    "name": "Жилет із соболя Tortora, 90 см",
    "category": "vests",
-   "status": "one",
+   "status": "order",
    "sizes": [
     "One size"
    ],
@@ -1363,7 +1410,7 @@
     "V_Df7xZ--xbO6_4",
     "V_Df7xZ--xbO6_6"
    ],
-   "price": "4 500 €",
+   "price": null,
    "was": null,
    "source": "Df7xZ--xbO6",
    "date": "2026-11-19",
@@ -1496,28 +1543,36 @@
    ],
    "colors": [
     {
+     "name": "Шоколад",
+     "hex": "#3b2a22",
+     "photos": [
+      "g5643",
+      "g5658",
+      "g5666",
+      "g5654"
+     ]
+    },
+    {
      "name": "Camel",
-     "hex": "#b08a66",
+     "hex": "#a9825c",
      "photos": [
       "tg451_0",
-      "tg451_2",
-      "V_DeCqa64x0PT_2",
-      "V_DeCqa64x0PT_7",
-      "V_DeCqa64x0PT_4"
+      "tg451_2"
      ]
     }
    ],
    "photos": [
+    "g5643",
+    "g5658",
+    "g5666",
+    "g5654",
     "tg451_0",
-    "tg451_2",
-    "V_DeCqa64x0PT_2",
-    "V_DeCqa64x0PT_7",
-    "V_DeCqa64x0PT_4"
+    "tg451_2"
    ],
    "price": "1 500 €",
    "was": null,
    "source": "DeCqa64x0PT",
-   "date": "2026-10-03",
+   "date": "2026-12-08",
    "isNew": false
   },
   {
@@ -1535,32 +1590,28 @@
    ],
    "colors": [
     {
-     "name": "Молочний",
-     "hex": "#e6ded3",
+     "name": "Бежевий",
+     "hex": "#cbb7a1",
      "photos": [
-      "V_DH5MdXlNz6B_0",
-      "V_DH5MdXlNz6B_1"
-     ]
-    },
-    {
-     "name": "Чорний",
-     "hex": "#18161a",
-     "photos": [
-      "V_DH5MdXlNz6B_3",
-      "V_DH5MdXlNz6B_2"
+      "g5630",
+      "g5638",
+      "g5646",
+      "g5633",
+      "g5640"
      ]
     }
    ],
    "photos": [
-    "V_DH5MdXlNz6B_0",
-    "V_DH5MdXlNz6B_1",
-    "V_DH5MdXlNz6B_3",
-    "V_DH5MdXlNz6B_2"
+    "g5630",
+    "g5638",
+    "g5646",
+    "g5633",
+    "g5640"
    ],
    "price": "450 $",
    "was": null,
    "source": "DH5MdXlNz6B",
-   "date": "2025-04-01",
+   "date": "2026-12-08",
    "isNew": false
   },
   {
@@ -1674,45 +1725,42 @@
   },
   {
    "slug": "long-sable-hrafit",
-   "name": "Long Sable — соболь графіт, 130 см",
+   "name": "Long Sable — соболь графіт, 135 см",
    "category": "sable",
    "status": "one",
    "sizes": [],
    "lead": "Довга соболина шуба з нової колекції FURS_UA: колір графіт, пошив із самців, ідеальний підбір хутра й сертифікат гарантії. Один екземпляр — без повтору й пошиву під замовлення.",
    "details": [
-    "Натуральний соболь, колір графіт",
-    "Довжина 130–135 см",
+    "Соболь графіт, аукціонне хутро",
+    "Довжина 135 см",
     "Скошений комір",
-    "Пошив із самців · пошив Греція",
-    "Сертифікат гарантії",
-    "Один екземпляр"
+    "Пошив — Греція",
+    "Сертифікати та гарантія"
    ],
    "colors": [
     {
      "name": "Графіт",
-     "hex": "#4a4540",
+     "hex": "#4a4240",
      "photos": [
-      "tg92_1",
-      "tg92_2",
-      "tg92_0",
-      "tg566_1",
-      "tg566_0",
-      "tg92_3"
+      "g6045",
+      "g6034",
+      "g6047",
+      "g6039",
+      "g6052"
      ]
     }
    ],
    "photos": [
-    "tg92_1",
-    "tg92_2",
-    "tg92_0",
-    "tg566_1",
-    "tg566_0",
-    "tg92_3"
+    "g6045",
+    "g6034",
+    "g6047",
+    "g6039",
+    "g6052"
    ],
-   "price": "22 000 €",
+   "price": "23 500 €",
    "was": null,
    "source": "tg/628",
-   "date": "2026-11-09",
+   "date": "2026-12-08",
    "isNew": true
   },
   {
@@ -1733,25 +1781,25 @@
    "colors": [
     {
      "name": "Lavender",
-     "hex": "#6f5a4a",
+     "hex": "#7d6a5c",
      "photos": [
-      "tg106_2",
-      "tg106_3",
-      "tg106_0",
-      "tg106_5"
+      "g6028",
+      "g6029",
+      "g6027",
+      "g6030"
      ]
     }
    ],
    "photos": [
-    "tg106_2",
-    "tg106_3",
-    "tg106_0",
-    "tg106_5"
+    "g6028",
+    "g6029",
+    "g6027",
+    "g6030"
    ],
    "price": "23 000 €",
    "was": null,
    "source": "tg/106",
-   "date": "2026-08-10",
+   "date": "2026-12-08",
    "isNew": false
   },
   {
@@ -2033,23 +2081,31 @@
    "colors": [
     {
      "name": "Білий",
-     "hex": "#f3f0ea",
+     "hex": "#f1ede6",
      "photos": [
-      "tgv695_0_6",
-      "tgv695_0_4",
-      "tgv695_0_1"
+      "g5590",
+      "g5593",
+      "g5596",
+      "g5599",
+      "g5703",
+      "g5891",
+      "g5892"
      ]
     }
    ],
    "photos": [
-    "tgv695_0_6",
-    "tgv695_0_4",
-    "tgv695_0_1"
+    "g5590",
+    "g5593",
+    "g5596",
+    "g5599",
+    "g5703",
+    "g5891",
+    "g5892"
    ],
    "price": "2 500 $",
    "was": null,
    "source": "tg/711",
-   "date": "2026-11-21",
+   "date": "2026-12-08",
    "isNew": true
   },
   {
@@ -2109,23 +2165,25 @@
    "colors": [
     {
      "name": "Паламін",
-     "hex": "#d9c49a",
+     "hex": "#cdb48f",
      "photos": [
-      "tgv709_0_1",
-      "tgv709_0_6",
-      "tgv709_0_3"
+      "g5812",
+      "g5811",
+      "g5816",
+      "g5818"
      ]
     }
    ],
    "photos": [
-    "tgv709_0_1",
-    "tgv709_0_6",
-    "tgv709_0_3"
+    "g5812",
+    "g5811",
+    "g5816",
+    "g5818"
    ],
    "price": "2 000 $",
    "was": null,
    "source": "tg/709",
-   "date": "2026-11-21",
+   "date": "2026-12-08",
    "isNew": true
   },
   {
@@ -2194,36 +2252,40 @@
    ],
    "colors": [
     {
-     "name": "Пастель",
-     "hex": "#cbbca5",
+     "name": "Махагон",
+     "hex": "#3a2620",
      "photos": [
-      "tgv769_0_2",
-      "tgv769_0_6",
-      "tgv769_0_7"
+      "g5931",
+      "g5934",
+      "g5936",
+      "g5927"
      ]
     },
     {
-     "name": "Махагон",
-     "hex": "#2e211b",
+     "name": "Пастель",
+     "hex": "#8a6a52",
      "photos": [
-      "tgv784_0_2",
-      "tgv784_0_6",
-      "tgv784_0_3"
+      "g5939",
+      "g5942",
+      "g5944",
+      "g5940"
      ]
     }
    ],
    "photos": [
-    "tgv769_0_2",
-    "tgv769_0_6",
-    "tgv769_0_7",
-    "tgv784_0_2",
-    "tgv784_0_6",
-    "tgv784_0_3"
+    "g5931",
+    "g5934",
+    "g5936",
+    "g5927",
+    "g5939",
+    "g5942",
+    "g5944",
+    "g5940"
    ],
    "price": "2 650 $",
    "was": null,
    "source": "tg/769",
-   "date": "2026-12-02",
+   "date": "2026-12-08",
    "isNew": true
   },
   {
@@ -2295,7 +2357,7 @@
     "tg529_1",
     "tg529_3"
    ],
-   "price": "3 000–3 500 $",
+   "price": "3 500 €",
    "was": null,
    "source": "tg/529",
    "date": "2026-10-27",
@@ -2452,7 +2514,7 @@
    "slug": "shynshyla-shal-65",
    "name": "Шиншила з коміром-шаллю, 65 см",
    "category": "rare",
-   "status": "one",
+   "status": "order",
    "sizes": [
     "XS/S"
    ],
@@ -2575,6 +2637,275 @@
    "source": "tg/494",
    "date": "2026-10-11",
    "isNew": false
+  },
+  {
+   "slug": "sobolyna-kurtka-z-kapiushonom",
+   "name": "Соболина куртка з капюшоном",
+   "category": "sable",
+   "status": "in",
+   "sizes": [],
+   "lead": "Коротка соболина куртка з капюшоном і кулісою на талії — золотистий підбір хутра, обʼєм і легкість на кожен день.",
+   "details": [
+    "Натуральний соболь",
+    "Капюшон",
+    "Куліса на талії",
+    "Золотистий підбір",
+    "Примірка в усіх містах України"
+   ],
+   "colors": [
+    {
+     "name": "Золотистий",
+     "hex": "#9a6c3f",
+     "photos": [
+      "g5562",
+      "g5564",
+      "g5680",
+      "g5560",
+      "g5682"
+     ]
+    }
+   ],
+   "photos": [
+    "g5562",
+    "g5564",
+    "g5680",
+    "g5560",
+    "g5682"
+   ],
+   "price": null,
+   "was": null,
+   "source": "tg-group/5562",
+   "date": "2026-12-08",
+   "isNew": true
+  },
+  {
+   "slug": "sobolyna-kurtka-oversize",
+   "name": "Соболина куртка оверсайз",
+   "category": "sable",
+   "status": "in",
+   "sizes": [],
+   "lead": "Обʼємна соболина куртка вільного крою — тепле золотисте хутро, широкий рукав і посадка, яка підходить і на джинси, і на сукню.",
+   "details": [
+    "Натуральний соболь",
+    "Вільний крій",
+    "Широкий рукав",
+    "Золотистий підбір"
+   ],
+   "colors": [
+    {
+     "name": "Золотистий",
+     "hex": "#a0764a",
+     "photos": [
+      "g5732",
+      "g5731",
+      "g5733",
+      "g5734"
+     ]
+    }
+   ],
+   "photos": [
+    "g5732",
+    "g5731",
+    "g5733",
+    "g5734"
+   ],
+   "price": null,
+   "was": null,
+   "source": "tg-group/5732",
+   "date": "2026-12-08",
+   "isNew": true
+  },
+  {
+   "slug": "kunytsia-lavender-115",
+   "name": "Довга куниця Lavender, 115 см",
+   "category": "marten",
+   "status": "in",
+   "sizes": [],
+   "lead": "Довга шуба у відтінку Lavender — 115 см благородного хутра, що красиво рухається при кожному кроці.",
+   "details": [
+    "Відтінок Lavender",
+    "Довжина 115 см",
+    "Примірка в шоурумі або у вашому місті"
+   ],
+   "colors": [
+    {
+     "name": "Lavender",
+     "hex": "#8c7b6c",
+     "photos": [
+      "g5767",
+      "g5770",
+      "g5771"
+     ]
+    }
+   ],
+   "photos": [
+    "g5767",
+    "g5770",
+    "g5771"
+   ],
+   "price": "5 200 $",
+   "was": null,
+   "source": "tg-group/5769",
+   "date": "2026-12-08",
+   "isNew": true
+  },
+  {
+   "slug": "bila-rys",
+   "name": "Куртка з рисі, білий підбір",
+   "category": "rare",
+   "status": "in",
+   "sizes": [],
+   "lead": "Сніжна рись із графічним плямистим малюнком — коротка куртка під пояс, яка робить образ з першого погляду.",
+   "details": [
+    "Натуральна рись",
+    "Білий підбір",
+    "Під пояс",
+    "Широкий рукав"
+   ],
+   "colors": [
+    {
+     "name": "Біла рись",
+     "hex": "#e9e6e1",
+     "photos": [
+      "g5795",
+      "g5788",
+      "g5797",
+      "g5836",
+      "g5838"
+     ]
+    }
+   ],
+   "photos": [
+    "g5795",
+    "g5788",
+    "g5797",
+    "g5836",
+    "g5838"
+   ],
+   "price": null,
+   "was": null,
+   "source": "tg-group/5795",
+   "date": "2026-12-08",
+   "isNew": true
+  },
+  {
+   "slug": "hrafitova-shuba-oversize",
+   "name": "Графітова шуба оверсайз",
+   "category": "rare",
+   "status": "in",
+   "sizes": [],
+   "lead": "Обʼємна шуба глибокого графітового відтінку з довгим пухнастим ворсом — оверсайз-силует і широкий рукав.",
+   "details": [
+    "Довгий ворс",
+    "Графітовий відтінок",
+    "Оверсайз-крій",
+    "Широкий рукав"
+   ],
+   "colors": [
+    {
+     "name": "Графіт",
+     "hex": "#55585e",
+     "photos": [
+      "g5913",
+      "g5914",
+      "g5916",
+      "g5921"
+     ]
+    }
+   ],
+   "photos": [
+    "g5913",
+    "g5914",
+    "g5916",
+    "g5921"
+   ],
+   "price": null,
+   "was": null,
+   "source": "tg-group/5913",
+   "date": "2026-12-08",
+   "isNew": true
+  },
+  {
+   "slug": "smarahdova-shuba",
+   "name": "Смарагдова хутряна куртка",
+   "category": "rare",
+   "status": "in",
+   "sizes": [],
+   "lead": "Хутряна куртка насиченого смарагдового кольору з горизонтальним малюнком хутра — для тих, хто не боїться кольору.",
+   "details": [
+    "Смарагдовий колір",
+    "Горизонтальний пошив",
+    "Широкий рукав"
+   ],
+   "colors": [
+    {
+     "name": "Смарагд",
+     "hex": "#1f5a55",
+     "photos": [
+      "g5830",
+      "g5829",
+      "g5832",
+      "g5833"
+     ]
+    }
+   ],
+   "photos": [
+    "g5830",
+    "g5829",
+    "g5832",
+    "g5833"
+   ],
+   "price": null,
+   "was": null,
+   "source": "tg-group/5830",
+   "date": "2026-12-08",
+   "isNew": true
+  },
+  {
+   "slug": "kurtka-z-kapiushonom-i-poiasom",
+   "name": "Хутряна куртка з капюшоном і поясом",
+   "category": "outer",
+   "status": "in",
+   "sizes": [],
+   "lead": "Мʼяка хутряна куртка з глибоким капюшоном і поясом — у пудровому та темно-синьому кольорі.",
+   "details": [
+    "Капюшон",
+    "Пояс",
+    "Два кольори: пудровий і темно-синій"
+   ],
+   "colors": [
+    {
+     "name": "Пудровий",
+     "hex": "#cdb8ad",
+     "photos": [
+      "g5737",
+      "g5740",
+      "g5736"
+     ]
+    },
+    {
+     "name": "Темно-синій",
+     "hex": "#3b3d5c",
+     "photos": [
+      "g5739",
+      "g5738",
+      "g5741"
+     ]
+    }
+   ],
+   "photos": [
+    "g5737",
+    "g5740",
+    "g5736",
+    "g5739",
+    "g5738",
+    "g5741"
+   ],
+   "price": null,
+   "was": null,
+   "source": "tg-group/5735",
+   "date": "2026-12-08",
+   "isNew": true
   }
  ]
 }

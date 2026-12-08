@@ -82,7 +82,8 @@ products = []
 for p in catalog.PRODUCTS:
     colors = []
     for name, hexv, photos in p["colors"]:
-        ok = [x for x in photos if export(x, OUT_P, (960, 1280), 82)]
+        # originals from the client's Telegram group (g<id>, 12–26 MP) are exported larger for sharp retina cards
+        ok = [x for x in photos if (export(x, OUT_P, (1200, 1600), 86) if x.startswith("g") else export(x, OUT_P, (960, 1280), 82))]
         colors.append({"name": name, "hex": hexv, "photos": ok})
     products.append(
         {

@@ -48,12 +48,12 @@ export interface Category {
 }
 
 export const CATEGORIES: Category[] = [
-  { id: "sable", name: "Соболь", note: "Lavender, Dark, Tortora", cover: "V_DgXThXwRt7V_4" },
-  { id: "marten", name: "Куниця", note: "Baum Marten, Stone Marten", cover: "DfUtLD8jSN2_0" },
-  { id: "mink", name: "Норка", note: "Шуби, пальто, автоледі", cover: "De9KsENkVaR_0" },
-  { id: "rare", name: "Рись, шиншила, чорнобурка", note: "Рідкісне хутро", cover: "DcLVFaPDU9-_1" },
+  { id: "sable", name: "Соболь", note: "Lavender, Dark, Tortora", cover: "g5544" },
+  { id: "marten", name: "Куниця", note: "Baum Marten, Stone Marten", cover: "g5848" },
+  { id: "mink", name: "Норка", note: "Шуби, пальто, автоледі", cover: "g5590" },
+  { id: "rare", name: "Рись, шиншила, чорнобурка", note: "Рідкісне хутро", cover: "g5795" },
   { id: "vests", name: "Жилети", note: "Соболь і утеплені моделі", cover: "V_Df7xZ--xbO6_2" },
-  { id: "outer", name: "Пальто та куртки", note: "Кашемір, денім, хутряне оздоблення", cover: "DgFIDQukY8r_0" },
+  { id: "outer", name: "Пальто та куртки", note: "Кашемір, денім, хутряне оздоблення", cover: "g5630" },
 ];
 
 export const STATUS: Record<Status, { label: string; short: string }> = {
@@ -69,7 +69,9 @@ export const countIn = (id: CategoryId) => PRODUCTS.filter((p) => p.category ===
 
 export const img = (id: string) => `/images/p/${id}.webp`;
 export const edImg = (id: string) => `/images/ed/${id}.webp`;
-export const postUrl = (source: string) => (source.startsWith("tg/") ? `https://t.me/furss_ua/${source.slice(3)}` : `https://www.instagram.com/p/${source}/`);
+/** public post of the model — null for photos from the client's private Telegram group ("tg-group/…") */
+export const postUrl = (source: string) =>
+  source.startsWith("tg-group/") ? null : source.startsWith("tg/") ? `https://t.me/furss_ua/${source.slice(3)}` : `https://www.instagram.com/p/${source}/`;
 
 export const getProduct = (slug: string) => PRODUCTS.find((p) => p.slug === slug) ?? null;
 export const newIn = () => PRODUCTS.filter((p) => p.isNew);

@@ -649,3 +649,130 @@ for code, top, h in [
 
 # photos fitted on white (product shots that must not be cropped)
 PAD = {"Dc1VG0_NTz2_0": (0.0, 0.72)}
+
+
+# ───────────── 2026-12-08: originals from the client's Telegram group «Furs_ua web» ─────────────
+# Менеджер бренду переслала 430 фото зі зйомок у повному розмірі (3024×4032 і більше, JPG / HEIC / CR2).
+# Photo id "g<message id>" → research/raw/g<id>.jpg (downloaded via Telegram Web, see CLAUDE.md).
+# They replace reel frames / low-res photos; price + status notes are the manager's own (screenshots of the site with captions).
+
+def _g(*mids):
+    return [f"g{m}" for m in mids]
+
+
+_BY = {p["slug"]: p for p in PRODUCTS}
+
+
+def _set(slug, colors=None, keep=(), **kw):
+    p = _BY[slug]
+    if colors is not None:
+        p["colors"] = colors + [c for c in p["colors"] if c[0] in keep]
+    p.update(kw)
+    p["date"] = "2026-12-08" if p.get("date", "") < "2026-12-08" else p["date"]
+
+
+# — сеты з нових зйомок на наявні моделі —
+_set("korotki-soboli-bestseller", [("Золотистий", "#9b7046", _g(5544, 5530, 5537, 5547, 5533))])
+_set("sobolyna-shuba-lavender", [("Lavender", "#8d7f74", _g(5947, 5953, 5955, 5948))])
+_set("sobol-lavender-svitlyi", [("Lavender", "#a59383", _g(5852, 5853, 5854))])
+_set("sobol-dark-75", [("Dark", "#3e3026", _g(5858, 5857, 5860, 5899))])
+_set("shokoladnyi-sobol-maxi", [("Шоколад", "#4a3628", _g(6094, 6090, 6093) + ["DfhAD6skR4x_2", "DfhAD6skR4x_1"])])
+_set("sobolyna-shuba-kolektsiia-26-27", [("Коньяк", "#6b4a33", ["Db780csDQ_m_0", "Db780csDQ_m_2"] + _g(6071, 6084) + ["Db780csDQ_m_4", "Db780csDQ_m_1"])])
+_set("dovha-kunytsia", [("Пісочний", "#a07c55", _g(5761, 5763, 5765, 5762) + ["DN2uzTnUERT_0"])])
+_set("kunytsia-zolotysta", [("Золотистий", "#b07a45", _g(5848, 5846, 5849, 5851))])
+_set("norkove-palto-110-125", [("Brown", "#4a3024", _g(5569, 5570, 5683, 5574, 5806, 5808))],
+     keep=("Black", "White", "Сіро-блакитний", "Палітра відтінків"))
+_set("bila-norka-z-kapiushonom", [("Білий", "#f1ede6", _g(5590, 5593, 5596, 5599, 5703, 5891, 5892))])
+_set("norka-palamin", [("Паламін", "#cdb48f", _g(5812, 5811, 5816, 5818))])
+_set("chorna-norka-65", [("Black", "#161412", _g(5820, 5823, 5824, 5822))])
+_set("norkovyi-khalat", [("Кавовий", "#6e5443", _g(5869, 5870, 5872, 5874) + ["tg538_0", "tg538_1"])])
+_set("norka-z-komirom-z-kunytsi", [("Махагон", "#3a2620", _g(5931, 5934, 5936, 5927)), ("Пастель", "#8a6a52", _g(5939, 5942, 5944, 5940))])
+_set("pliusheva-norka-z-kapiushonom", [("Блакитний", "#4fa3cf", _g(5696, 5722, 5720, 5694)), ("Теракотовий", "#b4512f", _g(5612, 5610, 5690, 5613))],
+     price="2 200 $")
+_set("shuba-z-rysi-z-kapiushonom", [("Рись", "#b89a74", _g(5742, 5745, 5747, 5750) + ["DgKTOnVAFQs_0", "DgKTOnVAFQs_1"])])
+_set("shynshyla", [("Шиншила", "#8c8c8c", _g(5755, 5756, 6011) + ["DbsU8OdjdJx_0", "DbsU8OdjdJx_1"])], status="order")
+_set("palto-z-pestsem", [("Бежевий", "#cbb7a1", _g(5630, 5638, 5646, 5633, 5640))])
+_set("palto-z-sobolem", [("Шоколад", "#3b2a22", _g(5643, 5658, 5666, 5654))], keep=("Camel",))
+_BY["palto-z-sobolem"]["colors"][1] = ("Camel", "#a9825c", ["tg451_0", "tg451_2"])
+_set("chornoburka", [("Срібляста", "#8f8f8f", _g(6019, 6020, 6025, 6022) + ["DcLVFaPDU9-_1", "DdZnt90gH9O_0", "DfH-vUEjO8M_2"])],
+     price="1 500–1 700 $",
+     details=["Цільнокроєна чорнобурка", "Довжина 75 см", "Вільний крій, під пояс", "Відбірні шкури", "Пошив — Греція"])
+_set("sobol-lavender-120", [("Lavender", "#7d6a5c", _g(6028, 6029, 6027, 6030))])
+_set("long-sable-hrafit", [("Графіт", "#4a4240", _g(6045, 6034, 6047, 6039, 6052))],
+     name="Long Sable — соболь графіт, 135 см", price="23 500 €",
+     details=["Соболь графіт, аукціонне хутро", "Довжина 135 см", "Скошений комір", "Пошив — Греція", "Сертифікати та гарантія"])
+_set("baum-marten-lavender", [("Lavender", "#8b7a6d", _g(6064, 6075, 6067, 6079))],
+     price="7 500 €", was=None,
+     details=["Куниця Baum Marten", "Відтінок Lavender", "Довжина 70 см", "Цільнокроєна", "Повтору не буде"])
+
+# — правки менеджера по цінах і статусах (скриншоти сайту з підписами) —
+_BY["kurtka-z-lamy"]["price"] = "450 $"
+_BY["sobol-lavender-shal"]["price"] = "10 500 €"
+_BY["norka-pastel-z-rysiu-75"]["price"] = "3 500 €"
+for _s in ("shynshyla-shal-65", "kanadska-norka-krestovka", "sobol-dark-70"):
+    _BY[_s]["status"] = "order"
+_BY["zhylet-sobol-tortora-90"].update(status="order", price=None)
+
+# — нові моделі з групи —
+GROUP_PRODUCTS = [
+    dict(
+        slug="sobolyna-kurtka-z-kapiushonom", name="Соболина куртка з капюшоном",
+        category="sable", status="in", sizes=[], price=None,
+        colors=[("Золотистий", "#9a6c3f", _g(5562, 5564, 5680, 5560, 5682))],
+        lead="Коротка соболина куртка з капюшоном і кулісою на талії — золотистий підбір хутра, обʼєм і легкість на кожен день.",
+        details=["Натуральний соболь", "Капюшон", "Куліса на талії", "Золотистий підбір", "Примірка в усіх містах України"],
+        source="tg-group/5562", date="2026-12-08", new=True,
+    ),
+    dict(
+        slug="sobolyna-kurtka-oversize", name="Соболина куртка оверсайз",
+        category="sable", status="in", sizes=[], price=None,
+        colors=[("Золотистий", "#a0764a", _g(5732, 5731, 5733, 5734))],
+        lead="Обʼємна соболина куртка вільного крою — тепле золотисте хутро, широкий рукав і посадка, яка підходить і на джинси, і на сукню.",
+        details=["Натуральний соболь", "Вільний крій", "Широкий рукав", "Золотистий підбір"],
+        source="tg-group/5732", date="2026-12-08", new=True,
+    ),
+    dict(
+        slug="kunytsia-lavender-115", name="Довга куниця Lavender, 115 см",
+        category="marten", status="in", sizes=[], price="5 200 $",
+        colors=[("Lavender", "#8c7b6c", _g(5767, 5770, 5771))],
+        lead="Довга шуба у відтінку Lavender — 115 см благородного хутра, що красиво рухається при кожному кроці.",
+        details=["Відтінок Lavender", "Довжина 115 см", "Примірка в шоурумі або у вашому місті"],
+        source="tg-group/5769", date="2026-12-08", new=True,
+    ),
+    dict(
+        slug="bila-rys", name="Куртка з рисі, білий підбір",
+        category="rare", status="in", sizes=[], price=None,
+        colors=[("Біла рись", "#e9e6e1", _g(5795, 5788, 5797, 5836, 5838))],
+        lead="Сніжна рись із графічним плямистим малюнком — коротка куртка під пояс, яка робить образ з першого погляду.",
+        details=["Натуральна рись", "Білий підбір", "Під пояс", "Широкий рукав"],
+        source="tg-group/5795", date="2026-12-08", new=True,
+    ),
+    dict(
+        slug="hrafitova-shuba-oversize", name="Графітова шуба оверсайз",
+        category="rare", status="in", sizes=[], price=None,
+        colors=[("Графіт", "#55585e", _g(5913, 5914, 5916, 5921))],
+        lead="Обʼємна шуба глибокого графітового відтінку з довгим пухнастим ворсом — оверсайз-силует і широкий рукав.",
+        details=["Довгий ворс", "Графітовий відтінок", "Оверсайз-крій", "Широкий рукав"],
+        source="tg-group/5913", date="2026-12-08", new=True,
+    ),
+    dict(
+        slug="smarahdova-shuba", name="Смарагдова хутряна куртка",
+        category="rare", status="in", sizes=[], price=None,
+        colors=[("Смарагд", "#1f5a55", _g(5830, 5829, 5832, 5833))],
+        lead="Хутряна куртка насиченого смарагдового кольору з горизонтальним малюнком хутра — для тих, хто не боїться кольору.",
+        details=["Смарагдовий колір", "Горизонтальний пошив", "Широкий рукав"],
+        source="tg-group/5830", date="2026-12-08", new=True,
+    ),
+    dict(
+        slug="kurtka-z-kapiushonom-i-poiasom", name="Хутряна куртка з капюшоном і поясом",
+        category="outer", status="in", sizes=[], price=None,
+        colors=[("Пудровий", "#cdb8ad", _g(5737, 5740, 5736)), ("Темно-синій", "#3b3d5c", _g(5739, 5738, 5741))],
+        lead="Мʼяка хутряна куртка з глибоким капюшоном і поясом — у пудровому та темно-синьому кольорі.",
+        details=["Капюшон", "Пояс", "Два кольори: пудровий і темно-синій"],
+        source="tg-group/5735", date="2026-12-08", new=True,
+    ),
+]
+PRODUCTS += GROUP_PRODUCTS
+
+# bigger editorial frames for the home page
+ED += _g(5544, 5590, 5696, 5612, 6045, 6034, 6064, 5795, 5947, 5630, 6019)

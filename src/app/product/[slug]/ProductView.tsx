@@ -195,9 +195,11 @@ export function ProductView({ product: p, category }: { product: Product; catego
                 ))}
                 {p.colors.length > 1 && <li>Відтінки: {p.colors.map((c) => c.name).join(", ")}</li>}
               </ul>
-              <a className="acc-link" href={postUrl(p.source)} target="_blank" rel="noopener noreferrer">
-                <IconInstagram /> Відео без фільтрів в Instagram
-              </a>
+              {postUrl(p.source) && (
+                <a className="acc-link" href={postUrl(p.source)!} target="_blank" rel="noopener noreferrer">
+                  <IconInstagram /> Відео без фільтрів в Instagram
+                </a>
+              )}
             </details>
             <details>
               <summary>Примірка та доставка</summary>
