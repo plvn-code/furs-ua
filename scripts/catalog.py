@@ -680,8 +680,14 @@ _set("shokoladnyi-sobol-maxi", [("Шоколад", "#4a3628", _g(6094, 6090, 609
 _set("sobolyna-shuba-kolektsiia-26-27", [("Коньяк", "#6b4a33", ["Db780csDQ_m_0", "Db780csDQ_m_2"] + _g(6071, 6084) + ["Db780csDQ_m_4", "Db780csDQ_m_1"])])
 _set("dovha-kunytsia", [("Пісочний", "#a07c55", _g(5761, 5763, 5765, 5762) + ["DN2uzTnUERT_0"])])
 _set("kunytsia-zolotysta", [("Золотистий", "#b07a45", _g(5848, 5846, 5849, 5851))])
+# the hooded brown shoot is a separate piece: «Норковий виріб з капюшоном», price on request (manager's correction 2026-12-08);
+# the 110–135 cm coat from the Telegram channel keeps its colours + prices under a new slug
+_old = dict(_BY["norkove-palto-110-125"], slug="norkove-palto-110-135")
+PRODUCTS.insert(PRODUCTS.index(_BY["norkove-palto-110-125"]) + 1, _old)
 _set("norkove-palto-110-125", [("Brown", "#4a3024", _g(5569, 5570, 5683, 5574, 5806, 5808))],
-     keep=("Black", "White", "Сіро-блакитний", "Палітра відтінків"))
+     name="Норковий виріб з капюшоном", price=None, was=None, new=True,
+     lead="Норковий виріб насиченого коричневого відтінку з капюшоном — подовжений силует, мʼяке густе хутро й посадка, яка зігріває в будь-яку погоду.",
+     details=["Натуральна норка", "Капюшон", "Подовжений силует", "Коричневий відтінок", "Примірка в усіх містах України"])
 _set("bila-norka-z-kapiushonom", [("Білий", "#f1ede6", _g(5590, 5593, 5596, 5599, 5703, 5891, 5892))])
 _set("norka-palamin", [("Паламін", "#cdb48f", _g(5812, 5811, 5816, 5818))])
 _set("chorna-norka-65", [("Black", "#161412", _g(5820, 5823, 5824, 5822))])
