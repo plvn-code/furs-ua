@@ -7289,3 +7289,61 @@ a:hover .fu-zoom {
 .ftr-mast .fu-us {
   letter-spacing: 0;
 }
+
+/* prices from the Telegram channel (2026-12-08) */
+.card-price.has-price {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.card-price s,
+.pdp-price s {
+  margin-right: 8px;
+  color: var(--ink-3);
+  font-weight: 300;
+}
+.pdp-price.has-price {
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+.pdp-price.has-price .pdp-pnote {
+  display: block;
+  margin: 8px 0 0;
+  font-weight: 300;
+  color: var(--ink-2);
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 12px;
+  line-height: 1.5;
+  max-width: 420px;
+}
+/* length quick filters: one scrollable row on phones */
+.tools-quick {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tools-quick::-webkit-scrollbar {
+  display: none;
+}
+.qf {
+  white-space: nowrap;
+  flex: none;
+}
+@media (max-width: 760px) {
+  .qf {
+    padding: 7px 10px;
+    letter-spacing: 0.08em;
+  }
+}
+@media (max-width: 520px) {
+  /* lengths stay in the «Фільтри» sheet on small phones */
+  .tools-quick {
+    display: none;
+  }
+  .tools-btn {
+    margin-right: auto;
+  }
+}

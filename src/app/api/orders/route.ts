@@ -7,7 +7,7 @@ import { CONTACT, DELIVERY } from "@/lib/order";
  * Dress requests → the brand's Telegram (bot TELEGRAM_BOT_TOKEN → chat TELEGRAM_CHAT_ID).
  * Without the bot the request text is returned with `direct: true` and the customer sends it to
  * FURS_UA in Instagram Direct (that is how they take orders today) — no request is lost silently.
- * Lines are matched by product slug; prices are not published, the manager confirms them.
+ * Lines are matched by product slug; the catalogue price (if any) is quoted, the manager confirms the current one.
  */
 
 const hits = new Map<string, number[]>();
@@ -73,7 +73,7 @@ export async function POST(req: Request) {
   const plain = [
     `Запит ${id} з сайту FURS_UA`,
     "",
-    ...lines.map((l) => `• ${l.p.name}${l.color ? `, ${l.color}` : ""}, розмір ${l.size || "— підберіть мені"}, ${l.qty} шт`),
+    ...lines.map((l) => `• ${l.p.name}${l.color ? `, ${l.color}` : ""}, розмір ${l.size || "— підберіть мені"}, ${l.qty} шт${l.p.price ? ` — ${l.p.price}` : ""}`),
     "",
     `Разом: ${count} шт — прошу підтвердити наявність і назвати вартість`,
     "",

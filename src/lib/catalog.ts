@@ -26,7 +26,11 @@ export interface Product {
   details: string[];
   colors: Color[];
   photos: string[];
-  /** Instagram post code */
+  /** price as the brand writes it («7 350 €», «від 3 300 $», «1 800–2 000 $»); null — on request */
+  price: string | null;
+  /** the regular price when a special price is shown */
+  was: string | null;
+  /** Instagram post code or "tg/<id>" */
   source: string;
   date: string;
   isNew: boolean;
@@ -65,7 +69,7 @@ export const countIn = (id: CategoryId) => PRODUCTS.filter((p) => p.category ===
 
 export const img = (id: string) => `/images/p/${id}.webp`;
 export const edImg = (id: string) => `/images/ed/${id}.webp`;
-export const postUrl = (source: string) => `https://www.instagram.com/p/${source}/`;
+export const postUrl = (source: string) => (source.startsWith("tg/") ? `https://t.me/furss_ua/${source.slice(3)}` : `https://www.instagram.com/p/${source}/`);
 
 export const getProduct = (slug: string) => PRODUCTS.find((p) => p.slug === slug) ?? null;
 export const newIn = () => PRODUCTS.filter((p) => p.isNew);
@@ -115,6 +119,7 @@ export function query(q: Query) {
         p.colors.some((c) => c.name.toLowerCase().includes(s)),
     );
   }
+  if (q.c === "price") list = list.filter((p) => p.price);
   if (q.sort === "old") list.sort((a, b) => a.date.localeCompare(b.date));
   else list.sort((a, b) => Number(b.isNew) - Number(a.isNew) || b.date.localeCompare(a.date));
   return list;
@@ -127,6 +132,8 @@ export interface Card {
   fur: string;
   sizes: string;
   status: Status;
+  price: string | null;
+  was: string | null;
   colors: { name: string; hex: string; photo: string | null }[];
   photos: [string, string | null];
   badge: "new" | "one" | "order" | null;
@@ -140,6 +147,8 @@ export function toCard(p: Product): Card {
     fur: categoryName(p.category),
     sizes: sizeLine(p),
     status: p.status,
+    price: p.price,
+    was: p.was,
     colors: p.colors.map((c) => ({ name: c.name, hex: c.hex, photo: c.photos[0] ?? null })),
     photos: [first.photos[0], first.photos[1] ?? null],
     badge: p.status === "order" ? "order" : p.isNew ? "new" : p.status === "one" ? "one" : null,

@@ -4,7 +4,7 @@ import { Hero } from "@/components/Hero";
 import { ProductCard } from "@/components/ProductCard";
 import { BackstageVideo } from "@/components/BackstageVideo";
 import { IconDirect, IconPhone, IconPin } from "@/components/Icons";
-import { CATEGORIES, countIn, edImg, getProduct, img, newIn, toCard } from "@/lib/catalog";
+import { CATEGORIES, countIn, edImg, getProduct, img, toCard } from "@/lib/catalog";
 import { plural } from "@/lib/format";
 import { site } from "@/lib/site";
 
@@ -27,10 +27,8 @@ const SERVICE = [
 
 export default function Home() {
   const lead = getProduct("norka-z-komirom-z-rysi-brown")!;
-  const fresh = newIn()
-    .filter((p) => p.slug !== lead.slug)
-    .slice(0, 4)
-    .map(toCard);
+  // new arrivals with prices from the Telegram channel
+  const fresh = ["long-sable-hrafit", "baum-marten-lavender", "arktychna-lysytsia", "norkovyi-bomber"].map((slug) => toCard(getProduct(slug)!));
 
   return (
     <>
@@ -96,7 +94,7 @@ export default function Home() {
             </div>
             <span className="edit-cap">
               <span>{lead.name}</span>
-              <span>Єдиний екземпляр</span>
+              <span>{lead.price ?? "Єдиний екземпляр"}</span>
             </span>
           </Link>
           <div className="edit-grid">

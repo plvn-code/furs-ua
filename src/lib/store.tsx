@@ -16,6 +16,8 @@ export interface BagLine {
   size: string;
   color: string;
   photo: string;
+  /** display price from the catalogue («7 350 €», «від 3 300 $»); empty — on request */
+  price?: string;
   qty: number;
 }
 

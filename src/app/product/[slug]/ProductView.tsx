@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { STATUS, colorsWord, img, postUrl, type Product } from "@/lib/catalog";
-import { PRICE_NOTE, PRICE_SIGN } from "@/lib/format";
+import { PRICE_LIVE, PRICE_NOTE, PRICE_SIGN } from "@/lib/format";
 import { HELP_SIZE } from "@/lib/order";
 import { mainShowroom, site } from "@/lib/site";
 import { useStore } from "@/lib/store";
@@ -65,7 +65,7 @@ export function ProductView({ product: p, category }: { product: Product; catego
       document.getElementById("opts")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    add({ slug: p.slug, name: p.name, size: realSize ?? "", color, photo: photos[0] });
+    add({ slug: p.slug, name: p.name, size: realSize ?? "", color, photo: photos[0], price: p.price ?? undefined });
     setAdded(true);
     window.setTimeout(() => setAdded(false), 2200);
   };
@@ -104,9 +104,10 @@ export function ProductView({ product: p, category }: { product: Product; catego
             <span className={`pdp-status is-${p.status}`}>{STATUS[p.status].label}</span>
           </p>
           <h1 className="pdp-name">{p.name}</h1>
-          <p className="pdp-price">
-            {PRICE_SIGN}
-            <span className="pdp-pnote">{PRICE_NOTE}</span>
+          <p className={`pdp-price${p.price ? " has-price" : ""}`}>
+            {p.was && <s>{p.was}</s>}
+            {p.price ?? PRICE_SIGN}
+            <span className="pdp-pnote">{p.price ? PRICE_LIVE : PRICE_NOTE}</span>
           </p>
           <p className="pdp-lead">{p.lead}</p>
 
@@ -172,7 +173,7 @@ export function ProductView({ product: p, category }: { product: Product; catego
           </div>
           <div className="pdp-links">
             <a className="pdp-ask" href={site.directUrl} target="_blank" rel="noopener noreferrer">
-              <IconDirect /> Дізнатися ціну в Direct
+              <IconDirect /> {p.price ? "Уточнити наявність у Direct" : "Дізнатися ціну в Direct"}
             </a>
             <a className="pdp-ask" href={site.phoneHref}>
               <IconPhone /> {site.phone}
@@ -225,7 +226,7 @@ export function ProductView({ product: p, category }: { product: Product; catego
         <div className="buybar-info">
           <span>{p.name}</span>
           <span>
-            {PRICE_SIGN} · {[color, size].filter(Boolean).join(" · ")}
+            {p.price ?? PRICE_SIGN} · {[color, size].filter(Boolean).join(" · ")}
           </span>
         </div>
         <button className="btn btn-pink" onClick={buy} tabIndex={showBar ? 0 : -1}>

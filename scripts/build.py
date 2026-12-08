@@ -95,6 +95,8 @@ for p in catalog.PRODUCTS:
             "details": p["details"],
             "colors": colors,
             "photos": [x for c in colors for x in c["photos"]],
+            "price": p.get("price"),
+            "was": p.get("was"),
             "source": p["source"],
             "date": p["date"],
             "isNew": p.get("new", False),

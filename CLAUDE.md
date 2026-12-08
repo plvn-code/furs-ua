@@ -2,6 +2,8 @@
 
 Store for **FURS_UA** (Instagram @furs_ua, 25,5K followers, 5 193 posts + second account @furs_uaa; bio «ШУБЫ | КОЖАНЫЕ ИЗДЕЛИЯ | ПАЛЬТО | ЖИЛЕТЫ · LUXURY FUR ATELIER · Est. 2007 · Натуральный мех • Индивидуальный пошив · 📍Примерка: Харьков | ул. Клочковская, 93 · Киев | ЖК Manhattan · +380 (63) 196 7785»). Natural fur coats (sable, marten, mink, lynx, chinchilla, silver fox, llama), vests, coats with fur, cashmere jackets, denim jackets with fur. Showrooms in Kharkiv (ЖК «Німецький проєкт») and Kyiv; fittings in every city of Ukraine; instalments (shop/bank), crypto payments, worldwide delivery, lifetime service + guarantee. Orders in **Instagram Direct** / phone. The owner of this repo is a developer (studio Superio) building the site for the client.
 
+Telegram channel **@furss_ua** (t.me/furss_ua, 1,1K) — products with prices; scraped from the public t.me/s/ preview (2026-12-08).
+
 Brief (2026-12-01): premium, very high quality, beautiful; **white**; harmonious photo cards; **video background in the first block** (a beautiful fur video); references **manzari.com.ua** (video hero, centred thin logo, two big collection tiles) and **onebyone.ua** (layout, typography).
 
 **Talk to the user in Russian.** Site copy: **Ukrainian only** (captions are Russian — translated). Read `docs/STATUS.md` first.
@@ -13,6 +15,7 @@ npm run dev -- -p 3051                      # dev
 npm run lint && npx tsc --noEmit            # must stay clean
 open -a "Google Chrome" http://localhost:3050
 ~/Desktop/nudes/research/.venv/bin/python -I scripts/frames.py   # research/vid/<reel>.mp4 → research/raw/V_<code>_<k>.jpg (clean reel frames)
+~/Desktop/nudes/research/.venv/bin/python -I scripts/tg_frames.py # research/tg (Telegram photos + videos) → research/raw/tg*.jpg
 ~/Desktop/nudes/research/.venv/bin/python -I scripts/build.py    # scripts/catalog.py + research/raw → src/data/catalog.json + public/images
 ~/Desktop/nudes/research/.venv/bin/python -I scripts/brand.py    # icon.png, apple-icon.png, opengraph-image.jpg (wordmark drawn with Baskerville)
 ```
@@ -26,16 +29,16 @@ open -a "Google Chrome" http://localhost:3050
 
 ## Data
 - `scripts/catalog.py` — **curated by hand** from captions: slug, name (fur + shade + detail), category (sable / marten / mink / rare / vests / outer), status (in / one = єдиний екземпляр / order = пошив), sizes ([] = «підберемо / за мірками»), lead, details, colours `(name, hex, [photo ids])`, source post. `ED` = editorial frames (1350×1800), `FOCUS` = crop x, `CROP` = vertical window that keeps captions burned into reels out of the card, `PAD` = product shots fitted on white.
-- Photo ids: `<post code>_<i>` or `V_<reel code>_<k>` (frame at (k+0.5)/8 of the reel). Most brand content = mirror selfies in the showroom; studio shoots: Db780csDQ_m, DdLbRB-jacL, Dc2t0ekjK93 (sable), DcLVFaPDU9-, DdZnt90gH9O (silver fox), DcRNdUwDZPc (Mercedes).
-- Raw photos / reels were deleted after the build; `research/ig.json` (148 posts, CDN URLs expire), `hl.json` (14 highlights), `posts.txt` (captions) are kept. To add photos: re-scrape (Playwright, see memory) → research/raw → build.py.
-- `src/lib/catalog.ts` (types, CATEGORIES, STATUS, LENGTH_FILTER, query, toCard), `site.ts` (showrooms, phone, hours, Direct, Telegram), `format.ts` (`PRICE_SIGN = "Ціна за запитом"`), `info.ts` (atelier, fitting, payment, care, contacts), `order.ts` (showroom Kharkiv/Kyiv, fitting in my city, NP, abroad).
+- Photo ids: `<post code>_<i>` or `V_<reel code>_<k>` (frame at (k+0.5)/8 of the reel); Telegram: `tg<post>_<i>` (photo) or `tgv<post>_<v>_<k>` (video frame). `TG_PRODUCTS` (22 models, source `tg/<id>`) are appended to `PRODUCTS`. Most brand content = mirror selfies in the showroom; studio shoots: Db780csDQ_m, DdLbRB-jacL, Dc2t0ekjK93 (sable), DcLVFaPDU9-, DdZnt90gH9O (silver fox), DcRNdUwDZPc (Mercedes).
+- Raw photos / reels / Telegram videos were deleted after the build; `research/tg/tg.json` (402 posts), `research/ig.json` (148 posts, CDN URLs expire), `hl.json` (14 highlights), `posts.txt` (captions) are kept. To add photos: re-scrape (Playwright, see memory) → research/raw → build.py.
+- `src/lib/catalog.ts` (types, CATEGORIES, STATUS, LENGTH_FILTER, query, toCard), `site.ts` (showrooms, phone, hours, Direct, Telegram), `format.ts` (`PRICE_SIGN = "Ціна за запитом"` for models without a price, `PRICE_LIVE` note), `info.ts` (atelier, fitting, payment, care, contacts), `order.ts` (showroom Kharkiv/Kyiv, fitting in my city, NP, abroad).
 - Never invent facts.
 
 ## Routes
 `/` · `/catalog` (?c= new|one|sable|marten|mink|rare|vests|outer, ?len=short|mid|long, ?sort=old, ?q=) · `/product/[slug]` · `/about` · `/info/[atelier|fitting|payment|care|contacts]` · `/cart` · `/checkout` → `api/orders` · `/wishlist`.
 
 ## Orders
-No prices on the site («Ціна за запитом»). The bag = a **request for a fitting**. `/api/orders` validates slug/size/colour. With `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` → message to the brand's Telegram; without the bot it returns `direct: true` + text → «Скопіювати» / «Надіслати в Direct».
+Prices from the Telegram channel: `price` (display string, e.g. «7 350 €», «від 3 300 $») + optional `was` (crossed out) in catalog.py; no price → «Ціна за запитом». The price is quoted in the request text. The bag = a **request for a fitting**. `/api/orders` validates slug/size/colour. With `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` → message to the brand's Telegram; without the bot it returns `direct: true` + text → «Скопіювати» / «Надіслати в Direct».
 
 ## Rules
 - Never put state-driven classes on a `[data-reveal]` element — Reveal sets `data-in`.

@@ -44,8 +44,9 @@ export function ProductCard({ card, priority = false, sizes = "(max-width: 760px
           {card.name}
         </Link>
         <div className="card-meta">
-          <span className="card-price">
-            {PRICE_SIGN}
+          <span className={`card-price${card.price ? " has-price" : ""}`}>
+            {card.was && <s>{card.was}</s>}
+            {card.price ?? PRICE_SIGN}
           </span>
           {card.colors.length > 1 && (
             <span className="card-dots" onPointerLeave={() => setPeek(null)} aria-label={`${card.colors.length} ${colorsWord(card.colors.length)}`}>

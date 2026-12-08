@@ -243,7 +243,7 @@ export function CheckoutForm() {
                     {[l.color, l.size || "розмір підкажемо"].filter(Boolean).join(" · ")}
                   </p>
                 </div>
-                <span>{PRICE_SIGN}</span>
+                <span>{l.price || PRICE_SIGN}</span>
               </li>
             ))}
           </ul>

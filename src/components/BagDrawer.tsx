@@ -39,7 +39,7 @@ export function BagLines({ compact = false }: { compact?: boolean }) {
                   <IconPlus />
                 </button>
               </div>
-              <span className="line-price">{PRICE_SIGN}</span>
+              <span className="line-price">{l.price || PRICE_SIGN}</span>
             </div>
           </div>
         </li>
