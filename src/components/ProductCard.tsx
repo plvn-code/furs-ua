@@ -9,7 +9,6 @@ import { useStore } from "@/lib/store";
 import { IconChevron, IconHeart } from "./Icons";
 
 const MAX_DOTS = 6;
-const MAX_THUMBS = 5;
 const BADGE = { new: "Новинка", one: "Єдиний екземпляр", order: "Під замовлення" } as const;
 
 /** catalogue card — the photo area is a mini-gallery: swipe on phones, arrows on hover with a mouse */
@@ -82,24 +81,6 @@ export function ProductCard({ card, priority = false, sizes = "(max-width: 760px
           </>
         )}
       </div>
-      {total > 1 && (
-        <div className="card-thumbs" role="group" aria-label="Фото моделі">
-          {card.photos.slice(0, MAX_THUMBS).map((id, i) => (
-            <button
-              key={id}
-              type="button"
-              className={`card-thumb${i === slide ? " is-on" : ""}`}
-              aria-label={`Фото ${i + 1} з ${total}`}
-              aria-pressed={i === slide}
-              onClick={() => show(i)}
-              onPointerEnter={(e) => e.pointerType === "mouse" && show(i)}
-            >
-              <Image src={img(id)} alt="" fill sizes="64px" className="card-thumb-img" />
-              {i === MAX_THUMBS - 1 && total > MAX_THUMBS && <span className="card-thumb-more">+{total - MAX_THUMBS + 1}</span>}
-            </button>
-          ))}
-        </div>
-      )}
       <button className={`card-wish${wished ? " is-on" : ""}`} aria-label={wished ? "Прибрати з обраного" : "Додати в обране"} aria-pressed={wished} onClick={() => toggleWish(card.slug)}>
         <IconHeart filled={wished} />
       </button>

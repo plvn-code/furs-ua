@@ -7594,8 +7594,7 @@ a:hover .fu-zoom {
 .pdp-thumbs::-webkit-scrollbar {
   display: none;
 }
-.pdp-thumb,
-.card-thumb {
+.pdp-thumb {
   position: relative;
   flex: 0 0 auto;
   aspect-ratio: 3 / 4;
@@ -7609,17 +7608,14 @@ a:hover .fu-zoom {
 .pdp-thumb {
   width: 72px;
 }
-.pdp-thumb:hover,
-.card-thumb:hover {
+.pdp-thumb:hover {
   opacity: 0.9;
 }
-.pdp-thumb.is-on,
-.card-thumb.is-on {
+.pdp-thumb.is-on {
   opacity: 1;
   outline-color: var(--ink);
 }
-.pdp-thumb-img,
-.card-thumb-img {
+.pdp-thumb-img {
   object-fit: cover;
 }
 @media (max-width: 960px) {
@@ -7629,34 +7625,5 @@ a:hover .fu-zoom {
   }
   .pdp-thumb {
     width: 58px;
-  }
-}
-.card-thumbs {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 5px;
-  max-width: 230px;
-  margin-top: 8px;
-}
-.card-thumb {
-  width: 100%;
-}
-.card-thumb-more {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 11px;
-  font-weight: 600;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.4);
-}
-@media (max-width: 760px) {
-  .card-thumbs {
-    gap: 3px;
-    margin-top: 6px;
-  }
-  .card-pips {
-    display: none; /* the thumbnails show the position */
   }
 }
