@@ -29,8 +29,8 @@ export const site = {
   instagram: "furs_ua",
   instagramUrl: "https://www.instagram.com/furs_ua/",
   /** the brand's manager in Telegram — the product page CTA (client, 2026-12-09) */
-  manager: "mngbyfurs_uaa",
-  managerUrl: "https://t.me/mngbyfurs_uaa",
+  manager: "mgrbyfurs_uaa",
+  managerUrl: "https://t.me/mgrbyfurs_uaa",
   instagram2: "furs_uaa",
   instagram2Url: "https://www.instagram.com/furs_uaa/",
   /** opens a Direct chat — the brand takes orders in Direct */

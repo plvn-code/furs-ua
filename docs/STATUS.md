@@ -32,5 +32,5 @@
 9. Photos for the models still shown with video frames (list above).
 
 ## 2026-12-09
-- Product page: «Звʼязатися з менеджером» → t.me/mngbyfurs_uaa (main button + sticky bar) instead of adding to the request bag.
+- Product page: «Звʼязатися з менеджером» → t.me/mgrbyfurs_uaa (main button + sticky bar) instead of adding to the request bag.
 - Footer: both Instagram accounts (@furs_ua, @furs_uaa).
