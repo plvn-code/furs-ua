@@ -40,6 +40,7 @@ open -a "Google Chrome" http://localhost:3050
 `/` · `/catalog` (?c= new|one|sable|marten|mink|rare|vests|outer, ?len=short|mid|long, ?sort=old, ?q=) · `/product/[slug]` · `/about` · `/info/[atelier|fitting|payment|care|contacts]` · `/cart` · `/checkout` → `api/orders` · `/wishlist`.
 
 ## Orders
+**Product page CTA (client, 2026-12-09):** the main button (and the sticky bar) is «Звʼязатися з менеджером» → Telegram https://t.me/mngbyfurs_uaa (`site.managerUrl`); no «add to request» on the product page any more. Footer lists both Instagrams (@furs_ua, @furs_uaa).
 Prices from the Telegram channel: `price` (display string, e.g. «7 350 €», «від 3 300 $») + optional `was` (crossed out) in catalog.py; no price → «Ціна за запитом». The price is quoted in the request text. The bag = a **request for a fitting**. `/api/orders` validates slug/size/colour. With `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` → message to the brand's Telegram; without the bot it returns `direct: true` + text → «Скопіювати» / «Надіслати в Direct».
 
 ## Rules

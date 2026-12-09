@@ -66,6 +66,9 @@ export function Footer() {
             <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
               <IconInstagram /> @{site.instagram}
             </a>
+            <a href={site.instagram2Url} target="_blank" rel="noopener noreferrer">
+              <IconInstagram /> @{site.instagram2}
+            </a>
             <a href={site.telegramUrl} target="_blank" rel="noopener noreferrer">
               <IconTelegram /> Telegram-канал
             </a>

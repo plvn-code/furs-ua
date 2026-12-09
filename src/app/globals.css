@@ -7627,3 +7627,21 @@ a:hover .fu-zoom {
     width: 58px;
   }
 }
+
+/* ── manager CTA (2026-12-09): the longer «Звʼязатися з менеджером» label must not widen the column ── */
+.pdp-buy .btn-block {
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+}
+@media (max-width: 960px) {
+  .pdp {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 400px) {
+  .pdp-buy .btn-block {
+    letter-spacing: 0.06em;
+    padding-inline: 14px;
+  }
+}

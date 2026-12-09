@@ -30,3 +30,7 @@
 7. Model names — we use descriptive names; do they want their own?
 8. New models from the shoots: fur type of the emerald and graphite jackets and of the hooded belted jacket (powder / navy), prices, and whether 5519 «под заказ, без цены» meant the Tortora vest.
 9. Photos for the models still shown with video frames (list above).
+
+## 2026-12-09
+- Product page: «Звʼязатися з менеджером» → t.me/mngbyfurs_uaa (main button + sticky bar) instead of adding to the request bag.
+- Footer: both Instagram accounts (@furs_ua, @furs_uaa).

@@ -8,27 +8,24 @@ import { PRICE_LIVE, PRICE_NOTE, PRICE_SIGN } from "@/lib/format";
 import { HELP_SIZE } from "@/lib/order";
 import { mainShowroom, site } from "@/lib/site";
 import { useStore } from "@/lib/store";
-import { IconCheck, IconChevron, IconClose, IconDirect, IconHeart, IconInstagram, IconPhone, IconRuler } from "@/components/Icons";
+import { IconChevron, IconClose, IconDirect, IconHeart, IconInstagram, IconPhone, IconRuler, IconTelegram } from "@/components/Icons";
 
 export function ProductView({ product: p, category }: { product: Product; category: string }) {
-  const { add, wishlist, toggleWish, ready } = useStore();
+  const { wishlist, toggleWish, ready } = useStore();
   const fixed = p.sizes.length === 1;
   const sizeOptions = p.sizes.length ? (fixed ? p.sizes : [...p.sizes, HELP_SIZE]) : [HELP_SIZE];
   const [size, setSize] = useState<string | null>(fixed ? p.sizes[0] : p.sizes.length ? null : HELP_SIZE);
   const [color, setColor] = useState<string>(p.colors.find((c) => c.photos.length)?.name ?? p.colors[0].name);
-  const [warn, setWarn] = useState(false);
   const [slide, setSlide] = useState(0);
   const [zoom, setZoom] = useState<number | null>(null);
   const [zoomSlide, setZoomSlide] = useState(0);
   const [showBar, setShowBar] = useState(false);
-  const [added, setAdded] = useState(false);
   const gallery = useRef<HTMLDivElement>(null);
   const buyRef = useRef<HTMLDivElement>(null);
   const zoomRef = useRef<HTMLDivElement>(null);
   const current = p.colors.find((c) => c.name === color)!;
   const photos = current.photos.length ? current.photos : p.colors.find((c) => c.photos.length)!.photos;
   const wished = ready && wishlist.includes(p.slug);
-  const realSize = size && size !== HELP_SIZE ? size : null;
 
   const pickColor = (name: string) => {
     setColor(name);
@@ -109,16 +106,6 @@ export function ProductView({ product: p, category }: { product: Product; catego
     el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" });
   };
 
-  const buy = () => {
-    if (!size) {
-      setWarn(true);
-      document.getElementById("opts")?.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
-    add({ slug: p.slug, name: p.name, size: realSize ?? "", color, photo: photos[0], price: p.price ?? undefined });
-    setAdded(true);
-    window.setTimeout(() => setAdded(false), 2200);
-  };
 
   return (
     <div className="pdp">
@@ -200,7 +187,7 @@ export function ProductView({ product: p, category }: { product: Product; catego
 
             <div className="pdp-opt">
               <p className="pdp-label">
-                Розмір {warn && !size && <span className="warn">— оберіть розмір</span>}
+                Розмір
                 <Link href="/info/atelier" className="pdp-guide">
                   <IconRuler /> Пошив за мірками
                 </Link>
@@ -208,7 +195,7 @@ export function ProductView({ product: p, category }: { product: Product; catego
               {(
                 <div className="pdp-sizes" role="radiogroup" aria-label="Розмір">
                   {sizeOptions.map((s) => (
-                    <button key={s} role="radio" aria-checked={size === s} className={`size${size === s ? " is-on" : ""}${s === HELP_SIZE ? " is-help" : ""}`} onClick={() => (setSize(s), setWarn(false))}>
+                    <button key={s} role="radio" aria-checked={size === s} className={`size${size === s ? " is-on" : ""}${s === HELP_SIZE ? " is-help" : ""}`} onClick={() => setSize(s)}>
                       {s}
                     </button>
                   ))}
@@ -227,15 +214,9 @@ export function ProductView({ product: p, category }: { product: Product; catego
           </div>
 
           <div className="pdp-buy" ref={buyRef}>
-            <button className={`btn btn-pink btn-block${added ? " is-done" : ""}`} onClick={buy}>
-              {added ? (
-                <>
-                  <IconCheck /> Додано до запиту
-                </>
-              ) : (
-                <>{p.status === "order" ? "Замовити пошив" : "Додати до запиту"}</>
-              )}
-            </button>
+            <a className="btn btn-pink btn-block" href={site.managerUrl} target="_blank" rel="noopener noreferrer">
+              <IconTelegram /> Звʼязатися з менеджером
+            </a>
             <button className={`btn btn-line btn-square${wished ? " is-on" : ""}`} aria-label={wished ? "Прибрати з обраного" : "Додати в обране"} aria-pressed={wished} onClick={() => toggleWish(p.slug)}>
               <IconHeart filled={wished} />
             </button>
@@ -300,9 +281,9 @@ export function ProductView({ product: p, category }: { product: Product; catego
             {p.price ?? PRICE_SIGN} · {[color, size].filter(Boolean).join(" · ")}
           </span>
         </div>
-        <button className="btn btn-pink" onClick={buy} tabIndex={showBar ? 0 : -1}>
-          {added ? <IconCheck /> : "До запиту"}
-        </button>
+        <a className="btn btn-pink" href={site.managerUrl} target="_blank" rel="noopener noreferrer" tabIndex={showBar ? 0 : -1}>
+          <IconTelegram /> Менеджер
+        </a>
       </div>
 
       {zoom !== null && (
