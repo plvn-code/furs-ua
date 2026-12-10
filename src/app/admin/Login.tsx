@@ -43,6 +43,9 @@ export function Login({ usingDefault }: { usingDefault: boolean }) {
           onChange={(e) => setUsername(e.target.value)}
           autoFocus
           autoComplete="username"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
         />
         <input
           type="password"
@@ -51,6 +54,9 @@ export function Login({ usingDefault }: { usingDefault: boolean }) {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           autoComplete="current-password"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
         />
         <button className="login-btn" disabled={busy || !username || !password}>
           {busy ? "…" : "Увійти"}
