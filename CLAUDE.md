@@ -35,6 +35,7 @@ open -a "Google Chrome" http://localhost:3050
 - Raw photos / reels / Telegram videos were deleted after the build; `research/tg/tg.json` (402 posts), `research/ig.json` (148 posts, CDN URLs expire), `hl.json` (14 highlights), `posts.txt` (captions) are kept. To add photos: re-scrape (Playwright, see memory) → research/raw → build.py.
 - `src/lib/catalog.ts` (types, CATEGORIES, STATUS, LENGTH_FILTER, query, toCard), `site.ts` (showrooms, phone, hours, Direct, Telegram), `format.ts` (`PRICE_SIGN = "Ціна за запитом"` for models without a price, `PRICE_LIVE` note), `info.ts` (atelier, fitting, payment, care, contacts), `order.ts` (showroom Kharkiv/Kyiv, fitting in my city, NP, abroad).
 - Never invent facts.
+- **Naming rule (client, 2026-12-10):** a fur piece is always «шуба» — never «куртка» / «хутряна куртка» (куртка = only down jackets). Renamed slugs are 308-redirected in `next.config.ts`.
 
 ## Routes
 `/` · `/catalog` (?c= new|one|sable|marten|mink|rare|vests|outer, ?len=short|mid|long, ?sort=old, ?q=) · `/product/[slug]` · `/about` · `/info/[atelier|fitting|payment|care|contacts]` · `/cart` · `/checkout` → `api/orders` · `/wishlist`.

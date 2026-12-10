@@ -40,3 +40,10 @@
 - Edits are stored in `src/data/overrides.json` (sparse — only real deltas) and merged over the generated catalog in `src/lib/overrides.ts` → `catalog.ts`, so `build.py` never overwrites them; hidden models drop from the whole site + sitemap.
 - Auth: signed expiring cookie, password `ADMIN_PASSWORD` (`.env.local`; local default `furs-admin`). `/admin` is noindex + robots-disallowed.
 - Prod (Vercel) filesystem is read-only → Save offers a download + deploy steps; locally Save writes the file and the site reflects it immediately. See `docs/ADMIN.md`.
+
+## 2026-12-10 — client edits (admin screenshots)
+- «Соболина куртка з капюшоном / оверсайз» → «Шуба з люксової куниці з капюшоном / оверсайз», moved to Куниця (slugs kunytsia-z-kapiushonom, kunytsia-oversize).
+- «Смарагдова хутряна куртка» → «Шуба з шиншили смарагдового кольору»; «Куртка з рисі» → «Шуба з рисі»; «Хутряна куртка з капюшоном і поясом» → «Шуба з капюшоном і поясом»; «Курточка з лами» → «Шуба з лами».
+- «Пальто з соболем Lavender» merged into «Пальто з фінським песцем» (shades Бежевий / Шоколад / Camel, 450 $, в наявності — confirm the price with the client; the old card was 1 500 €, під замовлення).
+- Old URLs 308 → new ones (next.config.ts redirects).
+- Open: category «Пальто та куртки» and two non-fur items still say «куртка» (Кашемірова куртка з хутром, Курточка з пітона).

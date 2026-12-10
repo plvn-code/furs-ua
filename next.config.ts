@@ -41,6 +41,16 @@ const nextConfig: NextConfig = {
     qualities: [75, 85, 90],
     deviceSizes: [640, 828, 1080, 1280, 1600, 1920, 2400],
   },
+  /** renamed / merged models (client, 2026-12-10) — old links keep working */
+  async redirects() {
+    return [
+      ["sobolyna-kurtka-z-kapiushonom", "kunytsia-z-kapiushonom"],
+      ["sobolyna-kurtka-oversize", "kunytsia-oversize"],
+      ["kurtka-z-lamy", "shuba-z-lamy"],
+      ["kurtka-z-kapiushonom-i-poiasom", "shuba-z-kapiushonom-i-poiasom"],
+      ["palto-z-sobolem", "palto-z-pestsem"],
+    ].map(([from, to]) => ({ source: `/product/${from}`, destination: `/product/${to}`, permanent: true }));
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
