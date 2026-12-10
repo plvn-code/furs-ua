@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { isAuthed, usingDefaultPassword } from "@/lib/admin-auth";
-import { editorRows, readOnly } from "@/lib/overrides-store";
+import { editorRows, canWrite } from "@/lib/overrides-store";
 import { CATEGORIES } from "@/lib/catalog";
 import { AdminApp } from "./AdminApp";
 import { Login } from "./Login";
@@ -11,11 +11,12 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
   if (!(await isAuthed())) return <Login usingDefault={usingDefaultPassword()} />;
+  const rows = await editorRows();
   return (
     <AdminApp
-      rows={editorRows()}
+      rows={rows}
       cats={CATEGORIES.map((c) => ({ id: c.id, name: c.name }))}
-      readOnly={readOnly()}
+      readOnly={!canWrite()}
       usingDefault={usingDefaultPassword()}
     />
   );

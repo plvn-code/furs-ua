@@ -5,8 +5,11 @@ import { ProductCard } from "@/components/ProductCard";
 import { BackstageVideo } from "@/components/BackstageVideo";
 import { IconDirect, IconPhone, IconPin } from "@/components/Icons";
 import { CATEGORIES, countIn, edImg, getProduct, img, toCard } from "@/lib/catalog";
+import { liveProducts } from "@/lib/catalog-live";
 import { plural } from "@/lib/format";
 import { site } from "@/lib/site";
+
+export const revalidate = 120;
 
 /** two large collection tiles (manzari-style split) + four smaller ones */
 const BIG = [
@@ -25,10 +28,15 @@ const SERVICE = [
   ["Гарантія та обслуговування", "Довічне обслуговування виробів FURS_UA — сервіс, що залишається з вами на роки."],
 ] as const;
 
-export default function Home() {
-  const lead = getProduct("long-sable-hrafit")!;
+export default async function Home() {
+  const products = await liveProducts();
+  const lead = getProduct("long-sable-hrafit", products) ?? products[0];
   // new arrivals — originals from the client's Telegram group
-  const fresh = ["kunytsia-z-kapiushonom", "pliusheva-norka-z-kapiushonom", "lysytsia-pid-rys", "baum-marten-lavender"].map((slug) => toCard(getProduct(slug)!));
+  // a model hidden in the admin simply drops out of the rail
+  const fresh = ["kunytsia-z-kapiushonom", "pliusheva-norka-z-kapiushonom", "lysytsia-pid-rys", "baum-marten-lavender"]
+    .map((slug) => getProduct(slug, products))
+    .filter((p) => p !== null)
+    .map(toCard);
 
   return (
     <>
@@ -60,7 +68,7 @@ export default function Home() {
         <div className="fu-tiles wrap">
           {SMALL.map((id, i) => {
             const c = CATEGORIES.find((x) => x.id === id)!;
-            const n = countIn(id);
+            const n = countIn(id, products);
             return (
               <Link key={id} href={`/catalog?c=${id}`} className="fu-tile" data-reveal style={{ "--i": i } as React.CSSProperties}>
                 <span className="fu-tile-media">

@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CatalogTools } from "./CatalogTools";
 import { ProductCard } from "@/components/ProductCard";
-import { LENGTH_FILTER, PRODUCTS, activeCategories, categoryName, query, toCard, type Query } from "@/lib/catalog";
+import { LENGTH_FILTER, activeCategories, categoryName, query, toCard, type Query } from "@/lib/catalog";
+import { liveProducts } from "@/lib/catalog-live";
 import { plural } from "@/lib/format";
+
+export const revalidate = 120;
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) || undefined;
@@ -27,11 +30,12 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
 export default async function CatalogPage({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const q: Query = { c: one(sp.c), len: one(sp.len), sort: one(sp.sort), q: one(sp.q)?.slice(0, 60) };
-  const list = query(q);
+  const products = await liveProducts();
+  const list = query(q, products);
   const chips = [
     { id: "", name: "Усе" },
     { id: "new", name: "Новинки" },
-    ...activeCategories().map((c) => ({ id: c.id, name: c.name })),
+    ...activeCategories(products).map((c) => ({ id: c.id, name: c.name })),
     { id: "one", name: "Єдиний екземпляр" },
   ];
   const href = (c: string) => {
@@ -58,7 +62,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: SP }
             return (
               <Link key={c.id || "all"} href={href(c.id)} className={`chip${on ? " is-on" : ""}`} aria-current={on ? "page" : undefined}>
                 {c.name}
-                {c.id === "" && <sup>{PRODUCTS.length}</sup>}
+                {c.id === "" && <sup>{products.length}</sup>}
               </Link>
             );
           })}
