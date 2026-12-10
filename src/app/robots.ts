@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 export default function robots(): MetadataRoute.Robots {
   const allow = process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
   return {
-    rules: allow ? { userAgent: "*", allow: "/", disallow: ["/api/", "/checkout"] } : { userAgent: "*", disallow: "/" },
+    rules: allow ? { userAgent: "*", allow: "/", disallow: ["/api/", "/checkout", "/admin"] } : { userAgent: "*", disallow: "/" },
     sitemap: `${site.url}/sitemap.xml`,
   };
 }

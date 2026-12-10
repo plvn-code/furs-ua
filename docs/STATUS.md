@@ -34,3 +34,9 @@
 ## 2026-12-09
 - Product page: «Звʼязатися з менеджером» → t.me/mgrbyfurs_uaa (main button + sticky bar) instead of adding to the request bag.
 - Footer: both Instagram accounts (@furs_ua, @furs_uaa).
+
+## 2026-12-10 — Admin panel (`/admin`)
+- Merchandising panel: edit price / old price / status / «новинка» / visibility / sort order / name / lead per model, with search, category + status filters, «змінені / приховані / без ціни» views, stats, Ctrl+S save, unsaved-changes guard.
+- Edits are stored in `src/data/overrides.json` (sparse — only real deltas) and merged over the generated catalog in `src/lib/overrides.ts` → `catalog.ts`, so `build.py` never overwrites them; hidden models drop from the whole site + sitemap.
+- Auth: signed expiring cookie, password `ADMIN_PASSWORD` (`.env.local`; local default `furs-admin`). `/admin` is noindex + robots-disallowed.
+- Prod (Vercel) filesystem is read-only → Save offers a download + deploy steps; locally Save writes the file and the site reflects it immediately. See `docs/ADMIN.md`.
