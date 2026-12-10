@@ -49,3 +49,4 @@ Thumbs.db
 !.vscode/extensions.json
 .playwright-mcp/
 .claude/settings.local.json
+/public/uploads/

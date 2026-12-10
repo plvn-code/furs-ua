@@ -272,3 +272,23 @@
   .a-editor { margin-left: auto; width: min(560px, 92vw); border-left: 1px solid var(--a-line); box-shadow: -20px 0 60px rgba(0,0,0,0.18); }
   .a-sheet-bg:has(.a-editor) { justify-content: flex-end; align-items: stretch; }
 }
+
+/* ── photo manager (per shade): remove ✕, reorder ‹ ›, add — uploads go to Vercel Blob ── */
+.a-photos { margin-bottom: 14px; }
+.a-photos-h { display: flex; align-items: center; gap: 8px; margin: 4px 0 8px; font-size: 14px; color: var(--a-ink); }
+.a-photos-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--a-line); flex: 0 0 auto; }
+.a-photos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.a-ph { position: relative; margin: 0; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: var(--a-bg-3); }
+.a-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.a-ph-main { position: absolute; left: 6px; top: 6px; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--a-accent); color: var(--a-on-accent); }
+.a-ph-x { position: absolute; right: 5px; top: 5px; width: 28px; height: 28px; border-radius: 50%; border: none; background: rgba(0, 0, 0, 0.62); color: #fff; font-size: 13px; line-height: 28px; padding: 0; }
+.a-ph-move { position: absolute; left: 5px; right: 5px; bottom: 5px; display: flex; justify-content: space-between; }
+.a-ph-move button { width: 30px; height: 28px; border-radius: 8px; border: none; background: rgba(255, 255, 255, 0.88); color: #111; font-size: 18px; line-height: 26px; padding: 0; }
+.a-ph-move button:disabled { opacity: 0; pointer-events: none; }
+.a-ph-add { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1.5px dashed var(--a-line); background: var(--a-bg-2); color: var(--a-ink-2); font-size: 13px; cursor: pointer; text-align: center; }
+.a-ph-add:active { opacity: 0.8; }
+.a-ph-plus { font-size: 28px; line-height: 1; }
+.a-ph-wait { display: grid; place-items: center; }
+.a-spin { width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--a-line); border-top-color: var(--a-ink); animation: a-spin 0.8s linear infinite; }
+@keyframes a-spin { to { transform: rotate(360deg); } }
+.a-ph-err { margin: 0 0 10px; color: var(--a-danger); font-size: 14px; }

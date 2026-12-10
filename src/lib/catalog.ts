@@ -80,7 +80,8 @@ export const categoryName = (id: string) => findCategory(id)?.name ?? "";
 export const activeCategories = (list: Product[] = PRODUCTS) => CATEGORIES.filter((c) => list.some((p) => p.category === c.id));
 export const countIn = (id: CategoryId, list: Product[] = PRODUCTS) => list.filter((p) => p.category === id).length;
 
-export const img = (id: string) => `/images/p/${id}.webp`;
+/** catalogue photo id → /images/p/<id>.webp; a photo uploaded in the admin is already a URL */
+export const img = (id: string) => (id.includes("/") ? id : `/images/p/${id}.webp`);
 export const edImg = (id: string) => `/images/ed/${id}.webp`;
 /** public post of the model — null for photos from the client's private Telegram group ("tg-group/…") */
 export const postUrl = (source: string) =>

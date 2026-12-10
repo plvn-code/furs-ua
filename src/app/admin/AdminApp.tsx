@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 type Status = "in" | "one" | "order";
-type ColorOverride = { name: string; hex: string };
+type ColorOverride = { name: string; hex: string; photos?: string[] };
 type Override = {
   price?: string | null;
   was?: string | null;
@@ -16,10 +16,10 @@ type Override = {
   details?: string[];
   colors?: ColorOverride[];
 };
-type BaseColor = { name: string; hex: string; photo: string | null };
+type BaseColor = { name: string; hex: string; photo: string | null; photos: string[] };
 type Base = { name: string; lead: string; price: string | null; was: string | null; status: Status; isNew: boolean; sizes: string[]; details: string[]; colors: BaseColor[] };
 type Row = { slug: string; category: string; photo: string | null; base: Base; override: Override };
-type DraftColor = { name: string; hex: string; photo: string | null };
+type DraftColor = { name: string; hex: string; photo: string | null; photos: string[] };
 type Draft = {
   name: string;
   lead: string;
@@ -37,7 +37,22 @@ type Draft = {
 const STATUS_LABEL: Record<Status, string> = { in: "В наявності", one: "Єдиний екземпляр", order: "Під замовлення" };
 const STATUS_SHORT: Record<Status, string> = { in: "В наявності", one: "Єдиний", order: "Під замовлення" };
 const STATUSES: Status[] = ["in", "one", "order"];
-const img = (id: string) => `/images/p/${id}.webp`;
+/** catalogue photo id → its webp; an uploaded photo is already a URL */
+const img = (id: string) => (id.includes("/") ? id : `/images/p/${id}.webp`);
+
+/** Shrink a picked photo in the browser (long side ≤ 2000 px, JPEG) so uploads stay small and fast on mobile data. */
+async function shrink(file: File): Promise<Blob> {
+  const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+  const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+  const w = Math.round(bmp.width * k);
+  const h = Math.round(bmp.height * k);
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  canvas.getContext("2d")!.drawImage(bmp, 0, 0, w, h);
+  bmp.close();
+  return new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error("encode"))), "image/jpeg", 0.86));
+}
 const eq = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 function draftFrom(base: Base, o: Override): Draft {
@@ -52,7 +67,7 @@ function draftFrom(base: Base, o: Override): Draft {
     weight: o.weight ?? 0,
     sizes: o.sizes ?? base.sizes,
     details: o.details ?? base.details,
-    colors: base.colors.map((c, i) => ({ name: o.colors?.[i]?.name ?? c.name, hex: o.colors?.[i]?.hex ?? c.hex, photo: c.photo })),
+    colors: base.colors.map((c, i) => ({ name: o.colors?.[i]?.name ?? c.name, hex: o.colors?.[i]?.hex ?? c.hex, photo: c.photo, photos: o.colors?.[i]?.photos ?? c.photos })),
   };
 }
 
@@ -75,9 +90,12 @@ function sparse(base: Base, d: Draft): Override {
   if (!eq(sizes, base.sizes)) e.sizes = sizes;
   const details = d.details.map((s) => s.trim()).filter(Boolean);
   if (details.length && !eq(details, base.details)) e.details = details;
-  const colors = d.colors.map((c) => ({ name: c.name.trim() || "—", hex: c.hex }));
-  const baseColors = base.colors.map((c) => ({ name: c.name, hex: c.hex }));
-  if (!eq(colors, baseColors)) e.colors = colors;
+  const colors: ColorOverride[] = d.colors.map((c, i) => ({
+    name: c.name.trim() || "—",
+    hex: c.hex,
+    ...(eq(c.photos, base.colors[i]?.photos ?? []) ? {} : { photos: c.photos }),
+  }));
+  if (colors.some((c, i) => c.name !== base.colors[i]?.name || c.hex !== base.colors[i]?.hex || c.photos)) e.colors = colors;
   return e;
 }
 
@@ -154,6 +172,8 @@ export function AdminApp({ rows, cats, readOnly, usingDefault }: { rows: Row[]; 
   }, [rows, draft, q, cat, view, editedSet, catName]);
 
   const set = useCallback((slug: string, patch: Partial<Draft>) => setDraft((d) => ({ ...d, [slug]: { ...d[slug], ...patch } })), []);
+  /** functional variant — for async results (photo uploads) that land after other edits */
+  const update = useCallback((slug: string, fn: (d: Draft) => Partial<Draft>) => setDraft((d) => ({ ...d, [slug]: { ...d[slug], ...fn(d[slug]) } })), []);
   const revert = useCallback((slug: string) => setDraft((d) => ({ ...d, [slug]: draftFrom(bases[slug], {}) })), [bases]);
 
   const flash = (msg: string, kind: "ok" | "err" = "ok") => {
@@ -331,9 +351,9 @@ export function AdminApp({ rows, cats, readOnly, usingDefault }: { rows: Row[]; 
             <article key={r.slug} className={`a-card ${edited ? "is-edited" : ""} ${d.hidden ? "is-hidden" : ""}`}>
               <button className="a-card-hit" onClick={() => setActive(r.slug)} aria-label={`Редагувати ${d.name}`}>
                 <span className="a-thumb">
-                  {r.photo ? (
+                  {(d.colors.find((c) => c.photos.length)?.photos[0] ?? r.photo) ? (
                     // eslint-disable-next-line @next/next/no-img-element -- admin thumbnail
-                    <img src={img(r.photo)} alt="" loading="lazy" />
+                    <img src={img(d.colors.find((c) => c.photos.length)?.photos[0] ?? r.photo!)} alt="" loading="lazy" />
                   ) : (
                     <span className="a-noimg">—</span>
                   )}
@@ -389,10 +409,12 @@ export function AdminApp({ rows, cats, readOnly, usingDefault }: { rows: Row[]; 
           draft={draft[activeRow.slug]}
           edited={editedSet.has(activeRow.slug)}
           set={set}
+          update={update}
           revert={revert}
           pinTop={pinTop}
           onClose={() => setActive(null)}
           catName={catName[activeRow.category] ?? activeRow.category}
+          readOnly={readOnly}
         />
       )}
 
@@ -434,23 +456,70 @@ function Editor({
   draft,
   edited,
   set,
+  update,
   revert,
   pinTop,
   onClose,
   catName,
+  readOnly,
 }: {
   row: Row;
   draft: Draft;
   edited: boolean;
   set: (slug: string, patch: Partial<Draft>) => void;
+  update: (slug: string, fn: (d: Draft) => Partial<Draft>) => void;
   revert: (slug: string) => void;
   pinTop: (slug: string) => void;
   onClose: () => void;
   catName: string;
+  readOnly: boolean;
 }) {
   const slug = row.slug;
   const setLines = (key: "sizes" | "details", text: string) => set(slug, { [key]: text.split("\n") } as Partial<Draft>);
   const setColor = (i: number, patch: Partial<DraftColor>) => set(slug, { colors: draft.colors.map((c, j) => (j === i ? { ...c, ...patch } : c)) });
+  const [uploading, setUploading] = useState<Record<number, number>>({});
+  const [photoErr, setPhotoErr] = useState("");
+  const total = draft.colors.reduce((n, c) => n + c.photos.length, 0);
+
+  // functional updates — several uploads may finish while the drawer is open
+  const patchPhotos = (i: number, fn: (photos: string[]) => string[]) => setColor(i, { photos: fn(draft.colors[i].photos) });
+  const appendPhoto = (i: number, url: string) => update(slug, (d) => ({ colors: d.colors.map((c, j) => (j === i ? { ...c, photos: [...c.photos, url] } : c)) }));
+
+  const removePhoto = (i: number, k: number) => {
+    if (total <= 1) {
+      setPhotoErr("У моделі має лишитися хоча б одне фото.");
+      return;
+    }
+    setPhotoErr("");
+    patchPhotos(i, (p) => p.filter((_, j) => j !== k));
+  };
+  const movePhoto = (i: number, k: number, dir: -1 | 1) =>
+    patchPhotos(i, (p) => {
+      const to = k + dir;
+      if (to < 0 || to >= p.length) return p;
+      const next = [...p];
+      [next[k], next[to]] = [next[to], next[k]];
+      return next;
+    });
+
+  async function addPhotos(i: number, files: FileList | null) {
+    if (!files?.length) return;
+    setPhotoErr("");
+    for (const file of Array.from(files)) {
+      setUploading((u) => ({ ...u, [i]: (u[i] ?? 0) + 1 }));
+      try {
+        const body = await shrink(file);
+        const res = await fetch("/api/admin/upload", { method: "POST", headers: { "Content-Type": "image/jpeg", "x-slug": slug }, body });
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; url?: string; error?: string };
+        if (data.ok && data.url) appendPhoto(i, data.url);
+        else setPhotoErr(data.error || "Не вдалося завантажити фото");
+      } catch {
+        setPhotoErr(`Не вдалося прочитати «${file.name}». Надішліть фото у форматі JPG або PNG.`);
+      } finally {
+        setUploading((u) => ({ ...u, [i]: Math.max(0, (u[i] ?? 1) - 1) }));
+      }
+    }
+  }
 
   return (
     <div className="a-sheet-bg" onClick={onClose}>
@@ -470,16 +539,51 @@ function Editor({
         </header>
 
         <div className="a-editor-body">
-          {row.base.colors.some((c) => c.photo) && (
-            <div className="a-gallery">
-              {row.base.colors.map((c, i) =>
-                c.photo ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- admin preview
-                  <img key={i} src={img(c.photo)} alt={c.name} loading="lazy" />
-                ) : null,
+          <label className="a-lbl">
+            Фото <span className="a-hint">(перше — головне на картці; зміни зʼявляться на сайті після «Зберегти»)</span>
+          </label>
+          {draft.colors.map((c, i) => (
+            <div className="a-photos" key={i}>
+              {draft.colors.length > 1 && (
+                <p className="a-photos-h">
+                  <span className="a-photos-dot" style={{ background: c.hex }} /> {c.name}
+                </p>
               )}
+              <div className="a-photos-grid">
+                {c.photos.map((id, k) => (
+                  <figure className="a-ph" key={id}>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- admin preview */}
+                    <img src={img(id)} alt="" loading="lazy" />
+                    {k === 0 && <span className="a-ph-main">Головне</span>}
+                    <button className="a-ph-x" aria-label="Видалити фото" onClick={() => removePhoto(i, k)}>
+                      ✕
+                    </button>
+                    <span className="a-ph-move">
+                      <button aria-label="Посунути ліворуч" disabled={k === 0} onClick={() => movePhoto(i, k, -1)}>
+                        ‹
+                      </button>
+                      <button aria-label="Посунути праворуч" disabled={k === c.photos.length - 1} onClick={() => movePhoto(i, k, 1)}>
+                        ›
+                      </button>
+                    </span>
+                  </figure>
+                ))}
+                {Array.from({ length: uploading[i] ?? 0 }, (_, k) => (
+                  <span className="a-ph a-ph-wait" key={`w${k}`}>
+                    <span className="a-spin" />
+                  </span>
+                ))}
+                {!readOnly && (
+                  <label className="a-ph a-ph-add">
+                    <input type="file" accept="image/*" multiple hidden onChange={(e) => (addPhotos(i, e.target.files), (e.target.value = ""))} />
+                    <span className="a-ph-plus">+</span>
+                    <span>Додати фото</span>
+                  </label>
+                )}
+              </div>
             </div>
-          )}
+          ))}
+          {photoErr && <p className="a-ph-err">{photoErr}</p>}
 
           <label className="a-lbl">Назва</label>
           <input className="a-field" value={draft.name} onChange={(e) => set(slug, { name: e.target.value })} />

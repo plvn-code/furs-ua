@@ -12,7 +12,7 @@ const csp = [
   // 'unsafe-eval' only in `next dev` (React Refresh needs it); production stays strict.
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://vercel.live`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://vercel.live https://vercel.com",
+  "img-src 'self' data: blob: https://*.public.blob.vercel-storage.com https://vercel.live https://vercel.com",
   "font-src 'self' data: https://vercel.live",
   "connect-src 'self' https://vercel.live wss://ws-us3.pusher.com",
   "frame-src https://vercel.live",
@@ -39,6 +39,8 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 85, 90],
+    // photos uploaded in the admin panel live in Vercel Blob
+    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com", pathname: "/photos/**" }],
     deviceSizes: [640, 828, 1080, 1280, 1600, 1920, 2400],
   },
   /** renamed / merged models (client, 2026-12-10) — old links keep working */

@@ -22,6 +22,7 @@ const BLOB_PATH = "overrides.json";
 const FILE = path.join(process.cwd(), "src", "data", "overrides.json");
 const STATUSES: Status[] = ["in", "one", "order"];
 const HEX = /^#[0-9a-fA-F]{6}$/;
+const MAX_PHOTOS = 30;
 
 const hasBlob = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 /** Blob is always writable; otherwise only a non-Vercel (local) filesystem is. */
@@ -36,6 +37,11 @@ type BaseProduct = {
 };
 const BASE = (catalog as { products: BaseProduct[] }).products;
 const BASE_BY_SLUG = new Map(BASE.map((p) => [p.slug, p]));
+/** every catalogue photo id — a shade may reuse any of them (e.g. move a photo between shades) */
+const BASE_PHOTOS = new Set(BASE.flatMap((p) => p.photos));
+/** an uploaded photo: a Vercel Blob URL (prod) or /uploads/… (local dev) */
+export const isUploadedPhoto = (x: string) => /^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/photos\/[\w./-]+$/i.test(x) || /^\/uploads\/[\w.-]+$/.test(x);
+const validPhoto = (x: string) => BASE_PHOTOS.has(x) || isUploadedPhoto(x);
 
 // ---- raw read (fresh, uncached) ----
 async function readBlob(): Promise<Overrides> {
@@ -125,10 +131,15 @@ export function sanitize(raw: unknown): Overrides {
         const oc = (o.colors as Record<string, unknown>[])[i] ?? {};
         const name = clampStr(oc.name, 40) || c.name;
         const hex = HEX.test(String(oc.hex)) ? String(oc.hex).toLowerCase() : c.hex;
-        return { name, hex };
+        const out: ColorOverride = { name, hex };
+        if (Array.isArray(oc.photos)) {
+          const photos = [...new Set(oc.photos.map((x) => String(x)).filter(validPhoto))].slice(0, MAX_PHOTOS);
+          if (!eqArr(photos, c.photos)) out.photos = photos;
+        }
+        return out;
       });
-      const baseColors = base.colors.map((c) => ({ name: c.name, hex: c.hex }));
-      if (!eqArr(colors, baseColors)) e.colors = colors;
+      const changed = colors.some((c, i) => c.name !== base.colors[i].name || c.hex !== base.colors[i].hex || c.photos);
+      if (changed) e.colors = colors;
     }
 
     if (Object.keys(e).length) out[slug] = e;
@@ -170,7 +181,7 @@ export async function editorRows() {
         isNew: p.isNew,
         sizes: p.sizes,
         details: p.details,
-        colors: p.colors.map((c) => ({ name: c.name, hex: c.hex, photo: c.photos?.[0] ?? null })),
+        colors: p.colors.map((c) => ({ name: c.name, hex: c.hex, photo: c.photos?.[0] ?? null, photos: c.photos ?? [] })),
       },
       override: o,
     };

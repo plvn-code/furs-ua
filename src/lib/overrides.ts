@@ -13,6 +13,8 @@ import bundled from "@/data/overrides.json";
 export interface ColorOverride {
   name: string;
   hex: string;
+  /** the shade's photos in display order — catalogue photo ids («g5947») or uploaded image URLs; absent = base photos */
+  photos?: string[];
 }
 
 export interface Override {
@@ -32,7 +34,7 @@ export interface Override {
   sizes?: string[];
   /** replaces the characteristics list */
   details?: string[];
-  /** name/hex per colour, merged positionally onto the base colours (photos kept) */
+  /** name/hex (+ optional photo list) per colour, merged positionally onto the base colours */
   colors?: ColorOverride[];
 }
 
@@ -41,7 +43,11 @@ export type Overrides = Record<string, Override>;
 export const OVERRIDES = bundled as Overrides;
 
 function mergeColors(base: Color[], ov: ColorOverride[]): Color[] {
-  return base.map((c, i) => (ov[i] ? { ...c, name: ov[i].name ?? c.name, hex: ov[i].hex ?? c.hex } : c));
+  const merged = base.map((c, i) =>
+    ov[i] ? { ...c, name: ov[i].name ?? c.name, hex: ov[i].hex ?? c.hex, photos: Array.isArray(ov[i].photos) ? ov[i].photos! : c.photos } : c,
+  );
+  // a model must keep at least one photo — if every shade was emptied, fall back to the base photos
+  return merged.some((c) => c.photos.length) ? merged : base;
 }
 
 /** Apply a slug's override to a product. Returns the same object when there is nothing to change. */
@@ -58,7 +64,7 @@ export function applyOverride(p: Product, overrides: Overrides = OVERRIDES): Pro
     ...(o.lead ? { lead: o.lead } : {}),
     ...(o.sizes ? { sizes: o.sizes } : {}),
     ...(o.details ? { details: o.details } : {}),
-    ...(o.colors ? { colors: mergeColors(p.colors, o.colors) } : {}),
+    ...(o.colors ? (() => { const colors = mergeColors(p.colors, o.colors); return { colors, photos: colors.flatMap((c) => c.photos) }; })() : {}),
     weight: o.weight ?? 0,
   };
 }

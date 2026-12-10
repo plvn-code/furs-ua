@@ -35,3 +35,14 @@ The recommended workflow: run the panel locally, edit, Save (Ctrl+S), commit `ov
 ## Future (optional)
 For instant online edits by the client, swap the file store in `src/lib/overrides-store.ts` for a KV/Blob
 backend and read it at request time — the merge layer (`src/lib/overrides.ts`) stays the same.
+
+## Photos (2026-12-10)
+In the model drawer every shade shows its photos: **✕** removes, **‹ ›** reorders (the first one is the card's main photo),
+**+ Додати фото** uploads (several at once). The browser shrinks each photo to ≤ 2000 px JPEG, `/api/admin/upload` stores it in
+Vercel Blob under `photos/` (local dev without a Blob token: `public/uploads/`). The photo list is part of the shade's override
+(`colors[i].photos` — catalogue ids or uploaded URLs) and goes live on «Зберегти» like any other edit. A model always keeps at least one photo.
+
+## Storage (live)
+Prod saves to Vercel Blob (`overrides.json` in store `furs-data`, token `BLOB_READ_WRITE_TOKEN`); pages read it through a tagged
+cache (revalidated on save, 120 s fallback). Locally without the token the file `src/data/overrides.json` is used.
+**Deploy only from this repo** — a CLI deploy from a stale copy silently drops the live-admin code (this happened once on 2026-12-10).
