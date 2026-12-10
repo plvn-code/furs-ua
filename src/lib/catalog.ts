@@ -48,6 +48,9 @@ const DATA = data as unknown as { products: Product[] };
  */
 export const PRODUCTS: Product[] = DATA.products.map((p) => applyOverride(p, OVERRIDES)).filter((p) => !isHidden(p.slug, OVERRIDES));
 
+/** Unmerged base catalogue — live overrides (from Vercel Blob) are applied on top at request time. */
+export const PRODUCTS_RAW: Product[] = DATA.products;
+
 export interface Category {
   id: CategoryId;
   name: string;
@@ -73,8 +76,8 @@ export const STATUS: Record<Status, { label: string; short: string }> = {
 
 export const findCategory = (id: string) => CATEGORIES.find((c) => c.id === id) ?? null;
 export const categoryName = (id: string) => findCategory(id)?.name ?? "";
-export const activeCategories = () => CATEGORIES.filter((c) => PRODUCTS.some((p) => p.category === c.id));
-export const countIn = (id: CategoryId) => PRODUCTS.filter((p) => p.category === id).length;
+export const activeCategories = (list: Product[] = PRODUCTS) => CATEGORIES.filter((c) => list.some((p) => p.category === c.id));
+export const countIn = (id: CategoryId, list: Product[] = PRODUCTS) => list.filter((p) => p.category === id).length;
 
 export const img = (id: string) => `/images/p/${id}.webp`;
 export const edImg = (id: string) => `/images/ed/${id}.webp`;
@@ -82,15 +85,15 @@ export const edImg = (id: string) => `/images/ed/${id}.webp`;
 export const postUrl = (source: string) =>
   source.startsWith("tg-group/") ? null : source.startsWith("tg/") ? `https://t.me/furss_ua/${source.slice(3)}` : `https://www.instagram.com/p/${source}/`;
 
-export const getProduct = (slug: string) => PRODUCTS.find((p) => p.slug === slug) ?? null;
-export const newIn = () => PRODUCTS.filter((p) => p.isNew);
+export const getProduct = (slug: string, list: Product[] = PRODUCTS) => list.find((p) => p.slug === slug) ?? null;
+export const newIn = (list: Product[] = PRODUCTS) => list.filter((p) => p.isNew);
 
 /** «XS · S · M» / «One size» / «за вашими мірками» */
 export const sizeLine = (p: Pick<Product, "sizes">) => (p.sizes.length ? p.sizes.join(" · ") : "");
 
-export function related(p: Product, n = 10) {
-  const same = PRODUCTS.filter((x) => x.slug !== p.slug && x.category === p.category);
-  const rest = PRODUCTS.filter((x) => x.slug !== p.slug && x.category !== p.category);
+export function related(p: Product, n = 10, list: Product[] = PRODUCTS) {
+  const same = list.filter((x) => x.slug !== p.slug && x.category === p.category);
+  const rest = list.filter((x) => x.slug !== p.slug && x.category !== p.category);
   return [...same, ...rest].slice(0, n);
 }
 
@@ -112,8 +115,8 @@ export interface Query {
   q?: string;
 }
 
-export function query(q: Query) {
-  let list = [...PRODUCTS];
+export function query(q: Query, products: Product[] = PRODUCTS) {
+  let list = [...products];
   if (q.c === "new") list = list.filter((p) => p.isNew);
   else if (q.c === "one") list = list.filter((p) => p.status === "one");
   else if (q.c) list = list.filter((p) => p.category === q.c);

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getProduct } from "@/lib/catalog";
+import { liveProducts } from "@/lib/catalog-live";
 import { tgConfigured, notifyManagers } from "@/lib/telegram";
 import { CONTACT, DELIVERY } from "@/lib/order";
 
@@ -46,10 +47,11 @@ export async function POST(req: Request) {
   const delivery = DELIVERY.find((d) => d.id === str(body.delivery));
   const contact = CONTACT.find((x) => x.id === str(body.contact)) ?? CONTACT[0];
 
+  const products = await liveProducts();
   const raw = Array.isArray(body.lines) ? body.lines.slice(0, 30) : [];
   const lines = raw
     .map((l: Record<string, unknown>) => {
-      const p = getProduct(str(l.slug, 80));
+      const p = getProduct(str(l.slug, 80), products);
       if (!p) return null;
       const size = p.sizes.includes(str(l.size, 20)) ? str(l.size, 20) : "";
       const color = p.colors.find((c) => c.name === str(l.color, 40))?.name ?? "";

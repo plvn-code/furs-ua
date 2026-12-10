@@ -3,15 +3,18 @@ import { notFound } from "next/navigation";
 import { ProductView } from "./ProductView";
 import { Rail } from "@/components/Rail";
 import { PRODUCTS, STATUS, categoryName, getProduct, img, related, sizeLine, toCard } from "@/lib/catalog";
+import { liveProducts } from "@/lib/catalog-live";
 
 type Params = Promise<{ slug: string }>;
+
+export const revalidate = 120;
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const p = getProduct((await params).slug);
+  const p = getProduct((await params).slug, await liveProducts());
   if (!p) return {};
   return {
     title: p.name,
@@ -21,9 +24,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 export default async function ProductPage({ params }: { params: Params }) {
-  const p = getProduct((await params).slug);
+  const products = await liveProducts();
+  const p = getProduct((await params).slug, products);
   if (!p) notFound();
-  const rel = related(p).map(toCard);
+  const rel = related(p, 10, products).map(toCard);
 
   return (
     <>
