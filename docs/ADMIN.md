@@ -9,14 +9,20 @@ the generated `src/data/catalog.json`, so `scripts/build.py` never clobbers thes
 - **Статус** — В наявності / Єдиний екземпляр / Під замовлення.
 - **Новинка** — the «new» badge and the home «new in» rail.
 - **На сайті** — hide a model from the whole site (catalog, product page, sitemap) without deleting it.
-- **Порядок** — sort weight; higher floats a model earlier in the catalog.
-- **Назва / Короткий опис** — override the generated name and lead.
+- **Порядок** — sort weight; higher floats a model earlier (inline ↑/↓ or «В топ» in the drawer).
+- **Назва / Короткий опис / Розміри / Характеристики / Відтінки (назва + колір)** — full editor in the side drawer (click a row).
 
 Only fields that differ from the base are stored, so `overrides.json` stays a small, reviewable diff.
 
+## Panel features
+- Search + category/status filters + «Усі / Змінені / Приховані / Без ціни» views, live stat tiles.
+- **Bulk actions** — tick rows → mark «новинка», hide/show, set status, drop price to «за запитом».
+- **Export / Import** `overrides.json` (↓ json / ↑ json in the top bar).
+- **Light / dark** theme toggle, Ctrl+S save, unsaved-changes guard, mobile layout.
+
 ## Access
-Password `ADMIN_PASSWORD` (`.env.local`). Unset → local default `furs-admin` (dev only — set a real one before deploy).
-The panel is `noindex` and disallowed in `robots.txt`.
+Username `ADMIN_USER` + password `ADMIN_PASSWORD` (`.env.local`; set the **same** values in Vercel env for production).
+Unset → local default `furs` / `furs-admin` (dev only). The panel is `noindex` and disallowed in `robots.txt`.
 
 ## Publishing the changes
 - **Locally** (`npm run dev`) saving writes the file and the site reflects it immediately.

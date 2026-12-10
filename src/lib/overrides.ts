@@ -1,4 +1,4 @@
-import type { Product, Status } from "@/lib/catalog";
+import type { Product, Status, Color } from "@/lib/catalog";
 import bundled from "@/data/overrides.json";
 
 /**
@@ -10,6 +10,11 @@ import bundled from "@/data/overrides.json";
  * This module is pure and client-safe (no fs). The admin API reads/writes the file through
  * `src/lib/overrides-store.ts` (server-only).
  */
+export interface ColorOverride {
+  name: string;
+  hex: string;
+}
+
 export interface Override {
   /** price as the brand writes it («7 350 €»); null — show «Ціна за запитом» */
   price?: string | null;
@@ -23,11 +28,21 @@ export interface Override {
   weight?: number;
   name?: string;
   lead?: string;
+  /** replaces the sizes list («XS · S · M»); [] — «за мірками» */
+  sizes?: string[];
+  /** replaces the characteristics list */
+  details?: string[];
+  /** name/hex per colour, merged positionally onto the base colours (photos kept) */
+  colors?: ColorOverride[];
 }
 
 export type Overrides = Record<string, Override>;
 
 export const OVERRIDES = bundled as Overrides;
+
+function mergeColors(base: Color[], ov: ColorOverride[]): Color[] {
+  return base.map((c, i) => (ov[i] ? { ...c, name: ov[i].name ?? c.name, hex: ov[i].hex ?? c.hex } : c));
+}
 
 /** Apply a slug's override to a product. Returns the same object when there is nothing to change. */
 export function applyOverride(p: Product, overrides: Overrides = OVERRIDES): Product {
@@ -41,6 +56,9 @@ export function applyOverride(p: Product, overrides: Overrides = OVERRIDES): Pro
     ...(o.isNew !== undefined ? { isNew: o.isNew } : {}),
     ...(o.name ? { name: o.name } : {}),
     ...(o.lead ? { lead: o.lead } : {}),
+    ...(o.sizes ? { sizes: o.sizes } : {}),
+    ...(o.details ? { details: o.details } : {}),
+    ...(o.colors ? { colors: mergeColors(p.colors, o.colors) } : {}),
     weight: o.weight ?? 0,
   };
 }

@@ -2,14 +2,42 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 type Status = "in" | "one" | "order";
-type Override = { price?: string | null; was?: string | null; status?: Status; isNew?: boolean; hidden?: boolean; weight?: number; name?: string; lead?: string };
-type Base = { name: string; lead: string; price: string | null; was: string | null; status: Status; isNew: boolean };
+type ColorOverride = { name: string; hex: string };
+type Override = {
+  price?: string | null;
+  was?: string | null;
+  status?: Status;
+  isNew?: boolean;
+  hidden?: boolean;
+  weight?: number;
+  name?: string;
+  lead?: string;
+  sizes?: string[];
+  details?: string[];
+  colors?: ColorOverride[];
+};
+type BaseColor = { name: string; hex: string; photo: string | null };
+type Base = { name: string; lead: string; price: string | null; was: string | null; status: Status; isNew: boolean; sizes: string[]; details: string[]; colors: BaseColor[] };
 type Row = { slug: string; category: string; photo: string | null; base: Base; override: Override };
-type Draft = { name: string; lead: string; price: string; was: string; status: Status; isNew: boolean; hidden: boolean; weight: number };
+type DraftColor = { name: string; hex: string; photo: string | null };
+type Draft = {
+  name: string;
+  lead: string;
+  price: string;
+  was: string;
+  status: Status;
+  isNew: boolean;
+  hidden: boolean;
+  weight: number;
+  sizes: string[];
+  details: string[];
+  colors: DraftColor[];
+};
 
 const STATUS_LABEL: Record<Status, string> = { in: "В наявності", one: "Єдиний екземпляр", order: "Під замовлення" };
 const STATUSES: Status[] = ["in", "one", "order"];
 const img = (id: string) => `/images/p/${id}.webp`;
+const eq = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 function draftFrom(base: Base, o: Override): Draft {
   return {
@@ -21,6 +49,9 @@ function draftFrom(base: Base, o: Override): Draft {
     isNew: o.isNew ?? base.isNew,
     hidden: o.hidden ?? false,
     weight: o.weight ?? 0,
+    sizes: o.sizes ?? base.sizes,
+    details: o.details ?? base.details,
+    colors: base.colors.map((c, i) => ({ name: o.colors?.[i]?.name ?? c.name, hex: o.colors?.[i]?.hex ?? c.hex, photo: c.photo })),
   };
 }
 
@@ -39,6 +70,13 @@ function sparse(base: Base, d: Draft): Override {
   if (name && name !== base.name) e.name = name;
   const lead = d.lead.trim();
   if (lead && lead !== base.lead) e.lead = lead;
+  const sizes = d.sizes.map((s) => s.trim()).filter(Boolean);
+  if (!eq(sizes, base.sizes)) e.sizes = sizes;
+  const details = d.details.map((s) => s.trim()).filter(Boolean);
+  if (details.length && !eq(details, base.details)) e.details = details;
+  const colors = d.colors.map((c) => ({ name: c.name.trim() || "—", hex: c.hex }));
+  const baseColors = base.colors.map((c) => ({ name: c.name, hex: c.hex }));
+  if (!eq(colors, baseColors)) e.colors = colors;
   return e;
 }
 
@@ -60,10 +98,19 @@ export function AdminApp({ rows, cats, readOnly, usingDefault }: { rows: Row[]; 
   const [cat, setCat] = useState("");
   const [statusF, setStatusF] = useState("");
   const [view, setView] = useState<"all" | "edited" | "hidden" | "noprice">("all");
-  const [expanded, setExpanded] = useState<string | null>(null);
+  const [sel, setSel] = useState<Set<string>>(new Set());
+  const [active, setActive] = useState<string | null>(null);
   const [toast, setToast] = useState<{ msg: string; kind: "ok" | "err" } | null>(null);
   const [busy, setBusy] = useState(false);
   const [showDeploy, setShowDeploy] = useState(false);
+  const [dark, setDark] = useState(false);
+  const importRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const t = localStorage.getItem("fu_admin_theme");
+    setDark(t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }, []);
+  const toggleTheme = () => setDark((v) => (localStorage.setItem("fu_admin_theme", v ? "light" : "dark"), !v));
 
   const overridesAll = useMemo(() => {
     const out: Record<string, Override> = {};
@@ -92,16 +139,17 @@ export function AdminApp({ rows, cats, readOnly, usingDefault }: { rows: Row[]; 
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
-    return rows.filter((r) => {
+    const list = rows.filter((r) => {
       const d = draft[r.slug];
       if (cat && r.category !== cat) return false;
       if (statusF && d.status !== statusF) return false;
       if (view === "edited" && !editedSet.has(r.slug)) return false;
       if (view === "hidden" && !d.hidden) return false;
       if (view === "noprice" && d.price.trim()) return false;
-      if (s && !(`${d.name} ${r.slug} ${catName[r.category] ?? ""}`.toLowerCase().includes(s))) return false;
+      if (s && !`${d.name} ${r.slug} ${catName[r.category] ?? ""}`.toLowerCase().includes(s)) return false;
       return true;
     });
+    return list.sort((a, b) => (draft[b.slug].weight ?? 0) - (draft[a.slug].weight ?? 0) || Number(draft[b.slug].isNew) - Number(draft[a.slug].isNew));
   }, [rows, draft, q, cat, statusF, view, editedSet, catName]);
 
   const set = useCallback((slug: string, patch: Partial<Draft>) => setDraft((d) => ({ ...d, [slug]: { ...d[slug], ...patch } })), []);
@@ -111,6 +159,10 @@ export function AdminApp({ rows, cats, readOnly, usingDefault }: { rows: Row[]; 
     setToast({ msg, kind });
     setTimeout(() => setToast(null), 2600);
   };
+
+  const maxWeight = useMemo(() => rows.reduce((m, r) => Math.max(m, draft[r.slug].weight ?? 0), 0), [rows, draft]);
+  const pinTop = (slug: string) => set(slug, { weight: maxWeight + 1 });
+  const bumpWeight = (slug: string, by: number) => set(slug, { weight: Math.max(-999, Math.min(999, (draft[slug].weight ?? 0) + by)) });
 
   const save = useCallback(async () => {
     if (busy) return;
@@ -137,19 +189,18 @@ export function AdminApp({ rows, cats, readOnly, usingDefault }: { rows: Row[]; 
     }
   }, [busy, overridesAll]);
 
-  // Ctrl/Cmd+S to save
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
         e.preventDefault();
         if (dirty && !readOnly) save();
       }
+      if (e.key === "Escape") setActive(null);
     };
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
   }, [dirty, readOnly, save]);
 
-  // warn before leaving with unsaved changes
   useEffect(() => {
     const h = (e: BeforeUnloadEvent) => {
       if (dirty) {
@@ -162,6 +213,7 @@ export function AdminApp({ rows, cats, readOnly, usingDefault }: { rows: Row[]; 
   }, [dirty]);
 
   async function logout() {
+    if (dirty && !confirm("Є незбережені правки. Вийти без збереження?")) return;
     await fetch("/api/admin/logout", { method: "POST" });
     window.location.reload();
   }
@@ -175,8 +227,41 @@ export function AdminApp({ rows, cats, readOnly, usingDefault }: { rows: Row[]; 
     URL.revokeObjectURL(a.href);
   }
 
+  function importFile(file: File) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result)) as Record<string, Override>;
+        setDraft((d) => {
+          const next = { ...d };
+          for (const [slug, o] of Object.entries(parsed)) {
+            if (next[slug] && o && typeof o === "object") next[slug] = draftFrom(bases[slug], o);
+          }
+          return next;
+        });
+        flash("Імпортовано — не забудьте зберегти");
+      } catch {
+        flash("Невірний файл", "err");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  // bulk ops
+  const bulk = (patch: Partial<Draft> | ((d: Draft) => Partial<Draft>)) =>
+    setDraft((d) => {
+      const next = { ...d };
+      for (const slug of sel) next[slug] = { ...next[slug], ...(typeof patch === "function" ? patch(next[slug]) : patch) };
+      return next;
+    });
+  const toggleSel = (slug: string) => setSel((s) => (s.has(slug) ? (s.delete(slug), new Set(s)) : new Set(s).add(slug)));
+  const allFilteredSelected = filtered.length > 0 && filtered.every((r) => sel.has(r.slug));
+  const selectAll = () => setSel(allFilteredSelected ? new Set() : new Set(filtered.map((r) => r.slug)));
+
+  const activeRow = active ? rows.find((r) => r.slug === active) ?? null : null;
+
   return (
-    <div className="fuadmin">
+    <div className={`fuadmin ${dark ? "dark" : ""}`}>
       <header className="a-top">
         <div className="a-top-l">
           <span className="a-mark">FURS_UA</span>
@@ -184,6 +269,16 @@ export function AdminApp({ rows, cats, readOnly, usingDefault }: { rows: Row[]; 
         </div>
         <div className="a-top-r">
           {dirty ? <span className="a-dirty">● Незбережено</span> : <span className="a-clean">Збережено</span>}
+          <button className="a-ico-btn" onClick={toggleTheme} title="Тема">
+            {dark ? "☀" : "☾"}
+          </button>
+          <button className="a-ico-btn" onClick={() => importRef.current?.click()} title="Імпорт overrides.json">
+            ↑ json
+          </button>
+          <input ref={importRef} type="file" accept="application/json" hidden onChange={(e) => e.target.files?.[0] && importFile(e.target.files[0])} />
+          <button className="a-ico-btn" onClick={download} title="Експорт overrides.json">
+            ↓ json
+          </button>
           <button className="a-btn a-btn-primary" onClick={save} disabled={!dirty || busy || readOnly} title={readOnly ? "Прод лише для читання" : "Ctrl+S"}>
             {busy ? "Зберігаю…" : "Зберегти"}
           </button>
@@ -201,7 +296,7 @@ export function AdminApp({ rows, cats, readOnly, usingDefault }: { rows: Row[]; 
       )}
       {usingDefault && !readOnly && (
         <div className="a-banner a-banner-soft">
-          Пароль за замовчуванням. Для безпеки задайте <code>ADMIN_PASSWORD</code> у <code>.env.local</code>.
+          Пароль за замовчуванням. Для безпеки задайте <code>ADMIN_USER</code> і <code>ADMIN_PASSWORD</code> у <code>.env.local</code>.
         </div>
       )}
 
@@ -243,7 +338,9 @@ export function AdminApp({ rows, cats, readOnly, usingDefault }: { rows: Row[]; 
       </div>
 
       <div className="a-head">
-        <span />
+        <span>
+          <input type="checkbox" checked={allFilteredSelected} onChange={selectAll} aria-label="Вибрати всі" />
+        </span>
         <span>Модель</span>
         <span>Статус</span>
         <span>Ціна</span>
@@ -258,24 +355,28 @@ export function AdminApp({ rows, cats, readOnly, usingDefault }: { rows: Row[]; 
         {filtered.map((r) => {
           const d = draft[r.slug];
           const edited = editedSet.has(r.slug);
-          const open = expanded === r.slug;
           return (
-            <div key={r.slug} className={`a-row ${edited ? "is-edited" : ""} ${d.hidden ? "is-hidden" : ""}`}>
+            <div key={r.slug} className={`a-row ${edited ? "is-edited" : ""} ${d.hidden ? "is-hidden" : ""} ${sel.has(r.slug) ? "is-sel" : ""}`}>
               <div className="a-main">
-                <div className="a-thumb">
-                  {r.photo ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- tiny admin thumbnail, no optimization needed
-                    <img src={img(r.photo)} alt="" loading="lazy" />
-                  ) : (
-                    <span className="a-noimg">—</span>
-                  )}
-                </div>
-                <div className="a-name">
-                  <input className="a-name-in" value={d.name} onChange={(e) => set(r.slug, { name: e.target.value })} />
-                  <span className="a-meta">
-                    {catName[r.category] ?? r.category} · <code>{r.slug}</code>
+                <label className="a-check">
+                  <input type="checkbox" checked={sel.has(r.slug)} onChange={() => toggleSel(r.slug)} />
+                </label>
+                <button className="a-idblock" onClick={() => setActive(r.slug)} title="Редагувати модель">
+                  <span className="a-thumb">
+                    {r.photo ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- tiny admin thumbnail
+                      <img src={img(r.photo)} alt="" loading="lazy" />
+                    ) : (
+                      <span className="a-noimg">—</span>
+                    )}
                   </span>
-                </div>
+                  <span className="a-name">
+                    <span className="a-name-txt">{d.name}</span>
+                    <span className="a-meta">
+                      {catName[r.category] ?? r.category} · <code>{r.slug}</code>
+                    </span>
+                  </span>
+                </button>
                 <div className="a-status">
                   <select value={d.status} onChange={(e) => set(r.slug, { status: e.target.value as Status })} data-s={d.status}>
                     {STATUSES.map((s) => (
@@ -295,38 +396,62 @@ export function AdminApp({ rows, cats, readOnly, usingDefault }: { rows: Row[]; 
                   <Toggle on={d.isNew} onClick={() => set(r.slug, { isNew: !d.isNew })} />
                 </div>
                 <div className="a-ctr">
-                  <Toggle on={!d.hidden} onClick={() => set(r.slug, { hidden: !d.hidden })} kind="eye" />
+                  <Toggle on={!d.hidden} onClick={() => set(r.slug, { hidden: !d.hidden })} />
                 </div>
-                <div className="a-ctr">
+                <div className="a-ctr a-order">
+                  <button className="a-mini" onClick={() => bumpWeight(r.slug, 1)} title="Вище">
+                    ↑
+                  </button>
                   <input className="a-weight" type="number" value={d.weight} onChange={(e) => set(r.slug, { weight: Math.round(Number(e.target.value) || 0) })} />
+                  <button className="a-mini" onClick={() => bumpWeight(r.slug, -1)} title="Нижче">
+                    ↓
+                  </button>
                 </div>
                 <div className="a-actions">
-                  <button className="a-ico" title="Опис і скидання" onClick={() => setExpanded(open ? null : r.slug)} aria-expanded={open}>
-                    {open ? "▾" : "▸"}
+                  <button className="a-ico" title="Редагувати" onClick={() => setActive(r.slug)}>
+                    ✎
                   </button>
                 </div>
               </div>
-              {open && (
-                <div className="a-expand">
-                  <label className="a-lbl">Короткий опис (lead)</label>
-                  <textarea className="a-area" rows={3} value={d.lead} onChange={(e) => set(r.slug, { lead: e.target.value })} />
-                  <div className="a-expand-foot">
-                    <a className="a-link" href={`/product/${r.slug}`} target="_blank" rel="noreferrer">
-                      Відкрити на сайті ↗
-                    </a>
-                    {edited && (
-                      <button className="a-link a-danger" onClick={() => revert(r.slug)}>
-                        Скинути правки цієї моделі
-                      </button>
-                    )}
-                  </div>
-                </div>
-              )}
             </div>
           );
         })}
         {filtered.length === 0 && <div className="a-empty">Нічого не знайдено</div>}
       </div>
+
+      {sel.size > 0 && (
+        <div className="a-bulk">
+          <span className="a-bulk-n">{sel.size} вибрано</span>
+          <button className="a-btn" onClick={() => bulk({ isNew: true })}>
+            Новинка
+          </button>
+          <button className="a-btn" onClick={() => bulk({ isNew: false })}>
+            Не новинка
+          </button>
+          <button className="a-btn" onClick={() => bulk({ hidden: true })}>
+            Сховати
+          </button>
+          <button className="a-btn" onClick={() => bulk({ hidden: false })}>
+            Показати
+          </button>
+          <select className="a-select" defaultValue="" onChange={(e) => e.target.value && (bulk({ status: e.target.value as Status }), (e.target.value = ""))}>
+            <option value="">Статус…</option>
+            {STATUSES.map((s) => (
+              <option key={s} value={s}>
+                {STATUS_LABEL[s]}
+              </option>
+            ))}
+          </select>
+          <button className="a-btn" onClick={() => bulk({ price: "" })} title="Прибрати ціну → «за запитом»">
+            Ціна за запитом
+          </button>
+          <button className="a-link" onClick={() => setSel(new Set())}>
+            Зняти вибір
+          </button>
+        </div>
+      )}
+
+      {activeRow && <Drawer row={activeRow} draft={draft[activeRow.slug]} edited={editedSet.has(activeRow.slug)} set={set} revert={revert} pinTop={pinTop} onClose={() => setActive(null)} catName={catName[activeRow.category] ?? activeRow.category} />}
 
       {toast && <div className={`a-toast ${toast.kind}`}>{toast.msg}</div>}
 
@@ -360,11 +485,141 @@ function Stat({ n, label, accent }: { n: number; label: string; accent?: boolean
   );
 }
 
-function Toggle({ on, onClick, kind }: { on: boolean; onClick: () => void; kind?: "eye" }) {
+function Toggle({ on, onClick }: { on: boolean; onClick: () => void }) {
   return (
     <button className={`a-toggle ${on ? "on" : ""}`} onClick={onClick} role="switch" aria-checked={on} type="button">
       <span className="a-toggle-dot" />
-      {kind === "eye" && <span className="a-toggle-txt">{on ? "показ" : "сховано"}</span>}
     </button>
+  );
+}
+
+function Drawer({
+  row,
+  draft,
+  edited,
+  set,
+  revert,
+  pinTop,
+  onClose,
+  catName,
+}: {
+  row: Row;
+  draft: Draft;
+  edited: boolean;
+  set: (slug: string, patch: Partial<Draft>) => void;
+  revert: (slug: string) => void;
+  pinTop: (slug: string) => void;
+  onClose: () => void;
+  catName: string;
+}) {
+  const slug = row.slug;
+  const setLines = (key: "sizes" | "details", text: string) => set(slug, { [key]: text.split("\n") } as Partial<Draft>);
+  const setColor = (i: number, patch: Partial<DraftColor>) =>
+    set(slug, { colors: draft.colors.map((c, j) => (j === i ? { ...c, ...patch } : c)) });
+
+  return (
+    <div className="a-drawer-bg" onClick={onClose}>
+      <aside className="a-drawer" onClick={(e) => e.stopPropagation()}>
+        <div className="a-drawer-top">
+          <div>
+            <div className="a-drawer-cat">{catName}</div>
+            <code className="a-drawer-slug">{slug}</code>
+          </div>
+          <button className="a-ico" onClick={onClose} title="Закрити (Esc)">
+            ✕
+          </button>
+        </div>
+
+        <div className="a-drawer-body">
+          <div className="a-drawer-gallery">
+            {row.base.colors.map((c, i) =>
+              c.photo ? (
+                // eslint-disable-next-line @next/next/no-img-element -- admin preview
+                <img key={i} src={img(c.photo)} alt={c.name} loading="lazy" />
+              ) : null,
+            )}
+          </div>
+
+          <label className="a-lbl">Назва</label>
+          <input className="a-field" value={draft.name} onChange={(e) => set(slug, { name: e.target.value })} />
+
+          <label className="a-lbl">Короткий опис (lead)</label>
+          <textarea className="a-area" rows={4} value={draft.lead} onChange={(e) => set(slug, { lead: e.target.value })} />
+
+          <div className="a-grid2">
+            <div>
+              <label className="a-lbl">Ціна</label>
+              <input className="a-field" value={draft.price} placeholder="за запитом" onChange={(e) => set(slug, { price: e.target.value })} />
+            </div>
+            <div>
+              <label className="a-lbl">Стара ціна</label>
+              <input className="a-field" value={draft.was} placeholder="—" onChange={(e) => set(slug, { was: e.target.value })} />
+            </div>
+          </div>
+
+          <div className="a-grid2">
+            <div>
+              <label className="a-lbl">Статус</label>
+              <select className="a-field" value={draft.status} onChange={(e) => set(slug, { status: e.target.value as Status })}>
+                {STATUSES.map((s) => (
+                  <option key={s} value={s}>
+                    {STATUS_LABEL[s]}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="a-lbl">Порядок</label>
+              <div className="a-weight-row">
+                <input className="a-field" type="number" value={draft.weight} onChange={(e) => set(slug, { weight: Math.round(Number(e.target.value) || 0) })} />
+                <button className="a-btn" onClick={() => pinTop(slug)} title="Підняти в топ">
+                  В топ
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="a-switches">
+            <button className={`a-chip ${draft.isNew ? "on" : ""}`} onClick={() => set(slug, { isNew: !draft.isNew })}>
+              {draft.isNew ? "✓ " : ""}Новинка
+            </button>
+            <button className={`a-chip ${draft.hidden ? "danger on" : ""}`} onClick={() => set(slug, { hidden: !draft.hidden })}>
+              {draft.hidden ? "Прихована" : "На сайті"}
+            </button>
+          </div>
+
+          <label className="a-lbl">Розміри (кожен з нового рядка; порожньо — «за мірками»)</label>
+          <textarea className="a-area" rows={2} value={draft.sizes.join("\n")} onChange={(e) => setLines("sizes", e.target.value)} />
+
+          <label className="a-lbl">Характеристики (кожна з нового рядка)</label>
+          <textarea className="a-area" rows={5} value={draft.details.join("\n")} onChange={(e) => setLines("details", e.target.value)} />
+
+          {draft.colors.length > 0 && (
+            <>
+              <label className="a-lbl">Відтінки</label>
+              <div className="a-colors">
+                {draft.colors.map((c, i) => (
+                  <div className="a-color" key={i}>
+                    <input type="color" className="a-swatch" value={/^#[0-9a-f]{6}$/i.test(c.hex) ? c.hex : "#888888"} onChange={(e) => setColor(i, { hex: e.target.value })} />
+                    <input className="a-field" value={c.name} onChange={(e) => setColor(i, { name: e.target.value })} />
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+
+        <div className="a-drawer-foot">
+          <a className="a-link" href={`/product/${slug}`} target="_blank" rel="noreferrer">
+            Відкрити на сайті ↗
+          </a>
+          {edited && (
+            <button className="a-link a-danger" onClick={() => revert(slug)}>
+              Скинути правки
+            </button>
+          )}
+        </div>
+      </aside>
+    </div>
   );
 }

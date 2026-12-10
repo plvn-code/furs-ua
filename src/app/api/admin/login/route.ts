@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { COOKIE, makeToken, passwordOk, cookieOptions } from "@/lib/admin-auth";
+import { COOKIE, makeToken, credentialsOk, cookieOptions } from "@/lib/admin-auth";
 
 /** Simple rate limit — slow down password guessing. */
 const hits = new Map<string, number[]>();
@@ -15,14 +15,17 @@ export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   if (limited(ip)) return NextResponse.json({ ok: false, error: "Забагато спроб. Зачекайте кілька хвилин." }, { status: 429 });
 
+  let username = "";
   let password = "";
   try {
-    password = String(((await req.json()) as { password?: unknown })?.password ?? "");
+    const body = (await req.json()) as { username?: unknown; password?: unknown };
+    username = String(body?.username ?? "");
+    password = String(body?.password ?? "");
   } catch {
     return NextResponse.json({ ok: false, error: "bad request" }, { status: 400 });
   }
 
-  if (!passwordOk(password)) return NextResponse.json({ ok: false, error: "Невірний пароль" }, { status: 401 });
+  if (!credentialsOk(username, password)) return NextResponse.json({ ok: false, error: "Невірний логін або пароль" }, { status: 401 });
 
   const res = NextResponse.json({ ok: true });
   res.cookies.set(COOKIE, makeToken(), cookieOptions);

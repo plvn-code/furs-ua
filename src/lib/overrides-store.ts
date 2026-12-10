@@ -2,7 +2,7 @@ import "server-only";
 import fs from "node:fs";
 import path from "node:path";
 import catalog from "@/data/catalog.json";
-import { OVERRIDES, type Override, type Overrides } from "@/lib/overrides";
+import { OVERRIDES, type ColorOverride, type Override, type Overrides } from "@/lib/overrides";
 import type { Status } from "@/lib/catalog";
 
 /**
@@ -15,8 +15,23 @@ import type { Status } from "@/lib/catalog";
 
 const FILE = path.join(process.cwd(), "src", "data", "overrides.json");
 const STATUSES: Status[] = ["in", "one", "order"];
+const HEX = /^#[0-9a-fA-F]{6}$/;
 
-type BaseProduct = { slug: string; name: string; lead: string; price: string | null; was: string | null; status: Status; isNew: boolean };
+type BaseColor = { name: string; hex: string; photos: string[] };
+type BaseProduct = {
+  slug: string;
+  name: string;
+  lead: string;
+  price: string | null;
+  was: string | null;
+  status: Status;
+  isNew: boolean;
+  sizes: string[];
+  details: string[];
+  colors: BaseColor[];
+  category: string;
+  photos: string[];
+};
 const BASE = (catalog as { products: BaseProduct[] }).products;
 const BASE_BY_SLUG = new Map(BASE.map((p) => [p.slug, p]));
 
@@ -32,6 +47,12 @@ export function readOverrides(): Overrides {
 }
 
 const clampStr = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n);
+const eqArr = (a: unknown[], b: unknown[]) => JSON.stringify(a) === JSON.stringify(b);
+
+function cleanList(v: unknown, max: number, len: number): string[] {
+  if (!Array.isArray(v)) return [];
+  return v.map((x) => clampStr(x, len)).filter(Boolean).slice(0, max);
+}
 
 /** Keep only real deltas vs the base product, so the file stays a clean, minimal diff. */
 export function sanitize(raw: unknown): Overrides {
@@ -66,6 +87,24 @@ export function sanitize(raw: unknown): Overrides {
       const lead = clampStr(o.lead, 800);
       if (lead && lead !== base.lead) e.lead = lead;
     }
+    if ("sizes" in o) {
+      const sizes = cleanList(o.sizes, 16, 40);
+      if (!eqArr(sizes, base.sizes)) e.sizes = sizes;
+    }
+    if ("details" in o) {
+      const details = cleanList(o.details, 24, 160);
+      if (details.length && !eqArr(details, base.details)) e.details = details;
+    }
+    if ("colors" in o && Array.isArray(o.colors)) {
+      const colors: ColorOverride[] = base.colors.map((c, i) => {
+        const oc = (o.colors as Record<string, unknown>[])[i] ?? {};
+        const name = clampStr(oc.name, 40) || c.name;
+        const hex = HEX.test(String(oc.hex)) ? String(oc.hex).toLowerCase() : c.hex;
+        return { name, hex };
+      });
+      const baseColors = base.colors.map((c) => ({ name: c.name, hex: c.hex }));
+      if (!eqArr(colors, baseColors)) e.colors = colors;
+    }
 
     if (Object.keys(e).length) out[slug] = e;
   }
@@ -85,15 +124,27 @@ export function writeOverrides(raw: unknown): Overrides {
 /** Flat rows for the editor: every base product + its current override values. */
 export function editorRows() {
   const ov = readOverrides();
-  return (catalog as { products: (BaseProduct & { category: string; photos: string[]; colors: { photos: string[] }[] })[] }).products.map((p) => {
+  return BASE.map((p) => {
     const o = ov[p.slug] ?? {};
     const photo = p.photos?.[0] ?? p.colors?.[0]?.photos?.[0] ?? null;
     return {
       slug: p.slug,
       category: p.category,
       photo,
-      base: { name: p.name, lead: p.lead, price: p.price, was: p.was, status: p.status, isNew: p.isNew },
+      base: {
+        name: p.name,
+        lead: p.lead,
+        price: p.price,
+        was: p.was,
+        status: p.status,
+        isNew: p.isNew,
+        sizes: p.sizes,
+        details: p.details,
+        colors: p.colors.map((c) => ({ name: c.name, hex: c.hex, photo: c.photos?.[0] ?? null })),
+      },
       override: o,
     };
   });
 }
+
+export type EditorRow = ReturnType<typeof editorRows>[number];

@@ -2,6 +2,7 @@
 import { useState } from "react";
 
 export function Login({ usingDefault }: { usingDefault: boolean }) {
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -14,7 +15,7 @@ export function Login({ usingDefault }: { usingDefault: boolean }) {
       const res = await fetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ username, password }),
       });
       if (res.ok) {
         window.location.reload();
@@ -35,22 +36,30 @@ export function Login({ usingDefault }: { usingDefault: boolean }) {
         <div className="login-mark">FURS_UA</div>
         <p className="login-sub">Панель керування каталогом</p>
         <input
+          type="text"
+          className="login-input"
+          placeholder="Логін"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          autoFocus
+          autoComplete="username"
+        />
+        <input
           type="password"
           className="login-input"
           placeholder="Пароль"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          autoFocus
           autoComplete="current-password"
         />
-        <button className="login-btn" disabled={busy || !password}>
+        <button className="login-btn" disabled={busy || !username || !password}>
           {busy ? "…" : "Увійти"}
         </button>
         {error && <p className="login-err">{error}</p>}
         {usingDefault && (
           <p className="login-hint">
-            Пароль не задано — локальний доступ за паролем <code>furs-admin</code>. Для продакшену додайте{" "}
-            <code>ADMIN_PASSWORD</code> у <code>.env.local</code>.
+            Локальний доступ: <code>furs</code> / <code>furs-admin</code>. Для продакшену задайте <code>ADMIN_USER</code> і{" "}
+            <code>ADMIN_PASSWORD</code>.
           </p>
         )}
       </form>
