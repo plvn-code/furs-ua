@@ -47,3 +47,15 @@
 - «Пальто з соболем Lavender» merged into «Пальто з фінським песцем» (shades Бежевий / Шоколад / Camel, 450 $, в наявності — confirm the price with the client; the old card was 1 500 €, під замовлення).
 - Old URLs 308 → new ones (next.config.ts redirects).
 - Open: category «Пальто та куртки» and two non-fur items still say «куртка» (Кашемірова куртка з хутром, Курточка з пітона).
+
+## 2026-12-10 (evening) — channel @furss_ua posts 818–880 + manager's files from the group
+- Prices + full descriptions from the newest channel posts (translated) for: sobol-dark-shal 12 500 €, norkove-palto-110-135 3 500 $ (+ сірий shade),
+  sobol-syvyna-90 (big discount, no number → «за запитом»), dzhynsovka 10 000–14 000 грн, shuba-z-lamy 450 $ (+ мʼятний, бордовий),
+  chornoburka-55 → «Шуби з чорнобурки, 55–75 см» від 1 000 $, baum-marten-lavender 7 350 € (was 7 500 €), norka-z-komirom-z-kunytsi 2 650–2 900 $,
+  norka-perlyna-z-rysiu 2 850 $ (65–70 см), palto-z-pestsem 450 $ (+ чорний).
+- «Шуба з рисі, білий підбір» = fox imitating lynx per the channel → `lysytsia-pid-rys`, 100 000 грн (old URL redirects).
+- New: sobolyna-shuba-yalynka-140 (20 000 €), norka-pastel-65 (4 000 $), norka-hrafit-100 (1 500 $), chorna-norka-z-kapiushonom-100 (2 500 $),
+  norka-palamin-z-rysiu (2 500 $), palto-z-rysiu-80 (1 350 €), category «Блузи та сорочки» (SENZA TEMPO blouse 4 700 грн ×4 colours, shirt 5 500 грн).
+- Group files 6448–6517 (event + showroom, originals) placed on: lysytsia-pid-rys, sobol-dark-shal, chornoburka-55, norka-hrafit-100, norka-z-komirom-z-kunytsi (Махагон), shuba-z-lamy (Бордовий).
+  Not placed (fur not identifiable): 6495, 6496, 6499, 6500, 6503, 6505, 6507–6511 (group shots, dark hooded coat).
+- Still no price in the channel: 30 models (IG-only or the group shoots) → «Ціна за запитом».

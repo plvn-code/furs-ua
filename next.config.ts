@@ -49,6 +49,7 @@ const nextConfig: NextConfig = {
       ["kurtka-z-lamy", "shuba-z-lamy"],
       ["kurtka-z-kapiushonom-i-poiasom", "shuba-z-kapiushonom-i-poiasom"],
       ["palto-z-sobolem", "palto-z-pestsem"],
+      ["bila-rys", "lysytsia-pid-rys"],
     ].map(([from, to]) => ({ source: `/product/${from}`, destination: `/product/${to}`, permanent: true }));
   },
   async headers() {

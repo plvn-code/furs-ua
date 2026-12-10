@@ -8,7 +8,7 @@ import { OVERRIDES, applyOverride, isHidden } from "@/lib/overrides";
  * Prices are given on request: the site shows «Ціна за запитом».
  */
 
-export type CategoryId = "sable" | "marten" | "mink" | "rare" | "vests" | "outer";
+export type CategoryId = "sable" | "marten" | "mink" | "rare" | "vests" | "outer" | "blouses";
 export type Status = "in" | "one" | "order";
 
 export interface Color {
@@ -63,6 +63,7 @@ export const CATEGORIES: Category[] = [
   { id: "rare", name: "Рись, шиншила, чорнобурка", note: "Рідкісне хутро", cover: "g5795" },
   { id: "vests", name: "Жилети", note: "Соболь і утеплені моделі", cover: "V_Df7xZ--xbO6_2" },
   { id: "outer", name: "Пальто та куртки", note: "Кашемір, денім, хутряне оздоблення", cover: "g5630" },
+  { id: "blouses", name: "Блузи та сорочки", note: "SENZA TEMPO", cover: "tg835_1" },
 ];
 
 export const STATUS: Record<Status, { label: string; short: string }> = {

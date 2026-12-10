@@ -28,7 +28,7 @@ const SERVICE = [
 export default function Home() {
   const lead = getProduct("long-sable-hrafit")!;
   // new arrivals — originals from the client's Telegram group
-  const fresh = ["kunytsia-z-kapiushonom", "pliusheva-norka-z-kapiushonom", "bila-rys", "baum-marten-lavender"].map((slug) => toCard(getProduct(slug)!));
+  const fresh = ["kunytsia-z-kapiushonom", "pliusheva-norka-z-kapiushonom", "lysytsia-pid-rys", "baum-marten-lavender"].map((slug) => toCard(getProduct(slug)!));
 
   return (
     <>
